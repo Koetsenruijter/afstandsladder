@@ -123,6 +123,7 @@ sup{font-size:.7em;line-height:0;vertical-align:.55em}
 @media(max-width:760px){.how-cards{grid-template-columns:1fr 1fr}}@media(max-width:480px){.how-cards{grid-template-columns:1fr}}
 .modal-bg{position:fixed;inset:0;background:rgba(3,6,14,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:22px 24px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}.modal p{color:var(--mut);margin:.2em 0 1em}
+.aname{font-family:Spectral,Georgia,serif;font-weight:700;font-size:clamp(24px,3.4vw,34px);color:var(--you);margin:0 0 6px;text-align:center}
 </style>
 </head>
 <body>
@@ -312,6 +313,13 @@ const ERAS=[
 const mainQ=lv=>lv.qs.find(q=>q.main);
 const lvDone=lv=>(S.best[mainQ(lv).id]||0)>0;
 function teacherFill(){S.tfill=S.tfill||{};for(let n=0;n<4;n++)for(const lv of LV)for(const q of lv.qs){if(!q.store||S.res[q.store]!=null)continue;let v;try{v=q.exp()}catch(e){}if(isFinite(v)){S.res[q.store]=v;S.tfill[q.store]=1}}}
+/* ---------- astronomennaam: uniek per universum ---------- */
+const NF=['Tycho','Johannes','Henrietta','Christiaan','Caroline','Edwin','Hypatia','Cecilia','Galileo','Vera','Ejnar','Annie','Nicolaus','Isaac','Williamina','Jocelyn','Antonie','Willem','Hendrik','Maria','Ole','Friedrich','Aristarchus','Hipparchus','Eratosthenes','Emmy','Marie','Lise','Edmond','Giovanni','Karl','Albert','Georges','Margaret','Nancy','Sophie','Jan','Marcel','Anton','Ada'];
+const NS=['Kepler','Huygens','Leavitt','Hubble','Cassini','Kapteyn','Oort','Brahe','Herschel','Minnaert','Bessel','Newton','Halley','Messier','Laplace','Hertz','Russell','Pannekoek','Lorentz','Struve','Doppler','Payne','Zwicky','Shapley','Snel','Gauss','Euler','Kuiper','Galle','Rømer'];
+const NX=['nicus','stein','sprung','thenes','chus','koek','hofer','ius','naert','teyn','ley','ini','sen','ton','berg','meer'];
+function astroName(seed=S.seed){if(seed===S.seed&&S.final&&S.final.name)return S.final.name;const r=mulberry((seed^0xA57E^Math.imul(S.nameN||0,0x9E3779B1))>>>0),pick=a=>a[Math.floor(r()*a.length)],CC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ const f=pick(NF);let s=pick(NS),x=pick(NX),n=0;while(n++<9&&(s.toLowerCase().endsWith(x)||(/l$/.test(s)&&x[0]==='l')||(/ey$/.test(s)&&x==='ley')))x=pick(NX);
+ if(/[aeiouy]$/i.test(s)&&/^[aeiou]/.test(x))s=s.slice(0,-1);let c='';for(let i=0;i<3;i++)c+=pick(CC.split(''));return f+' '+s+x+' · '+c}
 const lvOpen=lv=>S.eras[lv.era]&&(S.teacher||!lv.needs||S.res[lv.needs]!=null);
 
 /* ---------- schets (altijd zichtbaar) en stappenplan (Hoe werkt dit?) ---------- */
@@ -559,12 +567,12 @@ function howBody(){return`<div class="how-cards">${HWS.map(([ic,t,d])=>`<div cla
 function introPage(){return`<section class="start">${introTop()}</section><section class="start"><h2>Zo werkt het</h2>${howBody()}<div class="ctrl c"><button class="btn pri big" data-go="home">Naar de levels →</button></div></section>`}
 function startPage(){return startStep===0?`<section class="start">${introTop()}
  <div class="ctrl c"><button class="btn pri big" data-startgo="1">Zo werkt het →</button></div></section>`:startStep===1?`<section class="start"><h1>Zo werkt het</h1>${howBody()}
- <div class="ctrl c"><button class="btn" data-startgo="0">← Terug</button><button class="btn pri big" data-startgo="2">Beginnen →</button></div></section>`:`<section class="start"><h1>Kies je niveau</h1><p class="lead">Je speelt het hele spel op dit niveau. Wil je later wisselen, dan begin je helemaal opnieuw.</p>
+ <div class="ctrl c"><button class="btn" data-startgo="0">← Terug</button><button class="btn pri big" data-startgo="2">Beginnen →</button></div></section>`:`<section class="start"><p class="yr" style="margin-bottom:6px">Jouw naam als astronoom</p><p class="aname">${astroName()}</p><p class="info" style="margin-top:0">Deze naam hoort bij jouw eigen universum en staat ook op je eindrapport.</p><h1 style="margin-top:28px">Kies je niveau</h1><p class="lead">Je speelt het hele spel op dit niveau. Wil je later wisselen, dan begin je helemaal opnieuw.</p>
  <div class="lvl-cards">${LEVELS.map(l=>`<button class="card" data-level="${l.n}"><span class="stars" style="font-size:20px">${'★'.repeat(l.n)}</span><b>${l.t}</b><small style="color:var(--ink);font-size:15px">${l.d}</small></button>`).join('')}</div>
  <div class="ctrl c"><button class="btn" data-startgo="1">← Terug naar de uitleg</button></div></section>`}
 
 function homePage(){
-  return ERAS.map(e=>{const lvs=LV.filter(l=>l.era===e.n);
+  return`<p class="info" style="margin:0 0 6px">Je speelt als astronoom <b style="color:var(--ink)">${astroName()}</b></p>`+ERAS.map(e=>{const lvs=LV.filter(l=>l.era===e.n);
    const head=`<header><h2>Tijdperk ${roman(e.n)} · ${e.name}</h2><span class="yr">${e.years}</span>${!S.eras[e.n]&&lvs.length?'<span class="info">op slot: reis hierheen met de tijdmachine</span>':''}</header>`;
    if(!lvs.length)return`<section class="era">${head}<div class="stub">${e.stub}</div></section>`;
    return`<section class="era">${head}<div class="cards">${lvs.map(l=>{const open=lvOpen(l),st=S.best[mainQ(l).id]||0;
@@ -678,7 +686,8 @@ function autoCheck(lv){const A=AUTO[lv.id],m={};for(const q of A.m){const x=pars
 
 function shopPage(){return`<h1>Instrumentenwinkel</h1><p class="lead">Betere instrumenten geven nauwkeurigere waarnemingen, dus meer sterren en meer credits. En zonder de juiste uitrusting kom je soms niet verder: voor de tijdmachine heb je bij elk level minstens ★★ nodig. Je kunt alleen kopen wat bestaat in een tijdperk dat je al hebt bereikt.</p>
  ${ERAS.filter(e=>ITEMS.some(i=>i.era===e.n)).map(e=>`<section class="panel"><h2>Tijdperk ${roman(e.n)} · ${e.name}</h2>${ITEMS.filter(i=>i.era===e.n).map(i=>{const own=S.owned[i.id],avail=S.eras[e.n]&&i.cost>0,lv=LV.find(l=>l.id===i.lv);
-  return`<div class="item"><div><b>${i.name}</b>${i.need?' <span class="need">nodig</span>':''}<p>${i.txt}${lv?` <i>Voor: ${lv.title}.</i>`:''}</p></div>${own?'<span class="ok">In bezit</span>':avail?`<button class="btn pri" data-buy="${i.id}" ${S.credits<i.cost?'disabled':''}>Koop · ${i.cost} credits</button>${i.need&&S.credits<i.cost?`<button class="btn" data-subsidy="${i.id}">Subsidie aanvragen</button>`:''}`:`<span class="info">${LV.some(l=>l.era===e.n)?'Te koop zodra je in '+e.years.split('–')[0]+' bent':'Volgt in een latere versie'}</span>`}</div>`}).join('')}</section>`).join('')}`}
+  return`<div class="item"><div><b>${i.name}</b>${i.need?' <span class="need">nodig</span>':''}<p>${i.txt}${lv?` <i>Voor: ${lv.title}.</i>`:''}</p></div>${own?'<span class="ok">In bezit</span>':avail?`<button class="btn pri" data-buy="${i.id}" ${S.credits<i.cost?'disabled':''}>Koop · ${i.cost} credits</button>${i.need&&S.credits<i.cost?`<button class="btn" data-subsidy="${i.id}">Subsidie aanvragen</button>`:''}`:`<span class="info">${LV.some(l=>l.era===e.n)?'Te koop zodra je in '+e.years.split('–')[0]+' bent':'Volgt in een latere versie'}</span>`}</div>`}).join('')}</section>`).join('')}
+ <section class="panel"><h2>Overig</h2><div class="item"><div><b>Nieuwe astronomennaam</b><p>Je krijgt een willekeurige nieuwe naam. Je universum, metingen en instrumenten blijven hetzelfde. Nu heet je <b class="you">${astroName()}</b>.</p></div>${S.final?'<span class="info">Je eindrapport ligt vast</span>':`<button class="btn pri" data-rename ${S.credits<50?'disabled':''}>Koop · 50 credits</button>`}</div></section>`}
 
 function timePage(){
  return`<h1>Tijdmachine</h1><p class="lead">Je reist alleen verder als de ladder onder je stevig staat: elk level van je huidige tijdperk moet minstens ★★ hebben voor de hoofdvraag. Teruggaan naar een tijdperk dat je al hebt bereikt, kost niets.</p>
@@ -718,7 +727,7 @@ function finalReport(){
  for(const r of rows){r.tot=r.v/r.m-1;const sc=r.f(r.v)/r.f(r.m);r.step=sc/prev-1;prev=sc;if(!r.corr&&(!big||Math.abs(r.step)>Math.abs(big.step)))big=r}
  const pc=x=>(x>0?'+':'')+fmt(x*100,2)+'%',mx=Math.max(.05,...rows.map(r=>Math.abs(r.tot)));
  const last=rows.find(r=>r.n.startsWith('Afstand verre'))||rows[rows.length-1];
- return`<div class="panel" id="rapport" style="border-color:var(--ref)"><p class="print-only" style="margin:0 0 4px">De Afstandsladder · eindrapport</p><div class="ctrl noprint" style="margin-top:0;justify-content:flex-end"><span class="info">Kies in het venster dat opent bij printer ‘Opslaan als PDF’.</span><button class="btn" data-print>PDF maken</button></div><h2 style="margin-top:0">Hoe ver zit jouw ladder ernaast?</h2>
+ return`<div class="panel" id="rapport" style="border-color:var(--ref)"><p class="print-only" style="margin:0 0 4px">De Afstandsladder · eindrapport</p><p class="aname" style="text-align:left;margin:0 0 8px">${astroName()}</p><div class="ctrl noprint" style="margin-top:0;justify-content:flex-end"><span class="info">Kies in het venster dat opent bij printer ‘Opslaan als PDF’.</span><button class="btn" data-print>PDF maken</button></div><h2 style="margin-top:0">Hoe ver zit jouw ladder ernaast?</h2>
  <p class="lead" style="color:var(--ink)">Jouw verre supernova staat volgens jouw ladder op <b class="you">${fmt(last.v,3)} ${last.u}</b>, de moderne waarde is ${fmt(last.m,3)} ${last.u}: <b class="you">${pc(last.tot)}</b>. Elke fout onderin de ladder werkt door naar boven.</p>
  <div class="scroll"><table><thead><tr><th>Trede</th><th>Jij</th><th>Modern</th><th style="text-align:left;min-width:180px">Afwijking</th><th>Erbij gekomen bij deze stap</th></tr></thead><tbody>
  ${rows.map(r=>{const w=Math.abs(r.tot)/mx*50;return`<tr><td>${r.n}<br><small class="info">${r.why}</small></td><td class="you">${fmt(r.v,3)} ${r.u}</td><td class="refc">${fmt(r.m,3)} ${r.u}</td>
@@ -1375,6 +1384,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.buy){const it=ITEMS.find(i=>i.id===t.dataset.buy);if(it&&S.credits>=it.cost&&!S.owned[it.id]){S.credits-=it.cost;S.owned[it.id]=true;save();toast(it.name+' gekocht');rerender()}return}
  if(t.dataset.travel){const n=+t.dataset.travel;if(eraDone(n-1)&&S.credits>=COST[n]){S.credits-=COST[n];S.eras[n]=true;save();toast('Welkom in '+ERAS[n-1].years.split('–')[0]+'!');go('lv:'+LV.find(l=>l.era===n).id)}return}
  if(t.hasAttribute('data-startgo')){startStep=+t.dataset.startgo||0;render();window.scrollTo(0,0);return}
+ if(t.hasAttribute('data-rename')){if(!S.final&&S.credits>=50){S.credits-=50;S.nameN=(S.nameN||0)+1;save();toast('Je heet nu '+astroName());rerender()}return}
  if(t.hasAttribute('data-print')){window.print();return}
  if(t.dataset.level){S.level=+t.dataset.level;save();toast('Je speelt op niveau '+'★'.repeat(S.level));go('home');return}
  if(t.hasAttribute('data-switch')){const m=document.createElement('div');m.className='modal-bg';m.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtit"><h2 id="mtit" style="margin-top:0">Opnieuw beginnen?</h2><p>Al je metingen, credits en instrumenten verdwijnen. Je kiest daarna opnieuw een niveau.</p><div class="ctrl" style="justify-content:flex-end"><button class="btn" data-mcancel>Annuleren</button><button class="btn pri" data-mrestart>Ja, opnieuw beginnen</button></div></div>`;document.body.appendChild(m);m.querySelector('[data-mcancel]').focus();m.addEventListener('click',e=>{if(e.target===m)m.remove()});m.addEventListener('keydown',e=>{if(e.key==='Escape')m.remove()});return}
@@ -1383,7 +1393,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.hasAttribute('data-autocheck')){const lv=LV.find(l=>'lv:'+l.id===S.screen);if(lv)autoCheck(lv);return}
  if(t.dataset.subsidy){const it=ITEMS.find(i=>i.id===t.dataset.subsidy);if(it&&S.credits<it.cost){S.subs=(S.subs||0)+1;S.credits=it.cost;save();toast('De sterrenwacht geeft je een subsidie');rerender()}return}
  if(t.dataset.subsidyt){const n=+t.dataset.subsidyt;if(S.credits<COST[n]){S.subs=(S.subs||0)+1;S.credits=COST[n];save();toast('De sterrenwacht geeft je een subsidie');rerender()}return}
- if(t.hasAttribute('data-final')){if(t.dataset.sure){S.final={res:{...S.res},best:{...S.best},when:new Date().toLocaleString('nl-NL',{dateStyle:'medium',timeStyle:'short'})};save();rerender()}else{t.dataset.sure='1';t.textContent='Zeker weten? Je ladder ligt dan vast. Klik nogmaals'}return}
+ if(t.hasAttribute('data-final')){if(t.dataset.sure){S.final={name:astroName(),res:{...S.res},best:{...S.best},when:new Date().toLocaleString('nl-NL',{dateStyle:'medium',timeStyle:'short'})};save();rerender()}else{t.dataset.sure='1';t.textContent='Zeker weten? Je ladder ligt dan vast. Klik nogmaals'}return}
  if(t.hasAttribute('data-unfinal')){S.final=null;save();toast('Eindrapport staat weer open');rerender();return}
  if(t.hasAttribute('data-code')){if($('#tcode').value.trim().toLowerCase()==='docent1838'){S.eras[2]=S.eras[3]=S.eras[4]=S.eras[5]=true;S.teacher=true;teacherFill();S.credits+=500;save();toast('Docentmodus: alles open, +500 credits');rerender();const d=document.querySelector('details.how');if(d)d.open=true}else toast('Onbekende code');return}
  if(t.hasAttribute('data-reset')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();W=world();save();toast('Voortgang gewist');go('home')}else{t.dataset.sure='1';t.textContent='Zeker weten? Klik nogmaals'}return}});
