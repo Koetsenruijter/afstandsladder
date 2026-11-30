@@ -288,7 +288,7 @@ const COST={2:100,3:120,4:150,5:180};
 const CKM=299792.458,TECHO=2*(1-0.7233)*1.496e8/CKM,LPK=1.2e36,MPC=3.0857e22;
 const FCAL=LPK/(4*Math.PI*(20.9e6*LJ*1000)**2),FFAR=LPK/(4*Math.PI*(300*MPC)**2);
 const cfM31=()=>(S.res.M31h||S.res.M31||2.5e6)/2.5e6, dCal=()=>20.9e6*cfM31();
-const GAL=[['Stelsel A',18],['Stelsel B',42],['Stelsel C',75],['Stelsel D',120],['Stelsel E',190],['Gastheer van jouw supernova',300]];
+const GAL=[['Stelsel A',18],['Stelsel B',42],['Stelsel C',75],['Stelsel D',120],['Stelsel E',190],['Stelsel van jouw supernova',300]];
 const galV=()=>{const r=mulberry(S.seed^0x6a1);return GAL.map(([,d])=>70*d+(r()-.5)*700)};
 const galD=()=>{const c=(S.res.dSN||978.5)/978.5;return GAL.map(([,d])=>d*c)};
 const H0exp=()=>{const v=galV(),d=galD();let a=0,b=0;d.forEach((x,i)=>{a+=v[i]*x;b+=x*x});return a/b};
