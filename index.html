@@ -121,6 +121,8 @@ sup{font-size:.7em;line-height:0;vertical-align:.55em}
 .how-card b{display:block;font-size:16px;margin-bottom:4px}.how-card p{margin:0;color:var(--mut,#9cadc9);font-size:15px;line-height:1.45}
 .start .sky{text-align:left;margin-top:16px;max-width:none}.start .lvl-cards{text-align:left;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.start .lvl-cards{grid-template-columns:1fr}}
 @media(max-width:760px){.how-cards{grid-template-columns:1fr 1fr}}@media(max-width:480px){.how-cards{grid-template-columns:1fr}}
+.modal-bg{position:fixed;inset:0;background:rgba(3,6,14,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:22px 24px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}.modal p{color:var(--mut);margin:.2em 0 1em}
 </style>
 </head>
 <body>
@@ -136,7 +138,7 @@ sup{font-size:.7em;line-height:0;vertical-align:.55em}
   </nav>
   <span class="lvlb" id="lvlb"></span>
   <div class="cred"><span id="cr">0</span> credits</div>
-  <button class="nb" id="swb" data-switch>Niveau wisselen</button>
+  <button class="nb" id="swb" data-switch>Opnieuw beginnen</button>
 </header>
 <main id="app"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -716,7 +718,7 @@ function finalReport(){
  for(const r of rows){r.tot=r.v/r.m-1;const sc=r.f(r.v)/r.f(r.m);r.step=sc/prev-1;prev=sc;if(!r.corr&&(!big||Math.abs(r.step)>Math.abs(big.step)))big=r}
  const pc=x=>(x>0?'+':'')+fmt(x*100,2)+'%',mx=Math.max(.05,...rows.map(r=>Math.abs(r.tot)));
  const last=rows.find(r=>r.n.startsWith('Afstand verre'))||rows[rows.length-1];
- return`<div class="panel" id="rapport" style="border-color:var(--ref)"><p class="print-only" style="margin:0 0 4px">De Afstandsladder · eindrapport</p><div class="ctrl noprint" style="margin-top:0;justify-content:flex-end"><button class="btn" data-print>Print of bewaar als pdf</button></div><h2 style="margin-top:0">Hoe ver zit jouw ladder ernaast?</h2>
+ return`<div class="panel" id="rapport" style="border-color:var(--ref)"><p class="print-only" style="margin:0 0 4px">De Afstandsladder · eindrapport</p><div class="ctrl noprint" style="margin-top:0;justify-content:flex-end"><span class="info">Kies in het venster dat opent bij printer ‘Opslaan als PDF’.</span><button class="btn" data-print>PDF maken</button></div><h2 style="margin-top:0">Hoe ver zit jouw ladder ernaast?</h2>
  <p class="lead" style="color:var(--ink)">Jouw verre supernova staat volgens jouw ladder op <b class="you">${fmt(last.v,3)} ${last.u}</b>, de moderne waarde is ${fmt(last.m,3)} ${last.u}: <b class="you">${pc(last.tot)}</b>. Elke fout onderin de ladder werkt door naar boven.</p>
  <div class="scroll"><table><thead><tr><th>Trede</th><th>Jij</th><th>Modern</th><th style="text-align:left;min-width:180px">Afwijking</th><th>Erbij gekomen bij deze stap</th></tr></thead><tbody>
  ${rows.map(r=>{const w=Math.abs(r.tot)/mx*50;return`<tr><td>${r.n}<br><small class="info">${r.why}</small></td><td class="you">${fmt(r.v,3)} ${r.u}</td><td class="refc">${fmt(r.m,3)} ${r.u}</td>
@@ -760,7 +762,9 @@ function mapSVG(R){const r=S.res,k=380/R,L=Math.log10(R),A=r.AU||AU,YOU='#ff8f5e
  /* Melkweg, schuin bekeken */
  if(r.ddc!=null||r.M31!=null){const o=vis(2000*LJ,1e99);if(o>.01){ell(GC,5e4*LJ,ci,1.5,'#141f38',o);
   if(5e4*LJ*k>8){const w=Math.max(1,Math.min(60,2300*LJ*k));[0,1].forEach(j=>{let d='';for(let t=0;t<=3.6;t+=.04){const[x,y]=P(ang((18+t*52)*233*LJ,(t*1.15+j*Math.PI)/D2R,GC));d+=(t?'L':'M')+f1(x)+' '+f1(y)}g+=`<path d="${d}" fill="none" stroke="#3b4c78" stroke-width="${f1(w)}" stroke-linecap="round" opacity="${(o*.8).toFixed(2)}"/>`})}
-  ell(GC,5000*LJ,Math.max(ci,.7),1,'#3a3550',o)}
+  if(5e4*LJ*k>15){const q=mulberry(S.seed^0x3e1);for(let i=0;i<900;i++){let p;if(q()<.6){const t=q()*3.6,j=q()<.5?0:1,rr=(18+t*52)*233,a=t*1.15+j*Math.PI,sc=900+rr*.06;p=[GC[0]+(rr*Math.cos(a)+(q()-.5)*2*sc)*LJ,GC[1]+(rr*Math.sin(a)+(q()-.5)*2*sc)*LJ,(q()-.5)*900*LJ]}else{const rr=-12000*Math.log(1-q()*.98),a=q()*7;p=[GC[0]+rr*Math.cos(a)*LJ,GC[1]+rr*Math.sin(a)*LJ,(q()-.5)*1200*LJ]}const sz=.5+q()*.9,op=.25+q()*.55;const[x,y]=P(p);if(inV(x,y,2))g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${sz.toFixed(1)}" fill="#dfe6f5" opacity="${(o*op).toFixed(2)}"/>`}
+   const[gx,gy]=P(GC),gr=9000*LJ*k;g+=`<defs><radialGradient id="mwglow"><stop offset="0" stop-color="#fff1d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff1d6" stop-opacity="0"/></radialGradient></defs><ellipse cx="${f1(gx)}" cy="${f1(gy)}" rx="${f1(gr)}" ry="${f1(gr*Math.max(ci,.6))}" fill="url(#mwglow)" opacity="${o.toFixed(2)}"/>`}
+  ell(GC,5000*LJ,Math.max(ci,.7),1,'#3a3550',o*.6)}
   text(GC,0,-12,'centrum van de Melkweg',vis(8000*LJ,4e5*LJ),{a:'middle',c:GREY,s:13});text(GC,0,-24,'Melkweg',vis(5e5*LJ,2e7*LJ),{a:'middle'})}
  if(r.M31!=null){const m=gal(121.2,-21.6,r.M31*LJ),o=vis(1.2e5*LJ,1e99);ell(m,1.1e5*LJ,.32,2.5,'#e8dcc8',o*.75,-38);line(SUN,m,vis(1.2e5*LJ,2e8*LJ));text(m,0,-14,'Andromeda: '+fmt(r.M31/1e6,3)+' miljoen lj',vis(1.2e5*LJ,4e7*LJ),{a:'middle',c:YOU});
   const p33=gal(133.6,-31.3,2.73e6*LJ);ell(p33,3e4*LJ,.6,2,GREY,vis(3e4*LJ,1e99)*.8,20);text(p33,8,-6,'M33',vis(1.5e5*LJ,2e7*LJ),{c:GREY,s:12});
@@ -768,6 +772,7 @@ function mapSVG(R){const r=S.res,k=380/R,L=Math.log10(R),A=r.AU||AU,YOU='#ff8f5e
    line(pl,p,vis(3e4*LJ,3e6*LJ)*.8,GREY,'3 4');ell(p,s*LJ,.7,2,GREY,o*.8);text(p,10,i?16:-6,n,vis(3e4*LJ,6e5*LJ),{c:GREY,s:12})})}
  if(r.ddc!=null){const p=gal(105.2,.5,r.ddc*LJ),o=vis(100*LJ,4e5*LJ);line(SUN,p,o);disc(p,0,4,YOU,o);text(p,8,-8,'δ Cephei: '+fmt(r.ddc,3)+' lj',vis(100*LJ,1.5e4*LJ),{c:YOU})}
  /* buurt van de zon */
+ if(r.d61!=null){const q=mulberry(S.seed^0x57a);for(let j=0;j<8;j++){const Ly=10**(1+.5*j),Lk=Ly*LJ,o=vis(Lk/3.5,Lk*1.1),H=Math.min(Ly,600);for(let i=0;i<170;i++){let u,v;do{u=q()*2-1;v=q()*2-1}while(u*u+v*v>1);const w=(q()*2-1),sz=.8+q()*1.1,op=.55+q()*.45;if(o<=.01)continue;if(Ly<=600&&u*u+v*v+w*w>1)continue;const p=[u*Lk,v*Lk,w*H*LJ];if(Math.hypot(p[0],p[1],p[2])<3.5*LJ)continue;const[x,y]=P(p);if(inV(x,y,2))g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${sz.toFixed(1)}" fill="#c9d3ea" opacity="${(o*op).toFixed(2)}"/>`}}}
  if(r.d61!=null){[['α Centauri',4.37,150],['ster van Barnard',5.96,105],['Sirius',8.6,245],['ε Eridani',10.5,282],['Procyon',11.5,312],['τ Ceti',11.9,340],['Altair',16.7,70],['Wega',25,95]].forEach(([n,d,a])=>{const p=ang(d*LJ,a);disc(p,0,2.5,'#cfd8ea',vis(.3*LJ,3e4*LJ));text(p,6,-5,n,vis(1.2*LJ,160*LJ),{c:GREY,s:12})});
   const p=gal(82.3,-5.8,r.d61*LJ),o=vis(.5*LJ,5e3*LJ);line(SUN,p,vis(.5*LJ,800*LJ));disc(p,0,4.5,YOU,o);text(p,8,-8,'61 Cygni: '+fmt(r.d61,3)+' lj',vis(.5*LJ,600*LJ),{c:YOU})}
  if(r.dhya!=null){const p=gal(180.1,-22.3,r.dhya*LJ),o=vis(12*LJ,3e4*LJ);line(SUN,p,vis(12*LJ,3e3*LJ));ell(p,10*LJ,1,3,'#cfd8ea',o*.6);text(p,10,14,'Hyaden: '+fmt(r.dhya,3)+' lj',vis(12*LJ,3e3*LJ),{c:YOU})}
@@ -1372,7 +1377,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.hasAttribute('data-startgo')){startStep=+t.dataset.startgo||0;render();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-print')){window.print();return}
  if(t.dataset.level){S.level=+t.dataset.level;save();toast('Je speelt op niveau '+'★'.repeat(S.level));go('home');return}
- if(t.hasAttribute('data-switch')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();W=world();startStep=0;save();stopAll();render();window.scrollTo(0,0)}else{t.dataset.sure='1';t.textContent='Opnieuw beginnen? Klik nogmaals';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='Niveau wisselen'}},4000)}return}
+ if(t.hasAttribute('data-switch')){const m=document.createElement('div');m.className='modal-bg';m.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtit"><h2 id="mtit" style="margin-top:0">Opnieuw beginnen?</h2><p>Al je metingen, credits en instrumenten verdwijnen. Je kiest daarna opnieuw een niveau.</p><div class="ctrl" style="justify-content:flex-end"><button class="btn" data-mcancel>Annuleren</button><button class="btn pri" data-mrestart>Ja, opnieuw beginnen</button></div></div>`;document.body.appendChild(m);m.querySelector('[data-mcancel]').focus();m.addEventListener('click',e=>{if(e.target===m)m.remove()});m.addEventListener('keydown',e=>{if(e.key==='Escape')m.remove()});return}
+ if(t.hasAttribute('data-mcancel')){t.closest('.modal-bg').remove();return}
+ if(t.hasAttribute('data-mrestart')){t.closest('.modal-bg').remove();try{localStorage.removeItem(KEY)}catch(e){}S=fresh();W=world();startStep=0;save();stopAll();render();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-autocheck')){const lv=LV.find(l=>'lv:'+l.id===S.screen);if(lv)autoCheck(lv);return}
  if(t.dataset.subsidy){const it=ITEMS.find(i=>i.id===t.dataset.subsidy);if(it&&S.credits<it.cost){S.subs=(S.subs||0)+1;S.credits=it.cost;save();toast('De sterrenwacht geeft je een subsidie');rerender()}return}
  if(t.dataset.subsidyt){const n=+t.dataset.subsidyt;if(S.credits<COST[n]){S.subs=(S.subs||0)+1;S.credits=COST[n];save();toast('De sterrenwacht geeft je een subsidie');rerender()}return}
