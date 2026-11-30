@@ -29,8 +29,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 main{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 72px}
 .lead{color:var(--mut);max-width:70ch;font-size:17px}
 .yr{color:var(--mut);margin:0 0 4px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero svg{width:100%;height:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+.hero svg{width:100%;max-width:720px;height:auto;justify-self:center}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 .era{margin-top:34px}
 .era>header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ln);padding-bottom:6px;margin-bottom:14px}
@@ -557,10 +557,22 @@ function homePage(){
      return`<button class="card" data-go="lv:${l.id}" ${open?'':'disabled'}><small>${l.when}</small><b>${l.title}</b><span class="stars" aria-label="${st} van 3 sterren">${starStr(st)}</span>${open?'':`<small>${S.eras[l.era]?'Eerst de vorige trede halen':'Tijdperk nog op slot'}</small>`}${l.alt?'<small class="refc">Keuzelevel: Mars óf Venus is genoeg</small>':''}${open&&st===1?'<small>Voor de tijdmachine heb je een goede meting (★★) nodig</small>':''}</button>`}).join('')}</div>
      ${e.n===5&&lvDone(LV.find(l=>l.id==='hbl'))?'<p class="ok" style="margin-top:12px">Je hebt de hele ladder beklommen, van een stok in Alexandrië tot de leeftijd van het heelal. Bekijk je route op de kaart.</p>':''}</section>`}).join('')}
 
-function miniLadder(){const rows=[['Aarde','R'],['Maan','dmoon'],['Zon (AE)','AU'],['61 Cygni','d61'],['Andromeda','M31'],['Heelal','dSN']];
-  return`<svg viewBox="0 0 360 230" role="img" aria-label="Schematische ladder van aarde tot heelal">${rows.map(([n,k],i)=>{const y=205-i*36,done=k&&S.res[k]!=null;
-  return`<line x1="30" x2="240" y1="${y}" y2="${y}" stroke="${done?'#ff8f5e':'#26365a'}" stroke-width="${done?4:3}" stroke-linecap="round"/><text x="252" y="${y+5}" fill="${done?'#e8ecf4':'#9cadc9'}" font-size="14">${n}</text>`}).join('')}
-  <line x1="30" x2="30" y1="20" y2="215" stroke="#9cadc9" stroke-width="3"/><line x1="240" x2="240" y1="20" y2="215" stroke="#9cadc9" stroke-width="3"/></svg>`}
+function miniLadder(){const CY=180,H=x=>10+(x-24)/(512-24)*132,top=x=>CY-H(x),bot=x=>CY+H(x);
+ const Z=[[24,74,'Maan','1 lichtseconde',['schaduwen','en hoeken'],'dmoon'],[74,152,'Zonnestelsel','10⁻⁵ lj',['parallax','en radar'],'AU'],[152,234,'Nabije sterren','10 lj',['parallax'],'d61'],
+  [234,320,'Melkweg','10⁴ lj',['hoofdreeks','passen'],'ddc'],[320,412,'Sterrenstelsels','10⁶ lj',['Cepheïden'],'M31'],[412,512,'Verre heelal','10⁹ lj',['supernova’s,','wet van Hubble'],'dSN']];
+ const t=(x,y,s,o='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" ${o}>${s}</text>`;
+ const poly=(x0,x1)=>`${x0},${top(x0).toFixed(1)} ${x1},${top(x1).toFixed(1)} ${x1},${bot(x1).toFixed(1)} ${x0},${bot(x0).toFixed(1)}`;
+ const icon=[x=>`<circle cx="${x}" cy="${CY}" r="4" fill="#e8e4d8"/>`,
+  x=>`<circle cx="${x+6}" cy="${CY}" r="6" fill="#ffd98a"/><path d="M${x-14} ${CY+16} A22 22 0 0 1 ${x-14} ${CY-16}" fill="none" stroke="#7cc4ff" stroke-opacity=".7"/><circle cx="${x-17}" cy="${CY-4}" r="2.2" fill="#7cc4ff"/>`,
+  x=>[[-14,-16],[6,-22],[-4,6],[14,10],[-16,22],[8,-4]].map(([dx,dy],i)=>`<circle cx="${x+dx}" cy="${CY+dy}" r="${i%2?1.6:2.4}" fill="#e8ecf4"/>`).join(''),
+  x=>`<ellipse cx="${x}" cy="${CY}" rx="26" ry="9" fill="#3b4c78" opacity=".9"/><ellipse cx="${x}" cy="${CY}" rx="7" ry="4" fill="#cfc6e8"/>`,
+  x=>[[-18,-16,14],[16,12,11],[-6,26,8]].map(([dx,dy,r])=>`<ellipse cx="${x+dx}" cy="${CY+dy}" rx="${r}" ry="${r*.45}" fill="#9cadc9" opacity=".75" transform="rotate(-25 ${x+dx} ${CY+dy})"/>`).join(''),
+  x=>{const r=mulberry(77);let o='';for(let i=0;i<40;i++)o+=`<ellipse cx="${(x-50+r()*100).toFixed(1)}" cy="${(CY-70+r()*140).toFixed(1)}" rx="${(1+r()*2.2).toFixed(1)}" ry="1" fill="#9cadc9" opacity="${(.4+r()*.5).toFixed(2)}"/>`;return o}];
+ return`<svg viewBox="0 0 520 352" role="img" aria-label="De afstandsladder als een steeds wijdere trechter: van de maan via het zonnestelsel, nabije sterren, de Melkweg en andere sterrenstelsels naar het verre heelal, met bij elke stap de meetmethode" style="font-family:'Source Sans 3',sans-serif">
+ ${Z.map(([x0,x1,n,sc,m,k],i)=>{const done=S.res[k]!=null,xm=(x0+x1)/2;return`<polygon points="${poly(x0,x1)}" fill="${done?'#3a2418':i%2?'#111b30':'#0e1628'}" stroke="#26365a"/>${icon[i](xm)}
+  ${t(xm,top(xm)-(i%2||!i?32:20),n,`font-size="12.5" font-weight="600" fill="${done?'#ff8f5e':'#e8ecf4'}"`)}${t(xm,top(xm)-(i%2||!i?19:7),sc,'font-size="11" fill="#9cadc9"')}
+  ${m.map((l,j)=>t(xm,bot(xm)+15+j*13,l,'font-size="11" fill="#9cadc9"')).join('')}`}).join('')}
+ <circle cx="16" cy="${CY}" r="9" fill="#7cc4ff"/>${t(16,CY-15,'aarde','font-size="11" fill="#7cc4ff"')}</svg>`}
 
 function levelPage(lv){
   return`<button class="btn" data-go="home">← Overzicht</button>
