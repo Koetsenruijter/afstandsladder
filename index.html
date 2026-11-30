@@ -621,7 +621,7 @@ const LEVELS=[
  {n:1,t:'Verkenner',d:'Jij doet de waarnemingen en vult je metingen in. Alle berekeningen doet het spel voor je, en het laat zien hoe. Als je goed meet, verdien je ruim genoeg credits om alle instrumenten te kopen.'},
  {n:2,t:'Waarnemer',d:'Ook hier rekent het spel voor je. Maar je credits zijn krap: je kunt niet alles kopen. Spaar voor de instrumenten die je echt nodig hebt, en meet zo nauwkeurig mogelijk.'},
  {n:3,t:'Astronoom',d:'Je doet alle berekeningen zelf, met het stappenplan als hulp. Als je goed meet, verdien je ruim genoeg credits om alle instrumenten te kopen.'},
- {n:4,t:'Meester-astronoom',d:'Je doet alle berekeningen zelf, je credits zijn krap en de beoordeling is strenger. Alleen nauwkeurige metingen en slimme keuzes brengen je tot het einde.'}];
+ {n:4,t:'Meester-astronoom',d:'Je doet alle berekeningen zelf, met het stappenplan als hulp. Je credits zijn krap en de beoordeling is strenger. Alleen nauwkeurige metingen en slimme keuzes brengen je tot het einde.'}];
 const AUTO={
 era:{m:[{id:'m_s',label:'Lengte van de schaduw s',unit:'cm',exp:()=>200*Math.tan(W.alpha)}],
  f:m=>{const a=Math.atan(m.m_s/200),R=800/a;return{vals:{alpha:a/D2R,R},steps:[`tan α = s / h = ${fmt(m.m_s,3)} cm / 200 cm, dus α = ${fmt(a/D2R,3)}° = ${fmt(a,3)} rad`,`R = boog / α = 800 km / ${fmt(a,3)} = ${fmt(R,4)} km`]}}},
