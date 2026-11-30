@@ -30,7 +30,7 @@ main{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 7
 .lead{color:var(--mut);max-width:70ch;font-size:17px}
 .yr{color:var(--mut);margin:0 0 4px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
-.hero svg{width:100%;max-width:720px;height:auto;justify-self:center}
+.hero svg{width:100%;max-width:760px;height:auto;justify-self:start}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 .era{margin-top:34px}
 .era>header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ln);padding-bottom:6px;margin-bottom:14px}
@@ -113,6 +113,14 @@ sup{font-size:.7em;line-height:0;vertical-align:.55em}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .print-only{display:none}
 @media print{body{background:#fff!important}body>*:not(#app){display:none!important}#app{padding:0!important;margin:0!important;max-width:none!important}#app>:not(#rapport){display:none!important}#rapport{margin:0!important;background:#fff!important;border:none!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#rapport *{color:#111!important;border-color:#bbb!important}#rapport .you{color:#c2410c!important}#rapport .trk{background:#e8e8e8!important}#rapport .print-only{display:block;font-weight:600}#rapport .noprint{display:none}}
+.start{max-width:900px;margin:0 auto;text-align:center}.start+.start{margin-top:44px}
+.start h1{margin-top:clamp(12px,3vw,32px)}.start .lead{max-width:700px;margin:0 auto}.start>svg{display:block;width:100%;height:auto;margin:22px auto 4px}
+.ctrl.c{justify-content:center}.btn.big{font-size:18px;padding:12px 28px;min-height:52px}
+.how-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;text-align:left}
+.how-card{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:16px}.how-card svg{width:30px;height:30px;fill:none;stroke:var(--you);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:8px}
+.how-card b{display:block;font-size:16px;margin-bottom:4px}.how-card p{margin:0;color:var(--mut,#9cadc9);font-size:15px;line-height:1.45}
+.start .sky{text-align:left;margin-top:16px;max-width:none}.start .lvl-cards{text-align:left;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.start .lvl-cards{grid-template-columns:1fr}}
+@media(max-width:760px){.how-cards{grid-template-columns:1fr 1fr}}@media(max-width:480px){.how-cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -532,19 +540,28 @@ function render(){$('#cr').textContent=S.credits;$('#lvlb').textContent=S.level?
   else{S.screen='home';app.innerHTML=homePage()}}
 
 let startStep=0;
-function startPage(){return startStep===0?`<section class="hero"><div><h1>De Afstandsladder</h1>
- <p class="lead">Hoe ver weg staan de maan, de zon, de sterren en de verste sterrenstelsels? Niemand kan er met een meetlint naartoe. Toch weten we het, dankzij een slimme ladder van meetmethoden. In dit spel beklim je die ladder zelf, van een stok in de oudheid tot de leeftijd van het heelal.</p></div>${miniLadder()}</section>
- <section class="panel"><h2 style="margin-top:0">Zo werkt het</h2><ol>
- <li><b>Waarnemen.</b> Elk level is een echte historische meting: een schaduw, een maansverduistering, een parallax, een veranderlijke ster. Je doet de waarneming zelf in een simulatie.</li>
- <li><b>Meten en rekenen.</b> Je leest af wat je ziet en rekent de afstand uit. Bij ‘Hoe werkt dit?’ staat een stappenplan.</li>
- <li><b>Elke trede leunt op de vorige.</b> Je gebruikt steeds je eigen eerdere uitkomsten. Een fout onderin de ladder werkt door tot bovenaan.</li>
- <li><b>Credits en instrumenten.</b> Je krijgt een oordeel van slechte tot uitstekende meting, en credits. Daarmee koop je betere instrumenten in de winkel.</li>
- <li><b>Tijdmachine.</b> Met minstens één goede meting bij elk level van een tijdperk reis je door naar het volgende. Schrijf je reiswachtwoord op: daarmee ga je op elke laptop verder.</li>
- <li><b>Eindrapport.</b> Aan het eind zie je hoe ver jouw ladder naast de werkelijkheid zit, en waar je grootste fout ontstond.</li></ol>
+const HWI={
+ eye:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+ ladder:'<path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/>',
+ coin:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.7-2.5 2-2.5.8-2.5 2 1.1 2 2.5 2 2.5-.8 2.5-2"/>',
+ time:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',
+ doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'};
+const HWS=[['eye','Waarnemen','Elk level is een echte historische meting: een schaduw, een maansverduistering, een parallax. Je doet de waarneming zelf in een simulatie.'],
+ ['calc','Meten en rekenen','Je leest af wat je ziet en rekent de afstand uit. Bij ‘Hoe werkt dit?’ staat een stappenplan.'],
+ ['ladder','Elke trede leunt op de vorige','Je rekent met je eigen eerdere uitkomsten. Een fout onderin de ladder werkt door tot bovenaan.'],
+ ['coin','Credits en instrumenten','Elke meting krijgt een oordeel, van slecht tot uitstekend, en levert credits op. Daarmee koop je betere instrumenten.'],
+ ['time','Tijdmachine','Met minstens één goede meting bij elk level van een tijdperk reis je door. Met je reiswachtwoord speel je op elke computer verder.'],
+ ['doc','Eindrapport','Aan het eind zie je hoe ver jouw ladder naast de werkelijkheid zit, en waar je grootste fout ontstond.']];
+function startPage(){return startStep===0?`<section class="start"><h1>De Afstandsladder</h1>
+ <p class="lead">Hoe ver weg staan de maan, de zon, de sterren en de verste sterrenstelsels? Niemand kan er met een meetlint naartoe. Toch weten we het, dankzij een slimme ladder van meetmethoden. In dit spel beklim je die ladder zelf, van een stok in de oudheid tot de leeftijd van het heelal.</p>
+ ${miniLadder()}
+ <div class="ctrl c"><button class="btn pri big" data-startgo>Beginnen →</button></div></section>
+ <section class="start"><h2>Zo werkt het</h2><div class="how-cards">${HWS.map(([ic,t,d])=>`<div class="how-card"><svg viewBox="0 0 24 24" aria-hidden="true">${HWI[ic]}</svg><b>${t}</b><p>${d}</p></div>`).join('')}</div>
  <p class="sky"><b>Iedereen speelt in een eigen universum.</b> De afstanden en maten wijken bij jou net iets af van die bij andere spelers: jouw maan staat bijvoorbeeld net iets verder weg of dichterbij, en jouw sterren hebben een iets andere parallax. Speel je samen met anderen? Vergelijk dan je methode, niet je getal.</p>
- <div class="ctrl"><button class="btn pri" data-startgo>Beginnen →</button></div></section>`:`<section class="panel"><h2 style="margin-top:0">Kies je niveau</h2><p class="info" style="margin-top:0">Je speelt het hele spel op dit niveau. Wil je later wisselen, dan begin je helemaal opnieuw.</p>
+ <div class="ctrl c"><button class="btn pri big" data-startgo>Beginnen →</button></div></section>`:`<section class="start"><h1>Kies je niveau</h1><p class="lead">Je speelt het hele spel op dit niveau. Wil je later wisselen, dan begin je helemaal opnieuw.</p>
  <div class="lvl-cards">${LEVELS.map(l=>`<button class="card" data-level="${l.n}"><span class="stars" style="font-size:20px">${'★'.repeat(l.n)}</span><b>${l.t}</b><small style="color:var(--ink);font-size:15px">${l.d}</small></button>`).join('')}</div>
- <div class="ctrl"><button class="btn" data-startback>← Terug naar de uitleg</button></div></section>`}
+ <div class="ctrl c"><button class="btn" data-startback>← Terug naar de uitleg</button></div></section>`}
 
 function homePage(){
   return`<section class="hero"><div><h1>Meet het heelal, trede voor trede</h1>
@@ -557,7 +574,7 @@ function homePage(){
      return`<button class="card" data-go="lv:${l.id}" ${open?'':'disabled'}><small>${l.when}</small><b>${l.title}</b><span class="stars" aria-label="${st} van 3 sterren">${starStr(st)}</span>${open?'':`<small>${S.eras[l.era]?'Eerst de vorige trede halen':'Tijdperk nog op slot'}</small>`}${l.alt?'<small class="refc">Keuzelevel: Mars óf Venus is genoeg</small>':''}${open&&st===1?'<small>Voor de tijdmachine heb je een goede meting (★★) nodig</small>':''}</button>`}).join('')}</div>
      ${e.n===5&&lvDone(LV.find(l=>l.id==='hbl'))?'<p class="ok" style="margin-top:12px">Je hebt de hele ladder beklommen, van een stok in Alexandrië tot de leeftijd van het heelal. Bekijk je route op de kaart.</p>':''}</section>`}).join('')}
 
-function miniLadder(){const CY=180,H=x=>10+(x-24)/(512-24)*132,top=x=>CY-H(x),bot=x=>CY+H(x);
+function miniLadder(){const CY=146,H=x=>8+(x-24)/(512-24)*104,top=x=>CY-H(x),bot=x=>CY+H(x);
  const Z=[[24,74,'Maan','1 lichtseconde',['schaduwen','en hoeken'],'dmoon'],[74,152,'Zonnestelsel','10⁻⁵ lj',['parallax','en radar'],'AU'],[152,234,'Nabije sterren','10 lj',['parallax'],'d61'],
   [234,320,'Melkweg','10⁴ lj',['hoofdreeks','passen'],'ddc'],[320,412,'Sterrenstelsels','10⁶ lj',['Cepheïden'],'M31'],[412,512,'Verre heelal','10⁹ lj',['supernova’s,','wet van Hubble'],'dSN']];
  const t=(x,y,s,o='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" ${o}>${s}</text>`;
@@ -567,8 +584,8 @@ function miniLadder(){const CY=180,H=x=>10+(x-24)/(512-24)*132,top=x=>CY-H(x),bo
   x=>[[-14,-16],[6,-22],[-4,6],[14,10],[-16,22],[8,-4]].map(([dx,dy],i)=>`<circle cx="${x+dx}" cy="${CY+dy}" r="${i%2?1.6:2.4}" fill="#e8ecf4"/>`).join(''),
   x=>`<ellipse cx="${x}" cy="${CY}" rx="26" ry="9" fill="#3b4c78" opacity=".9"/><ellipse cx="${x}" cy="${CY}" rx="7" ry="4" fill="#cfc6e8"/>`,
   x=>[[-18,-16,14],[16,12,11],[-6,26,8]].map(([dx,dy,r])=>`<ellipse cx="${x+dx}" cy="${CY+dy}" rx="${r}" ry="${r*.45}" fill="#9cadc9" opacity=".75" transform="rotate(-25 ${x+dx} ${CY+dy})"/>`).join(''),
-  x=>{const r=mulberry(77);let o='';for(let i=0;i<40;i++)o+=`<ellipse cx="${(x-50+r()*100).toFixed(1)}" cy="${(CY-70+r()*140).toFixed(1)}" rx="${(1+r()*2.2).toFixed(1)}" ry="1" fill="#9cadc9" opacity="${(.4+r()*.5).toFixed(2)}"/>`;return o}];
- return`<svg viewBox="0 0 520 352" role="img" aria-label="De afstandsladder als een steeds wijdere trechter: van de maan via het zonnestelsel, nabije sterren, de Melkweg en andere sterrenstelsels naar het verre heelal, met bij elke stap de meetmethode" style="font-family:'Source Sans 3',sans-serif">
+  x=>{const r=mulberry(77);let o='';for(let i=0;i<40;i++)o+=`<ellipse cx="${(x-50+r()*100).toFixed(1)}" cy="${(CY-56+r()*112).toFixed(1)}" rx="${(1+r()*2.2).toFixed(1)}" ry="1" fill="#9cadc9" opacity="${(.4+r()*.5).toFixed(2)}"/>`;return o}];
+ return`<svg viewBox="0 0 520 286" role="img" aria-label="De afstandsladder als een steeds wijdere trechter: van de maan via het zonnestelsel, nabije sterren, de Melkweg en andere sterrenstelsels naar het verre heelal, met bij elke stap de meetmethode" style="font-family:'Source Sans 3',sans-serif">
  ${Z.map(([x0,x1,n,sc,m,k],i)=>{const done=S.res[k]!=null,xm=(x0+x1)/2;return`<polygon points="${poly(x0,x1)}" fill="${done?'#3a2418':i%2?'#111b30':'#0e1628'}" stroke="#26365a"/>${icon[i](xm)}
   ${t(xm,top(xm)-(i%2||!i?32:20),n,`font-size="12.5" font-weight="600" fill="${done?'#ff8f5e':'#e8ecf4'}"`)}${t(xm,top(xm)-(i%2||!i?19:7),sc,'font-size="11" fill="#9cadc9"')}
   ${m.map((l,j)=>t(xm,bot(xm)+15+j*13,l,'font-size="11" fill="#9cadc9"')).join('')}`}).join('')}
