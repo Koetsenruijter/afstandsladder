@@ -114,7 +114,7 @@ sup{font-size:.7em;line-height:0;vertical-align:.55em}
 .print-only{display:none}
 @media print{body{background:#fff!important}body>*:not(#app){display:none!important}#app{padding:0!important;margin:0!important;max-width:none!important}#app>:not(#rapport){display:none!important}#rapport{margin:0!important;background:#fff!important;border:none!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#rapport *{color:#111!important;border-color:#bbb!important}#rapport .you{color:#c2410c!important}#rapport .trk{background:#e8e8e8!important}#rapport .print-only{display:block;font-weight:600}#rapport .noprint{display:none}}
 .start{max-width:900px;margin:0 auto;text-align:center}.start+.start{margin-top:44px}
-.start h1{margin-top:clamp(12px,3vw,32px)}.start .lead{max-width:700px;margin:0 auto}.start>svg{display:block;width:100%;height:auto;margin:22px auto 4px}
+.start h1{margin-top:clamp(12px,3vw,32px)}.start .how-cards{margin-top:22px}.start .lead{max-width:700px;margin:0 auto}.start>svg{display:block;width:100%;height:auto;margin:22px auto 4px}
 .ctrl.c{justify-content:center}.btn.big{font-size:18px;padding:12px 28px;min-height:52px}
 .how-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;text-align:left}
 .how-card{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:16px}.how-card svg{width:30px;height:30px;fill:none;stroke:var(--you);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:8px}
@@ -556,12 +556,11 @@ const HWS=[['eye','Waarnemen','Elk level is een echte historische meting: een sc
 function startPage(){return startStep===0?`<section class="start"><h1>De Afstandsladder</h1>
  <p class="lead">Hoe ver weg staan de maan, de zon, de sterren en de verste sterrenstelsels? Niemand kan er met een meetlint naartoe. Toch weten we het, dankzij een slimme ladder van meetmethoden. In dit spel beklim je die ladder zelf, van een stok in de oudheid tot de leeftijd van het heelal.</p>
  ${miniLadder()}
- <div class="ctrl c"><button class="btn pri big" data-startgo>Beginnen →</button></div></section>
- <section class="start"><h2>Zo werkt het</h2><div class="how-cards">${HWS.map(([ic,t,d])=>`<div class="how-card"><svg viewBox="0 0 24 24" aria-hidden="true">${HWI[ic]}</svg><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+ <div class="ctrl c"><button class="btn pri big" data-startgo="1">Zo werkt het →</button></div></section>`:startStep===1?`<section class="start"><h1>Zo werkt het</h1><div class="how-cards">${HWS.map(([ic,t,d])=>`<div class="how-card"><svg viewBox="0 0 24 24" aria-hidden="true">${HWI[ic]}</svg><b>${t}</b><p>${d}</p></div>`).join('')}</div>
  <p class="sky"><b>Iedereen speelt in een eigen universum.</b> De afstanden en maten wijken bij jou net iets af van die bij andere spelers: jouw maan staat bijvoorbeeld net iets verder weg of dichterbij, en jouw sterren hebben een iets andere parallax. Speel je samen met anderen? Vergelijk dan je methode, niet je getal.</p>
- <div class="ctrl c"><button class="btn pri big" data-startgo>Beginnen →</button></div></section>`:`<section class="start"><h1>Kies je niveau</h1><p class="lead">Je speelt het hele spel op dit niveau. Wil je later wisselen, dan begin je helemaal opnieuw.</p>
+ <div class="ctrl c"><button class="btn" data-startgo="0">← Terug</button><button class="btn pri big" data-startgo="2">Beginnen →</button></div></section>`:`<section class="start"><h1>Kies je niveau</h1><p class="lead">Je speelt het hele spel op dit niveau. Wil je later wisselen, dan begin je helemaal opnieuw.</p>
  <div class="lvl-cards">${LEVELS.map(l=>`<button class="card" data-level="${l.n}"><span class="stars" style="font-size:20px">${'★'.repeat(l.n)}</span><b>${l.t}</b><small style="color:var(--ink);font-size:15px">${l.d}</small></button>`).join('')}</div>
- <div class="ctrl c"><button class="btn" data-startback>← Terug naar de uitleg</button></div></section>`}
+ <div class="ctrl c"><button class="btn" data-startgo="1">← Terug naar de uitleg</button></div></section>`}
 
 function homePage(){
   return`<section class="hero"><div><h1>Meet het heelal, trede voor trede</h1>
@@ -1370,7 +1369,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.mapz){mapGo((S.mapZ||0)+(+t.dataset.mapz)*57);return}
  if(t.dataset.buy){const it=ITEMS.find(i=>i.id===t.dataset.buy);if(it&&S.credits>=it.cost&&!S.owned[it.id]){S.credits-=it.cost;S.owned[it.id]=true;save();toast(it.name+' gekocht');rerender()}return}
  if(t.dataset.travel){const n=+t.dataset.travel;if(eraDone(n-1)&&S.credits>=COST[n]){S.credits-=COST[n];S.eras[n]=true;S.codes=S.codes||{};S.codes[n]=makeCode(n);S.newCode=S.codes[n];save();toast('Welkom in '+ERAS[n-1].years.split('–')[0]+'!');go('lv:'+LV.find(l=>l.era===n).id)}return}
- if(t.hasAttribute('data-startgo')||t.hasAttribute('data-startback')){startStep=t.hasAttribute('data-startgo')?1:0;render();window.scrollTo(0,0);return}
+ if(t.hasAttribute('data-startgo')){startStep=+t.dataset.startgo||0;render();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-print')){window.print();return}
  if(t.dataset.level){S.level=+t.dataset.level;save();toast('Je speelt op niveau '+'★'.repeat(S.level));go('home');return}
  if(t.hasAttribute('data-switch')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();W=world();startStep=0;save();stopAll();render();window.scrollTo(0,0)}else{t.dataset.sure='1';t.textContent='Opnieuw beginnen? Klik nogmaals';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='Niveau wisselen'}},4000)}return}
