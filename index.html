@@ -125,8 +125,9 @@ sup{font-size:.7em;line-height:0;vertical-align:.55em}
 </head>
 <body>
 <header class="top">
-  <button class="brand" data-go="home">De Afstandsladder</button>
+  <button class="brand" data-go="intro">De Afstandsladder</button>
   <nav aria-label="Hoofdmenu">
+    <button class="nb" data-go="intro">Uitleg</button>
     <button class="nb" data-go="home">Levels</button>
     <button class="nb" data-go="ladder">Ladder</button>
     <button class="nb" data-go="map">Kaart</button>
@@ -284,12 +285,6 @@ const LV=[
 const AUkm=()=>S.res.AU||AU;
 const basis=()=>2*(S.res.R||6371)*Math.sin(21.95*D2R);
 const COST={2:100,3:120,4:150,5:180};
-const CODEW={2:'KEPLER',3:'BESSEL',4:'LEAVITT',5:'HUBBLE'},BUDGET={2:200,3:150,4:200,5:200};
-function makeCode(n){const v=n===2?Math.round(S.res.R):n===5?Math.round(S.res.M31/1e4):Math.round(S.res.AU/1e5);return CODEW[n]+'-'+v+'-'+(S.level||3)}
-function useCode(str){const m=String(str).trim().toUpperCase().replace(/\s+/g,'').match(/^(KEPLER|BESSEL|LEAVITT|HUBBLE)-?(\d{2,5})(?:-([1-4]))?$/);if(!m)return 0;
- const n=+Object.keys(CODEW).find(k=>CODEW[k]===m[1]),v=+m[2];
- if(n===2){if(v<3000||v>12000)return 0;S.res.R=v}else if(n===5){if(v<30||v>1500)return 0;S.res.M31=v*1e4}else{if(v<700||v>3000)return 0;S.res.AU=v*1e5}
- S.level=m[3]?+m[3]:(S.level||3);for(let k=1;k<=n;k++)S.eras[k]=true;S.credits=Math.max(S.credits,BUDGET[n]);S.codes=S.codes||{};S.codes[n]=m[1]+'-'+v+'-'+S.level;save();return n}
 const CKM=299792.458,TECHO=2*(1-0.7233)*1.496e8/CKM,LPK=1.2e36,MPC=3.0857e22;
 const FCAL=LPK/(4*Math.PI*(20.9e6*LJ*1000)**2),FFAR=LPK/(4*Math.PI*(300*MPC)**2);
 const cfM31=()=>(S.res.M31h||S.res.M31||2.5e6)/2.5e6, dCal=()=>20.9e6*cfM31();
@@ -533,7 +528,8 @@ function render(){$('#cr').textContent=S.credits;$('#lvlb').textContent=S.level?
   document.querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===S.screen)));
   const app=$('#app');const lv=LV.find(l=>'lv:'+l.id===S.screen);
   if(lv&&lvOpen(lv)){app.innerHTML=levelPage(lv);INIT[lv.id]();bindQs(lv);return}
-  if(S.screen==='shop')app.innerHTML=shopPage();
+  if(S.screen==='intro')app.innerHTML=introPage();
+  else if(S.screen==='shop')app.innerHTML=shopPage();
   else if(S.screen==='time')app.innerHTML=timePage();
   else if(S.screen==='ladder'){app.innerHTML=ladderPage();initLadder()}
   else if(S.screen==='map'){app.innerHTML=mapPage();mapBind()}
@@ -551,22 +547,22 @@ const HWS=[['eye','Waarnemen','Elk level is een echte historische meting: een sc
  ['calc','Meten en rekenen','Je leest af wat je ziet en rekent de afstand uit. Bij ‘Hoe werkt dit?’ staat een stappenplan.'],
  ['ladder','Elke trede leunt op de vorige','Je rekent met je eigen eerdere uitkomsten. Een fout onderin de ladder werkt door tot bovenaan.'],
  ['coin','Credits en instrumenten','Elke meting krijgt een oordeel, van slecht tot uitstekend, en levert credits op. Daarmee koop je betere instrumenten.'],
- ['time','Tijdmachine','Met minstens één goede meting bij elk level van een tijdperk reis je door. Met je reiswachtwoord speel je op elke computer verder.'],
+ ['time','Tijdmachine','Met minstens één goede meting bij elk level van een tijdperk reis je door naar het volgende. Je voortgang wordt bewaard in deze browser.'],
  ['doc','Eindrapport','Aan het eind zie je hoe ver jouw ladder naast de werkelijkheid zit, en waar je grootste fout ontstond.']];
-function startPage(){return startStep===0?`<section class="start"><h1>De Afstandsladder</h1>
+function introTop(){return`<h1>De Afstandsladder</h1>
  <p class="lead">Hoe ver weg staan de maan, de zon, de sterren en de verste sterrenstelsels? Niemand kan er met een meetlint naartoe. Toch weten we het, dankzij een slimme ladder van meetmethoden. In dit spel beklim je die ladder zelf, van een stok in de oudheid tot de leeftijd van het heelal.</p>
- ${miniLadder()}
- <div class="ctrl c"><button class="btn pri big" data-startgo="1">Zo werkt het →</button></div></section>`:startStep===1?`<section class="start"><h1>Zo werkt het</h1><div class="how-cards">${HWS.map(([ic,t,d])=>`<div class="how-card"><svg viewBox="0 0 24 24" aria-hidden="true">${HWI[ic]}</svg><b>${t}</b><p>${d}</p></div>`).join('')}</div>
- <p class="sky"><b>Iedereen speelt in een eigen universum.</b> De afstanden en maten wijken bij jou net iets af van die bij andere spelers: jouw maan staat bijvoorbeeld net iets verder weg of dichterbij, en jouw sterren hebben een iets andere parallax. Speel je samen met anderen? Vergelijk dan je methode, niet je getal.</p>
+ ${miniLadder()}`}
+function howBody(){return`<div class="how-cards">${HWS.map(([ic,t,d])=>`<div class="how-card"><svg viewBox="0 0 24 24" aria-hidden="true">${HWI[ic]}</svg><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+ <p class="sky"><b>Iedereen speelt in een eigen universum.</b> De afstanden en maten wijken bij jou net iets af van die bij andere spelers: jouw maan staat bijvoorbeeld net iets verder weg of dichterbij, en jouw sterren hebben een iets andere parallax. Speel je samen met anderen? Vergelijk dan je methode, niet je getal.</p>`}
+function introPage(){return`<section class="start">${introTop()}</section><section class="start"><h2>Zo werkt het</h2>${howBody()}<div class="ctrl c"><button class="btn pri big" data-go="home">Naar de levels →</button></div></section>`}
+function startPage(){return startStep===0?`<section class="start">${introTop()}
+ <div class="ctrl c"><button class="btn pri big" data-startgo="1">Zo werkt het →</button></div></section>`:startStep===1?`<section class="start"><h1>Zo werkt het</h1>${howBody()}
  <div class="ctrl c"><button class="btn" data-startgo="0">← Terug</button><button class="btn pri big" data-startgo="2">Beginnen →</button></div></section>`:`<section class="start"><h1>Kies je niveau</h1><p class="lead">Je speelt het hele spel op dit niveau. Wil je later wisselen, dan begin je helemaal opnieuw.</p>
  <div class="lvl-cards">${LEVELS.map(l=>`<button class="card" data-level="${l.n}"><span class="stars" style="font-size:20px">${'★'.repeat(l.n)}</span><b>${l.t}</b><small style="color:var(--ink);font-size:15px">${l.d}</small></button>`).join('')}</div>
  <div class="ctrl c"><button class="btn" data-startgo="1">← Terug naar de uitleg</button></div></section>`}
 
 function homePage(){
-  return`<section class="hero"><div><h1>Meet het heelal, trede voor trede</h1>
-  <p class="lead">Begin in de oudheid met een stok en een schaduw, en werk je omhoog naar de sterren. Elke afstand die je meet, gebruik je bij de volgende: een fout onderin de ladder werkt door tot bovenaan. Goede metingen leveren credits op voor betere instrumenten en een reis door de tijd.</p></div>
-  ${miniLadder()}</section>`+
-  ERAS.map(e=>{const lvs=LV.filter(l=>l.era===e.n);
+  return ERAS.map(e=>{const lvs=LV.filter(l=>l.era===e.n);
    const head=`<header><h2>Tijdperk ${roman(e.n)} · ${e.name}</h2><span class="yr">${e.years}</span>${!S.eras[e.n]&&lvs.length?'<span class="info">op slot: reis hierheen met de tijdmachine</span>':''}</header>`;
    if(!lvs.length)return`<section class="era">${head}<div class="stub">${e.stub}</div></section>`;
    return`<section class="era">${head}<div class="cards">${lvs.map(l=>{const open=lvOpen(l),st=S.best[mainQ(l).id]||0;
@@ -593,7 +589,6 @@ function miniLadder(){const CY=146,H=x=>8+(x-24)/(512-24)*104,top=x=>CY-H(x),bot
 function levelPage(lv){
   return`<button class="btn" data-go="home">← Overzicht</button>
   <header style="margin-top:14px"><p class="yr">Tijdperk ${roman(lv.era)} · ${lv.when}</p><h1>${lv.title}</h1><p class="lead">${lv.story}</p></header>
-  ${S.newCode?`<div class="panel" style="border-color:var(--you)"><h2 style="margin-top:0">Schrijf je reiswachtwoord op</h2><p class="lead" style="color:var(--ink)">Je wachtwoord voor dit tijdperk is <b class="you" style="font-size:26px;letter-spacing:1px">${S.newCode}</b></p><p class="info">Het getal is jouw eigen meetwaarde. Ben je je voortgang kwijt, of werk je op een andere laptop? Vul dit wachtwoord in bij de Tijdmachine, dan ga je hier verder met jouw eigen metingen.</p><button class="btn pri" data-gotcode>Ik heb het opgeschreven</button></div>`:''}
   ${gearBox(lv)}${NOTE[lv.id]?`<p class="sky">${NOTE[lv.id]}</p>`:''}<div class="panel">${OBS[lv.id]()}</div>
   <div class="panel"><h2>Bereken</h2><div class="sketch">${FIG[lv.id]()}</div>
    <details class="how"><summary>Hoe werkt dit? Stappenplan</summary>${HOW[lv.id]()}</details>
@@ -692,9 +687,6 @@ function timePage(){
    else if(S.credits<COST[e.n])why=`<p class="bad">Je hebt ${COST[e.n]} credits nodig.</p><button class="btn" data-subsidyt="${e.n}">Subsidie aanvragen</button>`}
   else act=`<span class="info">${lvs.length?'Eerst het vorige tijdperk':'Volgt in een latere versie'}</span>`;
   return`<div class="st ${S.eras[e.n]?'cur':''}"><span class="n">${roman(e.n)}</span><div><b>${e.name} · ${e.years}</b><p>${e.sub||e.stub}</p>${why}</div>${act}</div>`}).join('')}</div>
- <div class="panel" style="margin-top:24px"><h2 style="margin-top:0">Verder met een reiswachtwoord</h2><p class="info" style="margin-top:0">Ben je je voortgang kwijt of zit je op een andere laptop? Vul het wachtwoord in dat je bij je laatste tijdreis kreeg, bijvoorbeeld BESSEL-1503.</p>
- <div class="ctrl"><input type="text" id="rcode" aria-label="Reiswachtwoord" placeholder="wachtwoord" autocomplete="off" style="text-transform:uppercase"><button class="btn pri" data-rcode>Reis</button></div>
- ${S.codes&&Object.keys(S.codes).length?`<p class="info">Jouw wachtwoorden: ${Object.entries(S.codes).map(([n,c])=>`<b class="you">${c}</b> (tijdperk ${roman(+n)})`).join(' · ')}</p>`:''}</div>
  <details class="how" style="margin-top:28px"><summary>Voor de docent</summary><p>Met de docentcode opent alles, krijg je 500 credits en zie je de antwoorden die horen bij de waarnemingen in déze browser. Elke browser heeft een eigen ‘wereld’, dus de antwoorden van leerlingen verschillen.</p>
  <div class="ctrl"><input type="text" id="tcode" aria-label="Docentcode" placeholder="code"><button class="btn" data-code>Toepassen</button><button class="btn" data-reset>Voortgang wissen</button></div>
  ${S.teacher?(S.final?'<div class="ctrl"><button class="btn" data-unfinal>Eindrapport weer openzetten (deze browser)</button></div>':'')+answerTable():''}</details>`}
@@ -1368,7 +1360,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.map!=null){mapGo(R2z(MAPS[+t.dataset.map].R));return}
  if(t.dataset.mapz){mapGo((S.mapZ||0)+(+t.dataset.mapz)*57);return}
  if(t.dataset.buy){const it=ITEMS.find(i=>i.id===t.dataset.buy);if(it&&S.credits>=it.cost&&!S.owned[it.id]){S.credits-=it.cost;S.owned[it.id]=true;save();toast(it.name+' gekocht');rerender()}return}
- if(t.dataset.travel){const n=+t.dataset.travel;if(eraDone(n-1)&&S.credits>=COST[n]){S.credits-=COST[n];S.eras[n]=true;S.codes=S.codes||{};S.codes[n]=makeCode(n);S.newCode=S.codes[n];save();toast('Welkom in '+ERAS[n-1].years.split('–')[0]+'!');go('lv:'+LV.find(l=>l.era===n).id)}return}
+ if(t.dataset.travel){const n=+t.dataset.travel;if(eraDone(n-1)&&S.credits>=COST[n]){S.credits-=COST[n];S.eras[n]=true;save();toast('Welkom in '+ERAS[n-1].years.split('–')[0]+'!');go('lv:'+LV.find(l=>l.era===n).id)}return}
  if(t.hasAttribute('data-startgo')){startStep=+t.dataset.startgo||0;render();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-print')){window.print();return}
  if(t.dataset.level){S.level=+t.dataset.level;save();toast('Je speelt op niveau '+'★'.repeat(S.level));go('home');return}
@@ -1378,8 +1370,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.subsidyt){const n=+t.dataset.subsidyt;if(S.credits<COST[n]){S.subs=(S.subs||0)+1;S.credits=COST[n];save();toast('De sterrenwacht geeft je een subsidie');rerender()}return}
  if(t.hasAttribute('data-final')){if(t.dataset.sure){S.final={res:{...S.res},best:{...S.best},when:new Date().toLocaleString('nl-NL',{dateStyle:'medium',timeStyle:'short'})};save();rerender()}else{t.dataset.sure='1';t.textContent='Zeker weten? Je ladder ligt dan vast. Klik nogmaals'}return}
  if(t.hasAttribute('data-unfinal')){S.final=null;save();toast('Eindrapport staat weer open');rerender();return}
- if(t.hasAttribute('data-gotcode')){S.newCode=null;save();rerender();return}
- if(t.hasAttribute('data-rcode')){const n=useCode($('#rcode').value);if(n){toast('Welkom terug in tijdperk '+roman(n)+'!');go('lv:'+LV.find(l=>l.era===n).id)}else toast('Onbekend wachtwoord. Controleer de spelling.');return}
  if(t.hasAttribute('data-code')){if($('#tcode').value.trim().toLowerCase()==='docent1838'){S.eras[2]=S.eras[3]=S.eras[4]=S.eras[5]=true;S.teacher=true;teacherFill();S.credits+=500;save();toast('Docentmodus: alles open, +500 credits');rerender();const d=document.querySelector('details.how');if(d)d.open=true}else toast('Onbekende code');return}
  if(t.hasAttribute('data-reset')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();W=world();save();toast('Voortgang gewist');go('home')}else{t.dataset.sure='1';t.textContent='Zeker weten? Klik nogmaals'}return}});
 render();
