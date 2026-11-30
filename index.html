@@ -95,6 +95,7 @@ th{color:var(--mut);font-weight:600}
 .tl .st p{margin:0;color:var(--mut)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
+.sky{border-left:3px solid var(--ref);background:#7cc4ff12;border-radius:0 10px 10px 0;padding:10px 14px;margin:16px 0 0;color:var(--ink);max-width:80ch}
 .sketch text{paint-order:stroke;stroke:#121c31;stroke-width:5px;stroke-linejoin:round}
 .sketch svg{display:block;width:100%;max-width:560px;height:auto;margin:6px 0 4px}
 .need{display:inline-block;font-size:13px;font-weight:600;color:#1a0e06;background:var(--you);border-radius:999px;padding:1px 9px;margin-left:6px}
@@ -501,7 +502,7 @@ function render(){$('#cr').textContent=S.credits;
 
 function homePage(){
   return`<section class="hero"><div><h1>Meet het heelal, trede voor trede</h1>
-  <p class="lead">Begin in de oudheid met een stok en een schaduw, en werk je omhoog naar de sterren. Elke afstand die je meet, gebruik je bij de volgende: een fout onderin de ladder werkt door tot bovenaan. Goede metingen leveren credits op voor betere instrumenten en een reis door de tijd.</p></div>
+  <p class="lead">Begin in de oudheid met een stok en een schaduw, en werk je omhoog naar de sterren. Elke afstand die je meet, gebruik je bij de volgende: een fout onderin de ladder werkt door tot bovenaan. Goede metingen leveren credits op voor betere instrumenten en een reis door de tijd.</p><p class="sky">Iedereen heeft een eigen hemel. De maan staat bij jou bijvoorbeeld net iets verder of dichterbij dan bij je buurman, zoals de maanafstand ook in het echt van maand tot maand verschilt. Je wordt beoordeeld op wat er uit jóuw waarnemingen en jóuw eerdere metingen volgt. Twee leerlingen met hetzelfde antwoord kunnen dus een ander oordeel krijgen. Vergelijk je methode, niet je getal.</p></div>
   ${miniLadder()}</section>`+
   ERAS.map(e=>{const lvs=LV.filter(l=>l.era===e.n);
    const head=`<header><h2>Tijdperk ${roman(e.n)} · ${e.name}</h2><span class="yr">${e.years}</span>${!S.eras[e.n]&&lvs.length?'<span class="info">op slot: reis hierheen met de tijdmachine</span>':''}</header>`;
@@ -512,14 +513,14 @@ function homePage(){
 
 function miniLadder(){const rows=[['Aarde','R'],['Maan','dmoon'],['Zon (AE)','AU'],['61 Cygni','d61'],['Andromeda','M31'],['Heelal','dSN']];
   return`<svg viewBox="0 0 360 230" role="img" aria-label="Schematische ladder van aarde tot heelal">${rows.map(([n,k],i)=>{const y=205-i*36,done=k&&S.res[k]!=null;
-  return`<line x1="60" x2="300" y1="${y}" y2="${y}" stroke="${done?'#ff8f5e':'#26365a'}" stroke-width="${done?4:3}" stroke-linecap="round"/><text x="310" y="${y+5}" fill="${done?'#e8ecf4':'#9cadc9'}" font-size="14">${n}</text>`}).join('')}
-  <line x1="60" x2="60" y1="20" y2="215" stroke="#9cadc9" stroke-width="3"/><line x1="300" x2="300" y1="20" y2="215" stroke="#9cadc9" stroke-width="3"/></svg>`}
+  return`<line x1="30" x2="240" y1="${y}" y2="${y}" stroke="${done?'#ff8f5e':'#26365a'}" stroke-width="${done?4:3}" stroke-linecap="round"/><text x="252" y="${y+5}" fill="${done?'#e8ecf4':'#9cadc9'}" font-size="14">${n}</text>`}).join('')}
+  <line x1="30" x2="30" y1="20" y2="215" stroke="#9cadc9" stroke-width="3"/><line x1="240" x2="240" y1="20" y2="215" stroke="#9cadc9" stroke-width="3"/></svg>`}
 
 function levelPage(lv){
   return`<button class="btn" data-go="home">← Overzicht</button>
   <header style="margin-top:14px"><p class="yr">Tijdperk ${roman(lv.era)} · ${lv.when}</p><h1>${lv.title}</h1><p class="lead">${lv.story}</p></header>
   ${S.newCode?`<div class="panel" style="border-color:var(--you)"><h2 style="margin-top:0">Schrijf je reiswachtwoord op</h2><p class="lead" style="color:var(--ink)">Je wachtwoord voor dit tijdperk is <b class="you" style="font-size:26px;letter-spacing:1px">${S.newCode}</b></p><p class="info">Het getal is jouw eigen meetwaarde. Ben je je voortgang kwijt, of werk je op een andere laptop? Vul dit wachtwoord in bij de Tijdmachine, dan ga je hier verder met jouw eigen metingen.</p><button class="btn pri" data-gotcode>Ik heb het opgeschreven</button></div>`:''}
-  ${gearBox(lv)}<div class="panel">${OBS[lv.id]()}</div>
+  ${gearBox(lv)}${NOTE[lv.id]?`<p class="sky">${NOTE[lv.id]}</p>`:''}<div class="panel">${OBS[lv.id]()}</div>
   <div class="panel"><h2>Bereken</h2><div class="sketch">${FIG[lv.id]()}</div>
    <details class="how"><summary>Hoe werkt dit? Stappenplan</summary>${HOW[lv.id]()}</details>
    ${lv.qs.map(q=>`<div class="q"><label for="in-${q.id}">${q.label}</label><span class="stars" id="st-${q.id}">${starStr(S.best[q.id]||0)}</span>
@@ -539,6 +540,7 @@ function bindQs(lv){for(const q of lv.qs){const inp=$('#in-'+q.id);
   const show=()=>{const v=parseNum(inp.value,hint(q));$('#seen-'+q.id).textContent=inp.value.trim()===''?'':v==null?'Dit kan ik niet lezen als getal.':'Gelezen als '+plain(v)+' '+q.unit.replace(/<[^>]+>/g,'')};
   inp.addEventListener('input',show);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check(lv,q)});show()}}
 
+const NOTE={"ecl": "Iedereen heeft een eigen hemel: de maan staat in werkelijkheid elke maand op een andere afstand (tussen 356.500 en 406.700 km), en in dit spel ook voor elke leerling. Jouw verduistering kan dus net langer of korter duren dan die van je buurman. Vergelijk je methode, niet je getal.", "dio": "Iedereen heeft een eigen hemel: jouw maan staat op een iets andere afstand dan die van je buurman, dus hij lijkt ook iets groter of kleiner. Het schijfje staat bij jou dus op een andere plek. Vergelijk je methode, niet je getal.", "bes": "Iedereen heeft een eigen hemel: de parallax van 61 Cygni verschilt in dit spel een klein beetje per leerling. Vergelijk je methode, niet je getal.", "hbl": "Iedereen heeft een eigen hemel: de snelheden van de stelsels verschillen per leerling een beetje. Ook de afstanden verschillen, want die volgen uit jouw eigen ladder. Vergelijk je methode, niet je getal."};
 const CAT=['Slechte meting','Matige meting','Redelijke meting','Goede meting','Uitstekende meting'],CSTAR=[0,0,1,2,3];
 function check(lv,q){const inp=$('#in-'+q.id),x=parseNum(inp.value,hint(q)),out=$('#res-'+q.id);
   if(x==null){out.innerHTML='<span class="bad">Vul een getal in, bijvoorbeeld 6,4·10^3 of 6400.</span>';return}
@@ -550,7 +552,7 @@ function check(lv,q){const inp=$('#in-'+q.id),x=parseNum(inp.value,hint(q)),out=
   if(q.store&&st>=1&&c>=prevC)S.res[q.store]=x;
   save();$('#cr').textContent=S.credits;$('#st-'+q.id).textContent=starStr(S.best[q.id]||0);
   const tip=c<4?(()=>{const it=(lv.gear||[]).map(id=>ITEMS.find(x=>x.id===id)).find(i=>!S.owned[i.id]);return it?` <span class="info">Tip: met de ${it.name.toLowerCase()} uit de winkel (${it.cost} credits) meet je nauwkeuriger.</span>`:''})():'';
-  const help=c<=1?' <span class="info">Controleer je aflezing, je eenheden en je berekening, of open ‘Hoe werkt dit?’.</span>':'';
+  const help=c<=1?' <span class="info">Controleer je aflezing, je eenheden en je berekening, of open ‘Hoe werkt dit?’. Het oordeel gaat over jouw eigen waarneming, dus het antwoord van een klasgenoot kan bij jou anders uitvallen.</span>':'';
   out.innerHTML=`<b class="${c>=2?'ok':'bad'}">${CAT[c]}</b> ${st?`<span class="stars">${starStr(st)}</span>`:''} ${gain?`<b class="you">+${gain} credits</b>`:(c<=prevC&&prevC>0?'<span class="info">Geen nieuwe credits: je had al een '+CAT[prevC].toLowerCase()+'.</span>':'')}${help}${tip}${q.main&&(S.best[q.id]||0)===1?' <span class="bad">Voor de tijdmachine heb je minstens een goede meting nodig.</span>':''}`;
   if(q.main&&st>0){$('#after').innerHTML=afterHTML(lv);if(!wasDone)toast('Nieuwe trede op je ladder!')}}
 
