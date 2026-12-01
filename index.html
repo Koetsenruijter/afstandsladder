@@ -919,10 +919,10 @@ function initLadder(){const s=$('#lad');
 function lcControls(dce){return`<div class="ctrl">${dce?'<button class="btn pri" id="mnight">Meet de hele nacht en ga naar de volgende nacht</button>':''}<button class="btn ${dce?'':'pri'}" id="mnext">Meet en ga ${dce?'naar het volgende tijdstip':'naar de volgende nacht'}</button><button class="btn" id="meas">Meet</button><button class="btn" id="prevN">◀ Terug</button><button class="btn" id="next">Verder ▶</button><button class="btn" id="clrL">Wis metingen</button></div>
  <div class="fig"><svg id="plot" style="height:240px" role="img" aria-label="Gemeten helderheid tegen de nacht"></svg></div><p class="you" id="mean"></p>`}
 const OBS={
-era:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Alexandrië, 21 juni, 12:00</h2><output class="big" id="rd">s = –</output></div>
+era:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Alexandrië, 21 juni, 12:00</h2>${S.owned.maatlat?'<output class="big" id="rd">s = –</output>':''}</div>
  <canvas id="cv" aria-label="Stok met schaduw en vergroot meetlint. Sleep de streep naar het einde van de schaduw."></canvas>
  <div class="ctrl"><button class="btn" data-nudge="-1" aria-label="Streep naar links">◀</button><button class="btn" data-nudge="1" aria-label="Streep naar rechts">▶</button>
- <span class="info">${S.owned.maatlat?'Zet de streep op het midden van de schaduw van de bol. Aflezen op 1 mm.':'De rand van de schaduw is vaag: de zon is geen punt maar een schijfje. Zet de streep op het midden van de vage rand. Aflezen op 2 cm (geknoopt touw).'}</span></div>`,
+ <span class="info">${S.owned.maatlat?'Zet de streep op het midden van de schaduw van de bol. Aflezen op 1 mm.':'De rand van de schaduw is vaag: de zon is geen punt maar een schijfje. Zet de streep op het midden van de vage rand. Lees de lengte zelf af op het touw: om de 2 cm zit een knoop.'}</span></div>`,
 ecl:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Maansverduistering</h2><output class="big" id="clk">--:--</output></div>
  <canvas id="cv" aria-label="Animatie van een maansverduistering"></canvas>
  <div class="ctrl"><button class="btn pri" id="play">▶ Afspelen</button><select id="spd" aria-label="Snelheid"><option value="2">langzaam</option><option value="6" selected>normaal</option><option value="15">snel</option></select>
@@ -1066,7 +1066,7 @@ const lcMean=pts=>pts.length?pts.reduce((a,p)=>a+p[1],0)/pts.length:null;
 const INIT={
 era(){const cv=$('#cv'),c=setupCanvas(cv,760,360),X0=60,PX=16,mm=!!S.owned.maatlat;
  const al=W.alpha,sT=200*Math.tan(al),pen=mm?0.25:200*0.0093;let mx=X0+36*PX,drag=false;
- const rd=()=>{const v=(mx-X0)/PX;$('#rd').textContent='s = '+(mm?fmt(Math.round(v*10)/10,3):Math.round(v/2)*2)+' cm'};
+ const rd=()=>{const v=(mx-X0)/PX,o=$('#rd');if(o)o.textContent='s = '+(mm?fmt(Math.round(v*10)/10,3):Math.round(v/2)*2)+' cm'};
  function draw(){c.clearRect(0,0,760,360);let g=c.createLinearGradient(0,0,0,190);g.addColorStop(0,'#4f86c4');g.addColorStop(1,'#cfe0ee');c.fillStyle=g;c.fillRect(0,0,760,190);
   c.fillStyle='#d6bb84';c.fillRect(0,190,760,46);
   const sx=120,hp=150,sl=sT/100*75;
