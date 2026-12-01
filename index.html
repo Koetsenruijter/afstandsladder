@@ -377,6 +377,7 @@ function uncLine(lv){const q=lv.qs.find(x=>x.main&&UQ[x.id]);if(!q)return'';cons
 function sfTip(q,str){const u=uNow(q);if(!u)return'';const n=sfCount(str),r=sfFor(u.t);if(n==null)return'';
  if(n>r+1)return` <span class="info">Je geeft ${n} significante cijfers. Met een onzekerheid van ± ${pct(u.t)} ${r>1?'zijn':'is'} er ongeveer ${r} zinvol.</span>`;
  if(n<r-1)return` <span class="info">Je meting is nauwkeurig genoeg voor ongeveer ${r} significante cijfers; je gaf er ${n}.</span>`;return''}
+const hc=(s,seed=77)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(const ch of s){const k=ch.charCodeAt(0);h1=Math.imul(h1^k,2654435761);h2=Math.imul(h2^k,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
 const lvOpen=lv=>S.eras[lv.era]&&(S.teacher||!lv.needs||S.res[lv.needs]!=null);
 
 /* ---------- schets (altijd zichtbaar) en stappenplan (Hoe werkt dit?) ---------- */
@@ -1473,7 +1474,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.subsidyt){const n=+t.dataset.subsidyt;if(S.credits<COST[n]){S.subs=(S.subs||0)+1;S.credits=COST[n];save();toast('De sterrenwacht geeft je een subsidie');rerender()}return}
  if(t.hasAttribute('data-final')){if(t.dataset.sure){S.final={name:astroName(),nameP:nameParts(),unc:Object.fromEntries(['R','AU','ddc','Lref','M31','M31h','dSN','H0'].map(k=>[k,uTot(k)])),res:{...S.res},best:{...S.best},when:new Date().toLocaleString('nl-NL',{dateStyle:'medium',timeStyle:'short'})};save();rerender()}else{t.dataset.sure='1';t.textContent='Zeker weten? Je ladder ligt dan vast. Klik nogmaals'}return}
  if(t.hasAttribute('data-unfinal')){S.final=null;save();toast('Eindrapport staat weer open');rerender();return}
- if(t.hasAttribute('data-code')){if($('#tcode').value.trim().toLowerCase()==='docent1838'){S.eras[2]=S.eras[3]=S.eras[4]=S.eras[5]=true;S.teacher=true;teacherFill();S.credits+=500;save();toast('Docentmodus: alles open, +500 credits');if(!S.level){S.level=3;go('home');return}rerender();const d=$('#docent');if(d)d.open=true}else toast('Onbekende code');return}
+ if(t.hasAttribute('data-code')){if(hc($('#tcode').value.trim().toLowerCase())==='ulhp3nmp3c'){S.eras[2]=S.eras[3]=S.eras[4]=S.eras[5]=true;S.teacher=true;teacherFill();S.credits+=500;save();toast('Docentmodus: alles open, +500 credits');if(!S.level){S.level=3;go('home');return}rerender();const d=$('#docent');if(d)d.open=true}else toast('Onbekende code');return}
  if(t.hasAttribute('data-reset')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();W=world();save();toast('Voortgang gewist');go('home')}else{t.dataset.sure='1';t.textContent='Zeker weten? Klik nogmaals'}return}});
 render();
 /* machten netjes als <sup> tonen (unicode-superscripts komen uit verschillende fonts) */
