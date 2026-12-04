@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>De Afstandsladder</title>
+<title>Parsec</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -129,7 +129,7 @@ sup{font-size:.7em;line-height:0;vertical-align:.55em}
 </head>
 <body>
 <header class="top">
-  <button class="brand" data-go="intro">De Afstandsladder</button>
+  <button class="brand" data-go="intro">Parsec</button>
   <nav aria-label="Hoofdmenu">
     <button class="nb" data-go="intro">Uitleg</button>
     <button class="nb" data-go="home">Levels</button>
@@ -642,8 +642,8 @@ const HWS=[['eye','Waarnemen','Elk level is een echte historische meting: een sc
  ['coin','Credits en instrumenten','Elke meting krijgt een oordeel, van slecht tot uitstekend, en levert credits op. Daarmee koop je betere instrumenten.'],
  ['time','Tijdmachine','Met minstens één goede meting bij elk level van een tijdperk reis je door naar het volgende. Je voortgang wordt bewaard in deze browser.'],
  ['doc','Eindrapport','Aan het eind zie je hoe ver jouw ladder naast de werkelijkheid zit, en waar je grootste fout ontstond.']];
-function introTop(){return`<h1>De Afstandsladder</h1>
- <p class="lead">Hoe ver weg staan de maan, de zon, de sterren en de verste sterrenstelsels? Niemand kan er met een meetlint naartoe. Toch weten we het, dankzij een slimme ladder van meetmethoden. In dit spel beklim je die ladder zelf, van een stok in de oudheid tot de leeftijd van het heelal.</p>
+function introTop(){return`<h1>Parsec</h1>
+ <p class="lead">Hoe ver weg staan de maan, de zon, de sterren en de verste sterrenstelsels? Niemand kan er met een meetlint naartoe. Toch weten we het, dankzij de astronomische afstandsladder. In dit spel beklim je die ladder zelf. Dat begint met een stok in de oudheid en eindigt met de leeftijd van het heelal.</p>
  ${miniLadder()}`}
 function howBody(){return`<div class="how-cards">${HWS.map(([ic,t,d])=>`<div class="how-card"><svg viewBox="0 0 24 24" aria-hidden="true">${HWI[ic]}</svg><b>${t}</b><p>${d}</p></div>`).join('')}</div>
  <p class="sky"><b>Iedereen speelt in een eigen universum.</b> De afstanden en maten wijken bij jou net iets af van die bij andere spelers: jouw maan staat bijvoorbeeld net iets verder weg of dichterbij, en jouw sterren hebben een iets andere parallax. Speel je samen met anderen? Vergelijk dan je methode, niet je getal.</p>`}
@@ -816,7 +816,7 @@ function finalReport(){
  for(const r of rows){r.un=UF[r.k]!=null?UF[r.k]:uTot(r.k);r.ok=r.un!=null&&Math.abs(r.tot)<=r.un}
  const nIn=rows.filter(r=>r.ok).length;
  const last=rows.find(r=>r.n.startsWith('Afstand verre'))||rows[rows.length-1];
- return`<div class="panel" id="rapport" style="border-color:var(--ref)"><p class="print-only" style="margin:0 0 4px">De Afstandsladder · eindrapport</p><p class="aname" style="text-align:left;margin:0 0 8px">${astroName()}</p><div class="ctrl noprint" style="margin-top:0;justify-content:flex-end"><span class="info">Kies in het venster dat opent bij printer ‘Opslaan als PDF’.</span><button class="btn" data-print>PDF maken</button></div><h2 style="margin-top:0">Hoe ver zit jouw ladder ernaast?</h2>
+ return`<div class="panel" id="rapport" style="border-color:var(--ref)"><p class="print-only" style="margin:0 0 4px">Parsec · eindrapport</p><p class="aname" style="text-align:left;margin:0 0 8px">${astroName()}</p><div class="ctrl noprint" style="margin-top:0;justify-content:flex-end"><span class="info">Kies in het venster dat opent bij printer ‘Opslaan als PDF’.</span><button class="btn" data-print>PDF maken</button></div><h2 style="margin-top:0">Hoe ver zit jouw ladder ernaast?</h2>
  <p class="lead" style="color:var(--ink)">Jouw verre supernova staat volgens jouw ladder op <b class="you">${fmt(last.v,3)} ${last.u}</b>, de moderne waarde is ${fmt(last.m,3)} ${last.u}: <b class="you">${pc(last.tot)}</b>. Elke fout onderin de ladder werkt door naar boven.</p>
  <div class="scroll"><table><thead><tr><th>Trede</th><th>Jij</th><th>Onzekerheid</th><th>Modern</th><th style="text-align:left;min-width:180px">Afwijking</th><th>Erbij gekomen bij deze stap</th></tr></thead><tbody>
  ${rows.map(r=>{const w=Math.abs(r.tot)/mx*50;return`<tr><td>${r.n}<br><small class="info">${r.why}</small></td><td class="you">${fmt(r.v,3)} ${r.u}</td><td>${r.un!=null?'± '+pct(r.un):'–'}</td><td class="refc">${fmt(r.m,3)} ${r.u}</td>
