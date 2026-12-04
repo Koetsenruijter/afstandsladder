@@ -1,4 +1,4 @@
-# De Afstandsladder
+# Parsec
 
 Hoe ver weg staan de maan, de zon, de sterren en de verste sterrenstelsels? Niemand kan er met een meetlint naartoe. Toch weten we het, dankzij een ladder van meetmethoden die op elkaar voortbouwen. In **De Afstandsladder** beklim je die ladder zelf: van een stok en een schaduw in de oudheid tot de wet van Hubble.
 
