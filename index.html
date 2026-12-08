@@ -67,6 +67,9 @@ details.how{background:var(--p2);border-radius:12px;padding:2px 16px;margin:10px
 details.how summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;display:flex;align-items:center}
 details.how svg{max-width:470px;width:100%;height:auto;display:block;margin:8px 0}
 details.how li{margin-bottom:6px}
+.term{border-bottom:1.5px dotted var(--ref);cursor:help;position:relative}.term:hover::after,.term:focus::after{content:attr(data-tip);position:absolute;left:0;top:1.7em;z-index:20;background:var(--p2);border:1px solid var(--ref);border-radius:10px;padding:8px 12px;width:max-content;max-width:min(300px,80vw);font:400 14px/1.4 'Source Sans 3',system-ui,sans-serif;color:var(--ink);font-style:normal;white-space:normal}.term:focus{outline:none}
+details.echt{margin:14px 0}details.echt p{margin:6px 0}
+details.mini summary{cursor:pointer;color:var(--ref);margin-top:4px}details.mini{margin-top:4px}
 .hist{border-left:3px solid var(--ref);padding:8px 16px;margin-top:16px;background:#7cc4ff12;border-radius:0 12px 12px 0}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}
@@ -207,85 +210,85 @@ function bgStars(c,w,h,n,seed){const r=mulberry(seed);for(let i=0;i<n;i++){c.fil
 
 /* ---------- winkel ---------- */
 const ITEMS=[
- {id:'maatlat',era:1,cost:40,name:'Gnomon met bol en maatlat',lv:'era',txt:'Een bol bovenop de stok geeft een schaduw met een scherp midden, in plaats van een vage rand van bijna 2 cm. Je leest af op 1 mm. De onzekerheid zat namelijk niet in het touw, maar in de vage schaduwrand.'},
- {id:'klok',era:1,cost:60,name:'Waterklok van Ctesibius',lv:'ecl',txt:'Afleesbaar op 1 minuut. De eenvoudige waterklok geeft de tijd maar op 10 minuten nauwkeurig.'},
- {id:'nonius',era:1,cost:50,name:'Dioptra met nonius en vizierloep',lv:'dio',txt:'Verschuif het schijfje in stapjes van 1 mm en bekijk de maanrand 4× vergroot.'},
- {id:'achromaat',era:2,cost:60,name:'Dollond-achromaat en scheepschronometer',lv:'ven',txt:'Scherper beeld bij de zonnerand: het zwarte-druppeleffect verschuift je tijdstippen nog maar ±15 s in plaats van ±60 s.'},
- {id:'kijker',era:2,cost:80,need:1,name:'Kijker met draadmicrometer',lv:'cas',txt:'Nodig om Mars en de achtergrondster te kunnen meten. Meetruis per meting: ±3″.'},
- {id:'auzout',era:2,cost:60,name:'Lange luchtkijker met Auzout-micrometer',lv:'cas',txt:'Meetruis per meting gaat van ±3″ naar ±1″.'},
- {id:'lumk',era:3,cost:50,name:'Spectrograaf met luminositeitsklasse',lv:'hya',txt:'Walter Adams ontdekte in 1914 dat sommige spectraallijnen verraden of een ster een reus of een dwerg is. Zo voorkom je dat je een reus voor een hoofdreeksster aanziet.'},
- {id:'helio',era:3,cost:100,name:'Fraunhofer-heliometer',lv:'bes',txt:'De beste hoekmeter van 1838. Meetruis per meting gaat van ±0,10″ naar ±0,025″. Zonder dit instrument verdrinkt de parallax bijna in de ruis.'},
- {id:'fotometer',era:4,cost:60,name:'Foto-elektrische fotometer',lv:'dce',txt:'Meet helderheden op 1,5% nauwkeurig in plaats van 6% met een fotografische plaat. Helpt bij δ Cephei én bij Hubble.'},
- {id:'hooker',era:4,cost:120,need:1,name:'100-inch Hooker-telescoop (Mount Wilson)',lv:'hub',txt:'Nodig om losse sterren in de Andromedanevel te zien. Met kleinere telescopen is het een wazige vlek.'},
- {id:'ccd',era:5,cost:80,name:'CCD-camera',lv:'sn',txt:'Meetruis bij supernova’s gaat van ±8% (fotografische plaat) naar ±2%.'},
- {id:'spectro',era:5,cost:80,need:1,name:'Spectrograaf met CCD',lv:'hbl',txt:'Nodig om spectra van sterrenstelsels te maken. Golflengtes lees je af op 0,1 nm.'}];
+ {id:'maatlat',k:'afleesbaar op 1 mm',era:1,cost:40,name:'Gnomon met bol en maatlat',lv:'era',txt:'Een bol bovenop de stok geeft een schaduw met een scherp midden, in plaats van een vage rand van bijna 2 cm. Je leest af op 1 mm. De onzekerheid zat namelijk niet in het touw, maar in de vage schaduwrand.'},
+ {id:'klok',k:'afleesbaar op 1 minuut',era:1,cost:60,name:'Waterklok van Ctesibius',lv:'ecl',txt:'Afleesbaar op 1 minuut. De eenvoudige waterklok geeft de tijd maar op 10 minuten nauwkeurig.'},
+ {id:'nonius',k:'stapjes van 1 mm, 4× vergroot',era:1,cost:50,name:'Dioptra met nonius en vizierloep',lv:'dio',txt:'Verschuif het schijfje in stapjes van 1 mm en bekijk de maanrand 4× vergroot.'},
+ {id:'achromaat',k:'tijden op ±15 s',era:2,cost:60,name:'Dollond-achromaat en scheepschronometer',lv:'ven',txt:'Scherper beeld bij de zonnerand: het zwarte-druppeleffect verschuift je tijdstippen nog maar ±15 s in plaats van ±60 s.'},
+ {id:'kijker',k:'meetruis ±3″',era:2,cost:80,need:1,name:'Kijker met draadmicrometer',lv:'cas',txt:'Nodig om Mars en de achtergrondster te kunnen meten. Meetruis per meting: ±3″.'},
+ {id:'auzout',k:'meetruis ±1″',era:2,cost:60,name:'Lange luchtkijker met Auzout-micrometer',lv:'cas',txt:'Meetruis per meting gaat van ±3″ naar ±1″.'},
+ {id:'lumk',k:'herkent reuzen',era:3,cost:50,name:'Spectrograaf met luminositeitsklasse',lv:'hya',txt:'Walter Adams ontdekte in 1914 dat sommige spectraallijnen verraden of een ster een reus of een dwerg is. Zo voorkom je dat je een reus voor een hoofdreeksster aanziet.'},
+ {id:'helio',k:'meetruis ±0,025″',era:3,cost:100,name:'Fraunhofer-heliometer',lv:'bes',txt:'De beste hoekmeter van 1838. Meetruis per meting gaat van ±0,10″ naar ±0,025″. Zonder dit instrument verdrinkt de parallax bijna in de ruis.'},
+ {id:'fotometer',k:'helderheid op 1,5%',era:4,cost:60,name:'Foto-elektrische fotometer',lv:'dce',txt:'Meet helderheden op 1,5% nauwkeurig in plaats van 6% met een fotografische plaat. Helpt bij δ Cephei én bij Hubble.'},
+ {id:'hooker',k:'ziet losse sterren in Andromeda',era:4,cost:120,need:1,name:'100-inch Hooker-telescoop (Mount Wilson)',lv:'hub',txt:'Nodig om losse sterren in de Andromedanevel te zien. Met kleinere telescopen is het een wazige vlek.'},
+ {id:'ccd',k:'meetruis ±2%',era:5,cost:80,name:'CCD-camera',lv:'sn',txt:'Meetruis bij supernova’s gaat van ±8% (fotografische plaat) naar ±2%.'},
+ {id:'spectro',k:'golflengte op 0,1 nm',era:5,cost:80,need:1,name:'Spectrograaf met CCD',lv:'hbl',txt:'Nodig om spectra van sterrenstelsels te maken. Golflengtes lees je af op 0,1 nm.'}];
 
 /* ---------- levels ---------- */
 const LV=[
 {id:'era',era:1,title:'Eratosthenes meet de aarde',when:'ca. 240 v.Chr. · Alexandrië',needs:null,gear:['maatlat'],
- story:'In Syene (nu Aswan) schijnt de zon op de langste dag om 12 uur recht in een put: daar is dan geen schaduw. In Alexandrië, 800 km noordelijker, werpt een stok op hetzelfde moment wél een schaduw. Meet die schaduw en bepaal hoe groot de aarde is.',
+ story:'In Syene geeft een stok op de langste dag om 12 uur geen schaduw. In Alexandrië, 800 km noordelijker, wel. Meet die schaduw en bereken hoe groot de aarde is.',
  qs:[{id:'alpha',label:'Hoek α tussen de stok en de zonnestralen',unit:'°',exp:()=>W.alpha/D2R},
      {id:'R',label:'Straal van de aarde R',unit:'km',exp:()=>800/W.alpha,main:1,store:'R'}]},
 {id:'ecl',era:1,title:'De maan in de aardschaduw',when:'ca. 270–150 v.Chr. · Samos en Rhodos',needs:'R',gear:['klok'],
- story:'Bij een maansverduistering schuift de maan door de schaduw van de aarde. Aristarchus zag daarin een liniaal van aardformaat die je naast de maan kunt leggen. Volg de verduistering, noteer de tijdstippen en bepaal hoe groot de maan is, uitgedrukt in jóuw aardstraal.',
+ story:'Bij een maansverduistering schuift de maan door de schaduw van de aarde. Noteer vier tijdstippen. Daaruit volgt hoe groot de maan is.',
  qs:[{id:'ratio',label:'Breedte van de kernschaduw S, in maandiameters',unit:'× D<sub>maan</sub>',exp:()=>W.ratio},
      {id:'Dm',label:'Diameter van de maan',unit:'km',exp:()=>2*S.res.R/(W.ratio+1),main:1,store:'Dm'}]},
 {id:'dio',era:1,title:'Hipparchus en de dioptra',when:'ca. 150 v.Chr. · Rhodos',needs:'Dm',gear:['nonius'],
- story:'Je weet nu hoe groot de maan is. Hoe ver weg moet hij staan om aan de hemel zo klein te lijken? Met een dioptra, een lat met een verschuifbaar schijfje, meet je hoe groot de maan lijkt. Schuif het schijfje (b = 1,50 cm) tot het de maan precies bedekt.',
+ story:'Je weet nu hoe groot de maan is. Meet hoe groot hij aan de hemel lijkt. Daaruit volgt hoe ver weg hij staat.',
  qs:[{id:'theta',label:'Hoekdiameter θ van de maan, in radialen',unit:'rad',exp:()=>W.theta},
      {id:'dmoon',label:'Afstand aarde–maan',unit:'km',exp:()=>S.res.Dm/W.theta,main:1,store:'dmoon'}]},
 {id:'kep',era:2,title:'Kepler zet het zonnestelsel op schaal',when:'1543–1619 · Frauenburg en Linz',needs:null,
- story:'Vanaf de aarde zie je Mars langs de sterren van de dierenriem schuiven, en soms een stukje terug: een lus. Copernicus begreep waarom: de aarde haalt Mars in. Hij wist ook hoe je zo de omlooptijd van Mars vindt: meet hoe lang het duurt tot Mars opnieuw in oppositie staat (precies tegenover de zon). Kepler ontdekte daarna dat T²/a³ voor alle planeten gelijk is. Zo kun je het hele zonnestelsel op schaal tekenen, uitgedrukt in AE. Hoeveel kilometer 1 AE is, weet nog niemand.',
- qs:[{id:'Tsyn',label:'Synodische periode: tijd tussen twee opposities',unit:'dagen',exp:()=>779.94},
+ story:'Mars schuift langs de sterren en maakt soms een lus. Daaruit kun je afleiden hoe ver Mars van de zon staat, in AE. Hoeveel kilometer 1 AE is, weet nog niemand.',
+ qs:[{id:'Tsyn',label:'Aantal dagen tussen twee opposities (hoek zon–Mars = 180°)',unit:'dagen',exp:()=>779.94},
      {id:'TM',label:'Omlooptijd van Mars om de zon',unit:'dagen',exp:()=>686.98},
      {id:'aM',label:'Baanstraal van Mars',unit:'AE',exp:()=>(686.98/365.25)**(2/3),main:1,store:'aM'}]},
 {id:'cas',era:2,alt:'AE',title:'Cassini en Richer meten Mars',when:'1672 · Parijs en Cayenne',needs:'aM',gear:['kijker','auzout'],
- story:'Jean Richer reist naar Cayenne in Zuid-Amerika, Giovanni Cassini blijft in Parijs. Rond de oppositie van Mars meten ze allebei hoe ver Mars van dezelfde achtergrondster staat. Omdat ze duizenden kilometers uit elkaar staan, zien ze Mars net op een andere plek. Met die parallax vind je de afstand tot Mars, en via Kepler eindelijk de AE in kilometers.',
+ story:'Cassini meet in Parijs, Richer in Cayenne. Ze zien Mars op een net andere plek tussen de sterren. Daaruit volgt de afstand tot Mars, en zo de AE in kilometers.',
  qs:[{id:'phi',label:'Parallaxhoek φ van Mars (Parijs − Cayenne)',unit:'″',exp:()=>W.phi,tol:[.05,.12,.25]},
      {id:'dM',label:'Afstand aarde–Mars',unit:'km',exp:()=>basis()/(W.phi/RAD),tol:[.05,.12,.25]},
      {id:'AU',label:'1 astronomische eenheid (AE)',unit:'km',exp:()=>basis()/(W.phi/RAD)/(S.res.aM-1),main:1,store:'AU',tol:[.05,.12,.25]}]},
 {id:'ven',era:2,alt:'AE',title:'Cook en de Venusovergang',when:'1769 · Tahiti en Vardø',needs:'aM',gear:['achromaat'],
- story:'Edmond Halley bedacht hoe je de AE veel nauwkeuriger kunt meten: laat waarnemers ver uit elkaar op aarde timen hoe lang Venus over de zon trekt. James Cook vaart in 1769 naar Tahiti, Maximilian Hell reist naar Vardø in Noorwegen. Vanaf elke plek trekt Venus over een net andere koorde van de zon. Lastig: vlak bij de rand lijkt Venus aan de zonnerand vast te plakken, het zwarte-druppeleffect.',
+ story:'Waarnemers in Tahiti en Vardø timen hoe lang Venus over de zon trekt. Hun tijden verschillen een beetje. Daaruit volgt de AE in kilometers.',
  qs:[{id:'dlt',label:'Afstand Δ tussen de twee koorden',unit:'″',exp:()=>VDL,tol:[.06,.12,.25]},
      {id:'AUv',label:'1 astronomische eenheid (AE)',unit:'km',exp:()=>VF*vbasis()/(VDL/RAD),main:1,store:'AU',tol:[.06,.12,.25]}]},
 {id:'bes',era:3,title:'Bessel en 61 Cygni',when:'1837–1838 · Königsberg',needs:null,gear:['helio'],
- story:'Friedrich Wilhelm Bessel wil als eerste de afstand tot een ster meten. Hij kiest 61 Cygni, een zwak sterretje in het sterrenbeeld Zwaan dat opvallend snel langs de hemel schuift, en dus waarschijnlijk dichtbij staat. Zoek de ster op met de zoeker, richt de telescoop en meet een jaar lang met de heliometer.',
+ story:'61 Cygni staat waarschijnlijk dichtbij. Meet een jaar lang hoe de ster een klein beetje heen en weer schuift. Daaruit volgt de afstand.',
  qs:[{id:'p',label:'Parallaxhoek p',unit:'″',exp:()=>W.p,tol:[.04,.1,.25]},
      {id:'d61',label:'Afstand tot 61 Cygni',unit:'lichtjaar',exp:()=>AUkm()/(W.p/RAD)/LJ,main:1,store:'d61',tol:[.04,.1,.25]}]},
 {id:'lum',era:3,title:'Zijn alle sterren zonnen?',when:'1837–1840 · Dorpat en Kaapstad',needs:'d61',
- story:'Bijna tegelijk met Bessel meten Friedrich Struve (Wega) en Thomas Henderson (α Centauri) een parallax. Voor het eerst kun je uitrekenen hoeveel licht een ster écht uitzendt. Meet met een Zöllner-fotometer hoe helder Wega, Sirius en 61 Cygni aan de hemel staan, en vergelijk hun lichtkracht met die van de zon.',
+ story:'Nu je afstanden van sterren kent, kun je uitrekenen hoeveel licht ze echt uitzenden. Meet hoe helder Wega, Sirius en 61 Cygni aan de hemel staan.',
  qs:[{id:'Lvega',label:'Lichtkracht van Wega',unit:'× P<sub>zon</sub>',exp:()=>lumExp('vega'),store:'Lvega',tol:[.08,.16,.3]},
      {id:'Lsir',label:'Lichtkracht van Sirius',unit:'× P<sub>zon</sub>',exp:()=>lumExp('sir'),store:'Lsir',tol:[.08,.16,.3]},
      {id:'L61',label:'Lichtkracht van 61 Cygni',unit:'× P<sub>zon</sub>',exp:()=>lumExp('c61'),main:1,store:'L61',tol:[.08,.16,.3]}]},
 {id:'hya',era:3,title:'Afstand met het HR-diagram: de Hyaden',when:'1905–1914 · Kopenhagen, Princeton en Mount Wilson',needs:'L61',gear:['lumk'],
- story:'Ejnar Hertzsprung en Henry Norris Russell zetten de lichtkracht van sterren uit tegen hun kleur. De meeste sterren blijken op één band te liggen: de hoofdreeks. Dat is een nieuwe meetlat. Sterren van dezelfde kleur op de hoofdreeks zijn even lichtsterk, dus uit hun helderheid volgt hun afstand. Bepaal zo de afstand tot de sterrenhoop de Hyaden, veel te ver voor een parallax uit 1911. Eerst met één ster, daarna met de hele sterrenhoop. Welke methode vertrouw je meer?',
+ story:'Sterren met dezelfde kleur op de hoofdreeks zenden evenveel licht uit. Gebruik dat om de afstand tot de sterrenhoop de Hyaden te bepalen: eerst met één ster, dan met de hele hoop.',
  qs:[{id:'dA',label:'Deel A: afstand tot de Hyaden volgens jouw ene ster',unit:'lichtjaar',exp:()=>hyA().dA,tol:[.25,.45,.8],note:'Met één ster kom je niet nauwkeuriger dan zo’n 20%: de hoofdreeks is een brede band, geen dunne lijn. Daarom gebruiken astronomen liever een hele sterrenhoop (deel B).'},
      {id:'dhya',label:'Deel B: afstand tot de Hyaden met de hele sterrenhoop',unit:'lichtjaar',exp:()=>153*auF(),main:1,store:'dhya',tol:[.06,.12,.25]}]},
 {id:'lea',era:4,title:'Henrietta Leavitt en de Cepheïden',when:'1908–1912 · Harvard',needs:null,
- story:'Henrietta Leavitt bestudeert duizenden foto’s van de Kleine Magelhaense Wolk. Ze vindt veranderlijke sterren, Cepheïden, en ziet iets opvallends: hoe langer de periode, hoe helderder de ster. Omdat alle sterren in die wolk ongeveer even ver weg staan, betekent dat: hoe langer de periode, hoe groter de lichtkracht.',
+ story:'Cepheïden zijn sterren die steeds helderder en weer zwakker worden. Hoe langer de periode, hoe meer licht. Zoek het verband.',
  qs:[{id:'f10',label:'Hoeveel keer zo groot is de lichtkracht als de periode 10× zo groot is?',unit:'×',exp:()=>10**KPL,main:1,store:'f10',tol:[.08,.18,.35]}]},
 {id:'dce',era:4,title:'δ Cephei ijkt de ladder',when:'1913 · Potsdam',needs:'f10',gear:['fotometer'],
- story:'Leavitts ontdekking vertelt alleen hoeveel keer zo lichtsterk de ene Cepheïde is als de andere. Om er afstanden mee te meten, moet je van één Cepheïde de echte lichtkracht kennen. Dat lukt bij δ Cephei: in dit spel ken je de parallax al. In 1913 moest Hertzsprung het nog met een ruwere methode doen. Meet de periode en de gemiddelde intensiteit, en reken met jóuw AE de lichtkracht uit.',
+ story:'Van δ Cephei ken je de afstand. Meet de periode en hoe helder hij is, en bereken zijn lichtkracht. Zo ijk je alle Cepheïden.',
  qs:[{id:'Pdc',label:'Periode van δ Cephei',unit:'dagen',exp:()=>PDC,store:'Pdc'},
      {id:'ddc',label:'Afstand tot δ Cephei',unit:'lichtjaar',exp:()=>AUkm()/(PPAR/RAD)/LJ,store:'ddc'},
      {id:'Lref',label:'Lichtkracht van δ Cephei',unit:'W',exp:()=>4*Math.PI*(AUkm()*1000/(PPAR/RAD))**2*FDC,main:1,store:'Lref',tol:[.06,.12,.25]}]},
 {id:'hub',era:4,title:'Hubble vindt een ster in Andromeda',when:'1923 · Mount Wilson',needs:'Lref',gear:['hooker','fotometer'],
- story:'Is de Andromedanevel een gaswolk in onze eigen Melkweg, of een heel ander sterrenstelsel? In oktober 1923 ontdekt Edwin Hubble op een foto van de grote telescoop op Mount Wilson een ster die van helderheid verandert. Hij schrijft er “VAR!” bij. Zoek de nevel, vind de veranderlijke ster en bepaal hoe ver weg hij staat.',
+ story:'Hoort de Andromedanevel bij de Melkweg, of is het een eigen sterrenstelsel? Zoek er een Cepheïde in en bepaal de afstand.',
  qs:[{id:'Pv1',label:'Periode van de veranderlijke ster',unit:'dagen',exp:()=>PV1,store:'Pv1'},
      {id:'Lv1',label:'Lichtkracht van de veranderlijke ster',unit:'W',exp:()=>S.res.Lref*((S.res.Pv1||PV1)/(S.res.Pdc||PDC))**Math.log10(S.res.f10),tol:[.05,.12,.25]},
      {id:'M31',label:'Afstand tot de Andromedanevel',unit:'lichtjaar',exp:()=>Math.sqrt(S.res.Lref*((S.res.Pv1||PV1)/(S.res.Pdc||PDC))**Math.log10(S.res.f10)/(4*Math.PI*FV1()))/1000/LJ,main:1,store:'M31',tol:[.05,.12,.25]}]},
 {id:'rad',era:5,title:'Radar naar Venus',when:'1961 · Goldstone en Jodrell Bank',needs:null,
- story:'Radiotelescopen sturen een radiopuls naar Venus en vangen de echo op. Licht en radiogolven gaan even snel, dus uit de looptijd volgt direct de afstand. Maar de echo is ontzettend zwak: hij verdwijnt in de ruis. En als je de AE beter kent, moet je je hele ladder herijken.',
+ story:'Stuur een radiopuls naar Venus en meet hoe lang de echo onderweg is. Daaruit volgt de AE, veel nauwkeuriger dan ooit. Daarna herijk je je ladder.',
  qs:[{id:'dVr',label:'Afstand aarde–Venus',unit:'km',exp:()=>CKM*TECHO/2,tol:[.003,.008,.02]},
      {id:'AUr',label:'1 AE, gemeten met radar',unit:'km',exp:()=>1.496e8,main:1,store:'AUr',tol:[.003,.008,.02]},
      {id:'fh',label:'Herijkfactor: radar-AE gedeeld door je AE uit tijdperk II',unit:'×',exp:()=>(S.res.AUr||AU)/AUkm(),tol:[.004,.012,.03]},
      {id:'M31h',label:'Afstand Andromeda, herijkt met de radar-AE',unit:'lichtjaar',exp:()=>(S.res.M31||2.5e6)*(S.res.AUr||AU)/AUkm(),store:'M31h',tol:[.01,.03,.08]}]},
 {id:'sn',era:5,title:'Supernova’s als standaardkaars',when:'1990–1998 · Chili en Hawaï',needs:'M31h',gear:['ccd'],
- story:'Een supernova van type Ia is een witte dwerg die ontploft. Op het hoogtepunt is hij bijna altijd even lichtsterk, en zo helder dat je hem op miljarden lichtjaren nog ziet. IJk hem met een supernova in een stelsel waarvan je de afstand met Cepheïden kent, en meet dan een supernova die veel verder weg staat.',
+ story:'Een supernova Ia is op zijn top altijd even lichtsterk. IJk er één in een stelsel met bekende afstand. Meet dan een supernova die veel verder weg staat.',
  qs:[{id:'Lsn',label:'Lichtkracht van een supernova Ia op het maximum',unit:'W',exp:()=>4*Math.PI*(dCal()*LJ*1000)**2*FCAL,store:'Lsn',tol:[.08,.16,.3]},
      {id:'dSN',label:'Afstand tot de verre supernova',unit:'miljoen lichtjaar',exp:()=>Math.sqrt((S.res.Lsn||LPK)/(4*Math.PI*FFAR))/(LJ*1000)/1e6,main:1,store:'dSN',tol:[.08,.16,.3]}]},
 {id:'hbl',era:5,title:'De wet van Hubble',when:'1929 en nu',needs:'dSN',gear:['spectro'],
- story:'In 1929 zag Edwin Hubble dat verre sterrenstelsels van ons af bewegen, en hoe verder weg, hoe sneller. Meet in de spectra hoe ver de waterstoflijn Hα is opgeschoven, reken de snelheden uit en zet ze uit tegen de afstanden die met jouw ladder zijn gemeten. De helling is de Hubble-constante.',
+ story:'Verre sterrenstelsels bewegen van ons af. Meet hun snelheid in het spectrum en zet die uit tegen de afstand. De helling is de Hubble-constante.',
  qs:[{id:'H0',label:'Hubble-constante H₀',unit:'km/s per Mpc',exp:()=>H0exp(),main:1,store:'H0',tol:[.05,.12,.25]},
      {id:'age',label:'Leeftijd van het heelal ≈ 1/H₀',unit:'miljard jaar',exp:()=>977.8/(S.res.H0||H0exp()),tol:[.05,.12,.25]}]}];
 const AUkm=()=>S.res.AU||AU;
@@ -372,8 +375,8 @@ const sfFor=u=>u<.005?4:u<.05?3:u<.3?2:1;
 function sfCount(str){let t=String(str).trim().replace(/^[-+−]/,'');t=t.split(/\s*(?:[×x*·]\s*10|e|E)/)[0];const m=t.match(/[\d.,]+/);if(!m)return null;let d=m[0];
  if(/[.,]/.test(d)){d=d.replace(/[.,]/g,'').replace(/^0+/,'');return d.length||1}d=d.replace(/^0+/,'').replace(/0+$/,'');return d.length||1}
 const pct=u=>(u>=.1?fmt(u*100,2):u>=.01?fmt(u*100,2):fmt(u*100,1)).replace(/^–$/,'0')+'%';
-function uncLine(lv){const q=lv.qs.find(x=>x.main&&UQ[x.id]);if(!q)return'';const u=uNow(q);if(!u)return'';
- return`<p class="info" id="unc" style="margin-top:14px"><b style="color:var(--ink)">Meetonzekerheid.</b> Met je huidige instrumenten is ${(l=>(/^(Hubble|Venus|Mars)/.test(l)?l:l.charAt(0).toLowerCase()+l.slice(1))+(l.includes(',')?',':''))(q.label.replace(/^Deel [AB]: /,''))} ongeveer <b class="you">± ${pct(u.t)}</b> onzeker${u.b>.0005?` (je eigen meting ± ${pct(u.s)}, doorgewerkt uit eerdere treden ± ${pct(u.b)})`:''}. Dat is goed voor ongeveer ${sfFor(u.t)} significant${sfFor(u.t)>1?'e':''} cijfer${sfFor(u.t)>1?'s':''}.</p>`}
+function uncLine(lv){const q=lv.qs.find(x=>x.main&&UQ[x.id]);if(!q)return'';const u=uNow(q);if(!u)return'';const n=sfFor(u.t);
+ return`<div class="info" id="unc" style="margin-top:14px"><b style="color:var(--ink)">Onzekerheid in je uitkomst:</b> <b class="you">± ${pct(u.t)}</b>. Geef dus ${n} significant${n>1?'e':''} cijfer${n>1?'s':''}.${u.b>.0005?`<details class="mini"><summary>Waar komt dat vandaan?</summary>Je eigen meting: ± ${pct(u.s)}. Doorgewerkt uit eerdere treden: ± ${pct(u.b)}. Samen: ± ${pct(u.t)}. Met betere instrumenten wordt je eigen deel kleiner.</details>`:''}</div>`}
 function sfTip(q,str){const u=uNow(q);if(!u)return'';const n=sfCount(str),r=sfFor(u.t);if(n==null)return'';
  if(n>r+1)return` <span class="info">Je geeft ${n} significante cijfers. Met een onzekerheid van ± ${pct(u.t)} ${r>1?'zijn':'is'} er ongeveer ${r} zinvol.</span>`;
  if(n<r-1)return` <span class="info">Je meting is nauwkeurig genoeg voor ongeveer ${r} significante cijfers; je gaf er ${n}.</span>`;return''}
@@ -392,12 +395,18 @@ era:()=>`<svg viewBox="0 0 520 340" role="img" aria-label="Doorsnede van de aard
 <text x="268" y="30" fill="#e8ecf4" font-size="14">Syene: geen schaduw</text><text x="64" y="30" fill="#e8ecf4" font-size="14">Alexandrië: stok</text>
 <text x="208" y="86" fill="#9cadc9" font-size="13">800 km</text><text x="268" y="315" fill="#9cadc9" font-size="13">middelpunt aarde</text>
 <text x="30" y="160" fill="#ffd98a" font-size="13">– – zonlicht, overal evenwijdig</text><text x="30" y="182" fill="#9cadc9" font-size="12">(hoek α veel groter getekend dan hij is)</text></svg>`,
-ecl:()=>`<svg viewBox="0 0 420 160" role="img" aria-label="Maan op vier momenten ten opzichte van de kernschaduw">
+ecl:()=>`<svg viewBox="0 0 420 230" role="img" aria-label="Maan op vier momenten ten opzichte van de kernschaduw. Van T1 tot T2 schuift de maan één diameter op, van T1 tot T4 de schaduw plus één diameter">
 <circle cx="210" cy="85" r="66" fill="#3c1a10" stroke="#9cadc9" stroke-dasharray="4 3"/><text x="180" y="89" fill="#9cadc9" font-size="12">kernschaduw</text>
 <g fill="none" stroke="#e8ecf4" stroke-width="1.5"><circle cx="301" cy="85" r="25"/><circle cx="251" cy="85" r="25" stroke-dasharray="3 3"/><circle cx="169" cy="85" r="25" stroke-dasharray="3 3"/><circle cx="119" cy="85" r="25"/></g>
 <g fill="#ff8f5e" font-size="14" font-weight="600"><text x="292" y="52">T1</text><text x="242" y="52">T2</text><text x="160" y="52">T3</text><text x="110" y="52">T4</text></g>
-<path d="M360 140 H60" stroke="#7cc4ff" stroke-width="1.5" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7cc4ff"/></marker></defs>
-<text x="150" y="156" fill="#7cc4ff" font-size="12">de maan schuift naar links</text></svg>`,
+<g fill="#ff8f5e"><circle cx="301" cy="85" r="2.5"/><circle cx="251" cy="85" r="2.5"/><circle cx="119" cy="85" r="2.5"/></g>
+<g stroke="#ff8f5e" stroke-dasharray="2 3" stroke-opacity=".7"><line x1="301" y1="88" x2="301" y2="168"/><line x1="251" y1="88" x2="251" y2="130"/><line x1="119" y1="88" x2="119" y2="168"/></g>
+<g stroke="#ff8f5e" stroke-width="2"><line x1="251" y1="128" x2="301" y2="128"/><line x1="251" y1="122" x2="251" y2="134"/><line x1="301" y1="122" x2="301" y2="134"/>
+<line x1="119" y1="166" x2="301" y2="166"/><line x1="119" y1="160" x2="119" y2="172"/><line x1="301" y1="160" x2="301" y2="172"/></g>
+<text x="310" y="133" fill="#ff8f5e" font-size="13">T1 → T2: D<tspan font-size="10" dy="3">maan</tspan></text>
+<text x="310" y="171" fill="#ff8f5e" font-size="13">T1 → T4: S + D<tspan font-size="10" dy="3">maan</tspan></text>
+<path d="M360 205 H60" stroke="#7cc4ff" stroke-width="1.5" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7cc4ff"/></marker></defs>
+<text x="150" y="223" fill="#7cc4ff" font-size="12">de maan schuift naar links</text></svg>`,
 dio:()=>`<svg viewBox="0 0 420 150" role="img" aria-label="Zijaanzicht: oog, schijfje op afstand L en de maan op afstand d">
 <circle cx="22" cy="75" r="7" fill="none" stroke="#e8ecf4"/><line x1="22" y1="75" x2="160" y2="75" stroke="#9cadc9" stroke-width="3"/>
 <line x1="160" y1="61" x2="160" y2="89" stroke="#ff8f5e" stroke-width="4"/>
@@ -436,11 +445,14 @@ lea:()=>`<svg viewBox="0 0 460 170" role="img" aria-label="De aarde en de Kleine
 <g fill="#ff8f5e">${[[330,70,5],[356,100,3],[392,62,6],[410,98,4],[372,84,3.5],[344,96,2.5],[398,82,2.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
 <g stroke="#9cadc9" stroke-dasharray="3 4"><line x1="50" y1="85" x2="296" y2="70"/><line x1="50" y1="85" x2="296" y2="100"/></g>
 <text x="120" y="66" fill="#e8ecf4" font-size="13">alle Cepheïden ongeveer even ver weg</text><text x="300" y="155" fill="#9cadc9" font-size="13">Kleine Magelhaense Wolk</text></svg>`,
-dce:()=>`<svg viewBox="0 0 460 170" role="img" aria-label="Lichtcurve van een Cepheïde met de periode aangegeven">
+dce:()=>`<svg viewBox="0 0 460 175" role="img" aria-label="Lichtcurve van een Cepheïde met de periode T en de gemiddelde intensiteit">
 <line x1="30" y1="140" x2="450" y2="140" stroke="#9cadc9"/><line x1="30" y1="20" x2="30" y2="140" stroke="#9cadc9"/>
 <path d="${(()=>{let d='';for(let x=0;x<=410;x+=4){const f=((x/150)%1),v=f<.15?f/.15:1-(f-.15)/.85;d+=(x?'L':'M')+(30+x)+' '+(122-v*82)}return d})()}" fill="none" stroke="#ff8f5e" stroke-width="2.5"/>
 <line x1="52.5" y1="30" x2="202.5" y2="30" stroke="#7cc4ff" stroke-width="1.5"/><line x1="52.5" y1="25" x2="52.5" y2="40" stroke="#7cc4ff"/><line x1="202.5" y1="25" x2="202.5" y2="40" stroke="#7cc4ff"/>
-<text x="120" y="22" fill="#7cc4ff" font-size="14">P</text><text x="36" y="160" fill="#9cadc9" font-size="12">tijd →</text><text x="36" y="16" fill="#9cadc9" font-size="12">helderheid</text></svg>`,
+<text x="122" y="22" fill="#7cc4ff" font-size="14">T</text>
+<line x1="30" y1="81" x2="450" y2="81" stroke="#7cc4ff" stroke-dasharray="5 4"/><text x="372" y="74" fill="#7cc4ff" font-size="12">gemiddelde I</text>
+<g stroke="#ff8f5e" stroke-width="1.5"><line x1="52.5" y1="152" x2="352.5" y2="152"/><line x1="52.5" y1="147" x2="52.5" y2="157"/><line x1="352.5" y1="147" x2="352.5" y2="157"/></g><text x="150" y="168" fill="#ff8f5e" font-size="12">eerste tot laatste maximum: 2T</text>
+<text x="395" y="168" fill="#9cadc9" font-size="12">tijd →</text><text x="36" y="16" fill="#9cadc9" font-size="12">intensiteit I</text></svg>`,
 hub:()=>`<svg viewBox="0 0 520 120" role="img" aria-label="Redeneerketen: van δ Cephei via de relatie van Leavitt naar de afstand van Andromeda">
 ${[['δ Cephei','P en T bekend',10],['Leavitt','P ∝ T^k',180],['ster in M31','T → P,  I → d',350]].map(([a,b,x])=>`<rect x="${x}" y="28" width="150" height="62" rx="10" fill="#18253f" stroke="#26365a"/><text x="${x+14}" y="54" fill="#e8ecf4" font-size="15" font-weight="600">${a}</text><text x="${x+14}" y="76" fill="#9cadc9" font-size="13">${b}</text>`).join('')}
 <g stroke="#ff8f5e" stroke-width="2"><line x1="162" y1="59" x2="178" y2="59"/><line x1="332" y1="59" x2="348" y2="59"/></g></svg>`,
@@ -496,13 +508,161 @@ bes:()=>`<svg viewBox="0 0 420 230" role="img" aria-label="Parallax: de aarde in
 <text x="150" y="180" fill="#e8ecf4" font-size="12">1 AE</text><line x1="126" y1="185" x2="201" y2="185" stroke="#e8ecf4"/>
 <text x="92" y="212" fill="#7cc4ff" font-size="12">januari</text><text x="290" y="212" fill="#7cc4ff" font-size="12">juli</text>
 <text x="226" y="88" fill="#ff8f5e" font-size="12">2p</text><text x="4" y="226" fill="#9cadc9" font-size="11">(hoeken enorm overdreven)</text></svg>`};
+/* ---------- extra schetsen in het stappenplan ---------- */
+const DRS=(vb,lab,body)=>`<div class="sketch"><svg viewBox="${vb}" role="img" aria-label="${lab}">${body}</svg></div>`;
+const DT=(x,y,t,c='#e8ecf4',fs=13,extra='')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${fs}" ${extra}>${t}</text>`;
+const DR={
+inhalen:()=>{const cx=120,cy=120,re=55,rm=92,a=48.7*D2R,P=(r,t)=>[cx+r*Math.cos(t),cy-r*Math.sin(t)];const[e1x,e1y]=P(re,0),[m1x,m1y]=P(rm,0),[e2x,e2y]=P(re,a),[m2x,m2y]=P(rm,a);
+ return DRS('0 0 470 235','Aarde en Mars bij twee opeenvolgende opposities: de aarde heeft precies één rondje meer gedraaid',
+ `<circle cx="${cx}" cy="${cy}" r="${re}" fill="none" stroke="#7cc4ff" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${rm}" fill="none" stroke="#9cadc9" stroke-dasharray="4 4"/>
+ <path d="M${m1x} ${m1y} A${rm} ${rm} 0 0 0 ${m2x} ${m2y}" fill="none" stroke="#ff8f5e" stroke-width="3"/><path d="M${e1x} ${e1y} A${re} ${re} 0 0 0 ${e2x} ${e2y}" fill="none" stroke="#7cc4ff" stroke-width="5"/>
+ <g stroke="#9cadc9" stroke-dasharray="3 4"><line x1="${cx}" y1="${cy}" x2="${m1x+16}" y2="${m1y}"/><line x1="${cx}" y1="${cy}" x2="${P(rm+16,a)[0]}" y2="${P(rm+16,a)[1]}"/></g>
+ <circle cx="${cx}" cy="${cy}" r="11" fill="#ffd98a"/><circle cx="${e1x}" cy="${e1y}" r="6" fill="#7cc4ff" opacity=".45"/><circle cx="${m1x}" cy="${m1y}" r="6" fill="#ff8f5e" opacity=".45"/>
+ <circle cx="${e2x}" cy="${e2y}" r="6" fill="#7cc4ff"/><circle cx="${m2x}" cy="${m2y}" r="6" fill="#ff8f5e"/>
+ ${DT(m1x+12,m1y+18,'1',  '#9cadc9',13)}${DT(m2x+10,m2y-6,'2','#e8ecf4',13)}
+ ${DT(250,40,'1 en 2: twee opposities na elkaar','#e8ecf4',14)}
+ ${DT(250,78,'aarde: 2 rondjes + een stukje','#7cc4ff',14)}
+ ${DT(250,104,'Mars: 1 rondje + hetzelfde stukje','#ff8f5e',14)}
+ ${DT(250,140,'verschil: precies 1 rondje','#e8ecf4',14,'font-weight="600"')}
+ <text x="250" y="168" fill="#9cadc9" font-size="12">(de tijd ertussen is T<tspan font-size="9" dy="3">syn</tspan><tspan dy="-3">)</tspan></text>`)},
+opp:()=>{const y=60,xs=40,xe=200,xm=40+1.524*160;
+ return DRS('0 0 470 150','Zon, aarde en Mars op één lijn bij oppositie',
+ `<line x1="${xs}" y1="${y}" x2="${xm}" y2="${y}" stroke="#9cadc9" stroke-dasharray="3 4"/>
+ <circle cx="${xs}" cy="${y}" r="13" fill="#ffd98a"/><circle cx="${xe}" cy="${y}" r="7" fill="#7cc4ff"/><circle cx="${xm}" cy="${y}" r="6" fill="#ff8f5e"/>
+ ${DT(xs-12,y-22,'zon','#ffd98a')}${DT(xe-16,y-16,'aarde','#7cc4ff')}${DT(xm-14,y-16,'Mars','#ff8f5e')}
+ <g stroke="#e8ecf4"><line x1="${xs}" y1="${y+24}" x2="${xe}" y2="${y+24}"/><line x1="${xs}" y1="${y+19}" x2="${xs}" y2="${y+29}"/><line x1="${xe}" y1="${y+19}" x2="${xe}" y2="${y+29}"/></g>${DT((xs+xe)/2-14,y+42,'1 AE')}
+ <g stroke="#ff8f5e" stroke-width="2"><line x1="${xe}" y1="${y+24}" x2="${xm}" y2="${y+24}"/><line x1="${xm}" y1="${y+19}" x2="${xm}" y2="${y+29}"/></g>
+ <text x="${xe+6}" y="${y+42}" fill="#ff8f5e" font-size="13">d = a<tspan font-size="10" dy="3">Mars</tspan><tspan dy="-3"> − 1 AE</tspan></text>
+ <g stroke="#9cadc9"><line x1="${xs}" y1="${y+60}" x2="${xm}" y2="${y+60}"/><line x1="${xs}" y1="${y+55}" x2="${xs}" y2="${y+65}"/><line x1="${xm}" y1="${y+55}" x2="${xm}" y2="${y+65}"/></g>
+ <text x="${(xs+xm)/2-14}" y="${y+80}" fill="#9cadc9" font-size="13">a<tspan font-size="10" dy="3">Mars</tspan></text>
+ ${DT(320,y+4,'oppositie: alles op één lijn','#9cadc9',12)}`)},
+koorde:()=>{const cx=140,cy=110,R=95,y=55,h=Math.sqrt(R*R-y*y);
+ return DRS('0 0 470 220','Zonneschijf met één koorde: rechthoekige driehoek met y, L/2 en R',
+ `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#ffd98a" fill-opacity=".22" stroke="#ffd98a"/>
+ <line x1="${cx-h}" y1="${cy+y}" x2="${cx+h}" y2="${cy+y}" stroke="#ff8f5e" stroke-width="3"/>
+ <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy+y}" stroke="#7cc4ff" stroke-width="2.5"/>
+ <line x1="${cx}" y1="${cy}" x2="${cx+h}" y2="${cy+y}" stroke="#e8ecf4" stroke-width="2"/>
+ <polyline points="${cx},${cy+y-9} ${cx+9},${cy+y-9} ${cx+9},${cy+y}" fill="none" stroke="#e8ecf4"/>
+ <circle cx="${cx}" cy="${cy}" r="3" fill="#e8ecf4"/>
+ ${DT(cx-16,cy+y/2+5,'y','#7cc4ff',15)}${DT(cx+h/2-8,cy+y+20,'L/2','#ff8f5e',14)}${DT(cx+h/2+6,cy+y/2-6,'R','#e8ecf4',15)}
+ ${DT(cx-h-4,cy+y+20,'koorde L','#ff8f5e',12)}
+ ${DT(270,80,'Pythagoras:','#e8ecf4',14)}<text x="270" y="108" fill="#e8ecf4" font-size="15">R² = y² + (L/2)²</text>
+ <text x="270" y="140" fill="#e8ecf4" font-size="15">y = √(R² − (L/2)²)</text>${DT(270,172,'R = 919″ (straal van de zon','#9cadc9',12)}${DT(270,188,'voor het middelpunt van Venus)','#9cadc9',12)}`)},
+besg:()=>{const x0=50,x1=430,yc=95,A=42,off=[3,-5,4,-2,6,-4,1,5,-6,2,-3,4];let pts='',path='';
+ for(let k=0;k<=12;k++){const x=x0+k*(x1-x0)/12,yy=yc-A*Math.sin(k/12*2*Math.PI+0.6);if(k<12)pts+=`<circle cx="${x}" cy="${yy+off[k]}" r="4" fill="none" stroke="#ff8f5e" stroke-width="2"/>`}
+ for(let x=x0;x<=x1;x+=4){const yy=yc-A*Math.sin((x-x0)/(x1-x0)*2*Math.PI+0.6);path+=(x===x0?'M':'L')+x+' '+yy.toFixed(1)}
+ return DRS('0 0 470 190','Grafiek: de gemeten afstand gaat in een jaar één keer op en neer; het verschil tussen grootste en kleinste is 2p',
+ `<line x1="${x0}" y1="160" x2="${x1}" y2="160" stroke="#9cadc9"/><line x1="${x0}" y1="20" x2="${x0}" y2="160" stroke="#9cadc9"/>
+ <path d="${path}" fill="none" stroke="#9cadc9" stroke-opacity=".6" stroke-width="1.5"/>${pts}
+ <g stroke="#7cc4ff" stroke-dasharray="5 4"><line x1="${x0}" y1="${yc-A}" x2="${x1+10}" y2="${yc-A}"/><line x1="${x0}" y1="${yc+A}" x2="${x1+10}" y2="${yc+A}"/></g>
+ <g stroke="#e8ecf4" stroke-width="1.5"><line x1="${x1+20}" y1="${yc-A}" x2="${x1+20}" y2="${yc+A}"/><line x1="${x1+15}" y1="${yc-A}" x2="${x1+25}" y2="${yc-A}"/><line x1="${x1+15}" y1="${yc+A}" x2="${x1+25}" y2="${yc+A}"/></g>
+ <text x="${x1+8}" y="${yc+5}" fill="#e8ecf4" font-size="15" font-weight="600" text-anchor="end">2p</text>
+ ${DT(x1-60,yc-A-6,'grootste','#7cc4ff',12)}${DT(x1-60,yc+A+16,'kleinste','#7cc4ff',12)}
+ ${DT(x0+4,16,'afstand 61 Cyg A – ster a','#9cadc9',12)}${DT(x0,178,'januari','#9cadc9',12)}${DT(x1-60,178,'december','#9cadc9',12)}${DT(190,178,'tijd (1 jaar) →','#9cadc9',12)}`)},
+kwad:()=>{const sx=40,cy=95,k=.12,sq=[1,2,3].map(n=>({n,x:40+100*n,h:12*n}));
+ return DRS('0 0 470 212','Kwadratenwet: op 2 en 3 keer zo grote afstand valt hetzelfde licht op 4 en 9 keer zo veel vakjes',
+ `<g stroke="#ffd98a" stroke-opacity=".55"><line x1="${sx}" y1="${cy}" x2="${sx+300}" y2="${cy-36}"/><line x1="${sx}" y1="${cy}" x2="${sx+300}" y2="${cy+36}"/></g>
+ ${sq.map(s=>`<rect x="${s.x-s.h}" y="${cy-s.h}" width="${2*s.h}" height="${2*s.h}" fill="#ffd98a" fill-opacity="${.45/(s.n*s.n)+.05}" stroke="#ffd98a"/>${Array.from({length:s.n-1},(_,j)=>{const t=-s.h+(j+1)*2*s.h/s.n;return`<line x1="${s.x-s.h}" y1="${cy+t}" x2="${s.x+s.h}" y2="${cy+t}" stroke="#ffd98a" stroke-opacity=".6"/><line x1="${s.x+t}" y1="${cy-s.h}" x2="${s.x+t}" y2="${cy+s.h}" stroke="#ffd98a" stroke-opacity=".6"/>`}).join('')}
+ ${DT(s.x-10,cy+s.h+20,s.n===1?'d':s.n+'d','#e8ecf4',14)}${DT(s.x-14,cy-s.h-10,s.n===1?'I':'I / '+s.n*s.n,'#ff8f5e',14)}`).join('')}
+ <circle cx="${sx}" cy="${cy}" r="8" fill="#ffd98a"/>${DT(sx-12,cy+26,'ster: P','#ffd98a',13)}
+ <text x="${sx}" y="180" fill="#e8ecf4" font-size="14">Hetzelfde licht valt op een groter oppervlak.</text>
+ <text x="${sx}" y="202" fill="#e8ecf4" font-size="14">Een bol met straal d heeft oppervlak 4πd², dus  <tspan font-weight="600">I = P / 4πd²</tspan></text>`)},
+hrlees:()=>{const X=lt=>80+(4.0-lt)/0.4*300,x=X(3.80),yb=xx=>40+(xx-80)/340*135,y=yb(x);
+ return DRS('0 0 470 230','Aflezen in het HR-diagram: vanaf de temperatuur omhoog naar de hoofdreeks en dan opzij naar de lichtkracht',
+ `<line x1="50" y1="190" x2="440" y2="190" stroke="#9cadc9"/><line x1="50" y1="15" x2="50" y2="190" stroke="#9cadc9"/>
+ <line x1="80" y1="40" x2="420" y2="175" stroke="#cfd8ea" stroke-opacity=".3" stroke-width="18" stroke-linecap="round"/>${DT(330,120,'hoofdreeks','#cfd8ea',12)}
+ ${[4.0,3.8,3.6].map(v=>`<line x1="${X(v)}" y1="190" x2="${X(v)}" y2="195" stroke="#9cadc9"/>${DT(X(v)-10,208,v.toFixed(1).replace('.',','),'#9cadc9',11)}`).join('')}
+ <g stroke="#ff8f5e" stroke-width="2" stroke-dasharray="5 4"><line x1="${x}" y1="188" x2="${x}" y2="${y+6}"/><line x1="${x-6}" y1="${y}" x2="54" y2="${y}"/></g>
+ <polygon points="${x-5},${y+12} ${x+5},${y+12} ${x},${y+3}" fill="#ff8f5e"/><polygon points="52,${y} 61,${y-5} 61,${y+5}" fill="#ff8f5e"/><circle cx="${x}" cy="${y}" r="5" fill="#ff8f5e"/>
+ <text x="${x+8}" y="182" fill="#ff8f5e" font-size="12">1 · log(T<tspan font-size="9" dy="3">eff</tspan><tspan dy="-3">) van jouw ster</tspan></text>
+ <text x="${x-8}" y="150" fill="#ff8f5e" font-size="12" text-anchor="end">2 · omhoog naar</text><text x="${x-8}" y="165" fill="#ff8f5e" font-size="12" text-anchor="end">de hoofdreeks</text>
+ <text x="62" y="${y+18}" fill="#ff8f5e" font-size="12">3 · opzij: lees log(P/P<tspan font-size="9" dy="3">zon</tspan><tspan dy="-3">) af</tspan></text>
+ <text x="56" y="14" fill="#9cadc9" font-size="12">log(P/P<tspan font-size="9" dy="3">zon</tspan><tspan dy="-3">)</tspan></text>
+ <text x="280" y="226" fill="#9cadc9" font-size="12">log(T<tspan font-size="9" dy="3">eff</tspan><tspan dy="-3">):  heet ← → koel</tspan></text>`)},
+loglog:()=>{const X=T=>60+Math.log10(T)/Math.log10(50)*360,L=x=>170-(x-60)*0.35,x2=X(2),x20=X(20),pts=[[1.3,4],[1.7,-6],[2.6,5],[3.2,-3],[4.1,6],[5.5,-5],[7,3],[9,-4],[12,5],[15,-2],[25,4],[33,-5],[40,2]];
+ return DRS('0 0 470 215','Log-loggrafiek van periode en intensiteit: rechte lijn met handvatten bij 2 en 20 dagen',
+ `<line x1="60" y1="180" x2="430" y2="180" stroke="#9cadc9"/><line x1="60" y1="15" x2="60" y2="180" stroke="#9cadc9"/>
+ ${[1,2,5,10,20,50].map(T=>`<line x1="${X(T)}" y1="180" x2="${X(T)}" y2="185" stroke="#9cadc9"/>${DT(X(T)-5,198,T,'#9cadc9',11)}`).join('')}
+ ${pts.map(([T,o])=>`<circle cx="${X(T)}" cy="${L(X(T))+o}" r="3.5" fill="#cfd8ea" fill-opacity=".8"/>`).join('')}
+ <line x1="${X(1.1)}" y1="${L(X(1.1))}" x2="${X(45)}" y2="${L(X(45))}" stroke="#7cc4ff" stroke-width="2"/>
+ <g stroke="#ff8f5e" stroke-dasharray="4 4"><line x1="${x2}" y1="${L(x2)}" x2="${x2}" y2="180"/><line x1="${x20}" y1="${L(x20)}" x2="${x20}" y2="180"/><line x1="${x2}" y1="${L(x2)}" x2="60" y2="${L(x2)}"/><line x1="${x20}" y1="${L(x20)}" x2="60" y2="${L(x20)}"/></g>
+ <circle cx="${x2}" cy="${L(x2)}" r="7" fill="#ff8f5e"/><circle cx="${x20}" cy="${L(x20)}" r="7" fill="#ff8f5e"/>
+ <text x="40" y="${L(x2)+5}" fill="#ff8f5e" font-size="13">I<tspan font-size="10" dy="3">1</tspan></text><text x="40" y="${L(x20)+5}" fill="#ff8f5e" font-size="13">I<tspan font-size="10" dy="3">2</tspan></text>
+ ${DT(250,40,'10× zo lange periode','#e8ecf4',13)}<text x="250" y="60" fill="#e8ecf4" font-size="13" font-weight="600">factor = I<tspan font-size="10" dy="3">2</tspan><tspan dy="-3"> / I</tspan><tspan font-size="10" dy="3">1</tspan></text>
+ ${DT(66,14,'intensiteit I (log)','#9cadc9',12)}${DT(250,212,'periode T in dagen (log)','#9cadc9',12)}`)},
+radopp:()=>{const y=55,xs=40,xv=40+0.723*300,xe=340;
+ return DRS('0 0 470 125','Zon, Venus en aarde op één lijn: de afstand aarde–Venus is 1 − a Venus',
+ `<line x1="${xs}" y1="${y}" x2="${xe}" y2="${y}" stroke="#9cadc9" stroke-dasharray="3 4"/>
+ <circle cx="${xs}" cy="${y}" r="13" fill="#ffd98a"/><circle cx="${xv}" cy="${y}" r="6" fill="#e8d7a0"/><circle cx="${xe}" cy="${y}" r="7" fill="#7cc4ff"/>
+ ${DT(xs-12,y-22,'zon','#ffd98a')}${DT(xv-18,y-16,'Venus','#e8d7a0')}${DT(xe-16,y-16,'aarde','#7cc4ff')}
+ <g stroke="#9cadc9"><line x1="${xs}" y1="${y+24}" x2="${xv}" y2="${y+24}"/><line x1="${xs}" y1="${y+19}" x2="${xs}" y2="${y+29}"/><line x1="${xv}" y1="${y+19}" x2="${xv}" y2="${y+29}"/></g>
+ <text x="${(xs+xv)/2-18}" y="${y+42}" fill="#9cadc9" font-size="13">a<tspan font-size="10" dy="3">Venus</tspan></text>
+ <g stroke="#ff8f5e" stroke-width="2"><line x1="${xv}" y1="${y+24}" x2="${xe}" y2="${y+24}"/><line x1="${xe}" y1="${y+19}" x2="${xe}" y2="${y+29}"/></g>
+ <text x="${xv+4}" y="${y+42}" fill="#ff8f5e" font-size="13">d = (1 − a<tspan font-size="10" dy="3">Venus</tspan><tspan dy="-3">) AE</tspan></text>
+ <g stroke="#e8ecf4"><line x1="${xs}" y1="${y+62}" x2="${xe}" y2="${y+62}"/><line x1="${xs}" y1="${y+57}" x2="${xs}" y2="${y+67}"/><line x1="${xe}" y1="${y+57}" x2="${xe}" y2="${y+67}"/></g>${DT((xs+xe)/2-14,y+58,'1 AE')}`)},
+ruis:()=>{const r=mulberry(9173),tr=(y0,n)=>{let d='';for(let x=40;x<=440;x+=3){const e=x>=300&&x<312?-14:0;d+=(x===40?'M':'L')+x+' '+(y0+e+(r()-.5)*2*n).toFixed(1)}return d};
+ return DRS('0 0 470 200','Ruis bij één puls en bij honderd opgetelde pulsen: alleen bij veel pulsen is de echo te zien',
+ `${DT(40,18,'1 puls: de echo verdwijnt in de ruis','#e8ecf4',13)}<path d="${tr(60,20)}" fill="none" stroke="#9cadc9" stroke-width="1.3"/>
+ ${DT(40,118,'100 pulsen opgeteld: ruis 10× kleiner, de echo blijft','#e8ecf4',13)}<path d="${tr(160,2)}" fill="none" stroke="#7cc4ff" stroke-width="1.5"/>
+ <g stroke="#ff8f5e" stroke-dasharray="3 3"><line x1="300" y1="125" x2="300" y2="185"/></g>${DT(306,192,'echo: looptijd t','#ff8f5e',12)}`)},
+snlc:()=>{const f=t=>t<16?Math.pow(t/16,1.6):Math.exp(-(t-16)/22),X=t=>50+t*6,Y=v=>165-v*130,off=[.04,-.06,.05,-.03,.06,-.05,.03,-.04,.05,-.06,.02,.04,-.05,.03,-.02,.05,-.04,.03,-.05,.04,-.03,.02];let p='';
+ for(let t=0;t<=62;t+=1)p+=(t?'L':'M')+X(t)+' '+Y(f(t)).toFixed(1);
+ return DRS('0 0 470 195','Lichtcurve van een supernova met de grootste intensiteit aangegeven',
+ `<line x1="50" y1="165" x2="440" y2="165" stroke="#9cadc9"/><line x1="50" y1="15" x2="50" y2="165" stroke="#9cadc9"/>
+ <path d="${p}" fill="none" stroke="#9cadc9" stroke-opacity=".55" stroke-width="1.5"/>
+ ${off.map((o,k)=>{const t=2+k*2.8;return`<circle cx="${X(t)}" cy="${Y(f(t)+o)}" r="3.5" fill="#ff8f5e"/>`}).join('')}
+ <line x1="50" y1="${Y(1)}" x2="300" y2="${Y(1)}" stroke="#7cc4ff" stroke-dasharray="5 4"/><text x="56" y="${Y(1)-6}" fill="#7cc4ff" font-size="13">I<tspan font-size="10" dy="3">max</tspan></text>
+ <ellipse cx="${X(16)}" cy="${Y(1)}" rx="34" ry="14" fill="none" stroke="#7cc4ff" stroke-opacity=".7"/>${DT(X(16)+40,Y(1)+4,'neem het gemiddelde rond de top','#7cc4ff',12)}
+ ${DT(56,14,'intensiteit I','#9cadc9',12)}${DT(330,185,'tijd (dagen) →','#9cadc9',12)}`)},
+hubvd:()=>{const ox=55,oy=175,s=(175-30)/(430-55),Y=x=>oy-(x-ox)*s,pts=[[95,6],[140,-7],[190,5],[255,-6],[320,8],[405,-5]];
+ return DRS('0 0 470 205','v,d-diagram: een rechte lijn door de oorsprong, de helling is de Hubble-constante',
+ `<line x1="${ox}" y1="${oy}" x2="440" y2="${oy}" stroke="#9cadc9"/><line x1="${ox}" y1="15" x2="${ox}" y2="${oy}" stroke="#9cadc9"/>
+ <line x1="${ox}" y1="${oy}" x2="430" y2="${Y(430)}" stroke="#7cc4ff" stroke-width="2"/>
+ ${pts.map(([x,o])=>`<circle cx="${x}" cy="${Y(x)+o}" r="4.5" fill="#ff8f5e"/>`).join('')}
+ <g stroke="#e8ecf4" stroke-width="1.5"><line x1="250" y1="${Y(250)}" x2="350" y2="${Y(250)}"/><line x1="350" y1="${Y(250)}" x2="350" y2="${Y(350)}"/></g>
+ ${DT(288,Y(250)+18,'Δd')}${DT(356,(Y(250)+Y(350))/2+5,'Δv')}
+ ${DT(120,40,'helling = Δv / Δd = H₀','#e8ecf4',14,'font-weight="600"')}${DT(120,60,'de lijn gaat door de oorsprong','#9cadc9',12)}
+ ${DT(ox+6,14,'snelheid v (km/s)','#9cadc9',12)}${DT(300,195,'afstand d (Mpc)','#9cadc9',12)}`)}};
+const ECHT={era:{i:'Een <b>gnomon</b>: een rechte stok die rechtop staat. Aan de lengte van de schaduw zie je hoe hoog de zon staat.',h:'Eratosthenes was rond 240 v.Chr. bibliothecaris in Alexandrië. Hij hoorde dat in Syene (nu Aswan) de zon op de langste dag recht in een put scheen.'},ecl:{i:'Een <b>waterklok</b>: water druppelt met vaste snelheid uit een bak. Aan het waterpeil lees je de tijd af.',h:'Aristarchus van Samos (rond 270 v.Chr.) zag de schaduw van de aarde als een liniaal naast de maan. Hipparchus verbeterde zijn meting rond 150 v.Chr.'},dio:{i:'Een <b>dioptra</b>: een lat van 2 meter met een kijkgaatje aan het eind. Over de lat schuift een schijfje. Schuif het tot het de maan precies bedekt. Hoe verder weg het schijfje, hoe kleiner de maan lijkt.',h:'Hipparchus van Rhodos (rond 150 v.Chr.) mat zo hoe groot zon en maan aan de hemel lijken. Samen met de grootte van de maan gaf dat de eerste maanafstand.'},kep:{i:'Geen kijker: Tycho Brahe mat de stand van Mars twintig jaar lang met grote kwadranten, met het blote oog.',h:'Copernicus (1543) liet de aarde om de zon draaien. Zo verklaarde hij de lus van Mars. Kepler ontdekte met de metingen van Tycho dat <i>T</i>²/<i>a</i>³ voor alle planeten gelijk is. Het zonnestelsel had nu een vorm, maar nog geen maat.'},cas:{i:'Een <b>kijker met draadmicrometer</b>: in het beeld zitten dunne draden. Zet ze op Mars en op de ster, en lees met een schroef hun afstand af.',h:'In 1672 reisde Jean Richer naar Cayenne in Zuid-Amerika. Giovanni Cassini bleef in Parijs. Ze maten rond dezelfde tijd de stand van Mars.'},ven:{i:'Een <b>kijker</b> met een filter of een scherm waarop je de zon projecteert, en een nauwkeurige <b>klok</b>.',h:'Edmond Halley bedacht de methode. Bij de overgangen van 1761 en 1769 reisden waarnemers de hele wereld over. James Cook voer naar Tahiti, Maximilian Hell reisde naar Vardø in Noorwegen. Het zwarte-druppeleffect maakte het timen lastig.'},bes:{i:'Een <b>heliometer</b>: een kijker waarvan de lens in twee helften is gezaagd. Schuif je de helften langs elkaar, dan zie je twee beelden. Zo meet je heel kleine hoeken tussen sterren.',h:'Friedrich Bessel koos 61 Cygni, omdat die ster opvallend snel langs de hemel schuift en dus waarschijnlijk dichtbij staat. In 1838 mat hij als eerste de afstand tot een ster.'},lum:{i:'Een <b>Zöllner-fotometer</b>: je ziet de ster naast een kunstster van een lampje. Draai tot ze even helder zijn en lees dan de helderheid af.',h:'Bijna tegelijk met Bessel maten Friedrich Struve (Wega) en Thomas Henderson (α Centauri) een parallax. Nu kon je voor het eerst uitrekenen hoeveel licht een ster echt uitzendt.'},hya:{i:'Een <b>spectrograaf</b>: die splitst sterlicht in kleuren. Uit het spectrum volgt de temperatuur van een ster.',h:'Ejnar Hertzsprung (1911) en Henry Norris Russell (1913) zetten de lichtkracht van sterren uit tegen hun kleur: het HR-diagram. De meeste sterren liggen op één band, de hoofdreeks.'},lea:{i:'<b>Foto’s op glasplaten</b>, gemaakt met een telescoop in Peru. Door platen van verschillende nachten te vergelijken vind je sterren die van helderheid veranderen.',h:'Henrietta Leavitt werkte op de sterrenwacht van Harvard en mat duizenden foto’s uit. Ze vond honderden veranderlijke sterren in de Kleine Magelhaense Wolk. In 1912 publiceerde ze het verband tussen periode en helderheid.'},dce:{i:'Een <b>fotografische plaat</b>, of beter een <b>foto-elektrische fotometer</b>: die zet licht om in een klein stroompje en meet zo heel precies hoe helder een ster is.',h:'John Goodricke ontdekte in 1784 dat δ Cephei van helderheid verandert. In 1913 ijkte Ejnar Hertzsprung de Cepheïden. De parallax van δ Cephei was toen nog te klein om te meten, dus hij gebruikte een ruwere methode.'},hub:{i:'De <b>Hooker-telescoop</b> op Mount Wilson, met een spiegel van 100 inch (2,5 m). Vanaf 1917 de grootste telescoop ter wereld.',h:'Was de Andromedanevel een gaswolk in de Melkweg, of een eigen sterrenstelsel? In oktober 1923 vond Edwin Hubble op een foto een ster die van helderheid veranderde. Hij schreef “VAR!” op de plaat.'},rad:{i:'Een <b>radiotelescoop</b>: een grote schotel die radiogolven uitzendt en opvangt. Een computer telt veel zwakke echo’s bij elkaar op.',h:'In 1961 kaatsten radiotelescopen in de Verenigde Staten, Engeland en de Sovjet-Unie radarpulsen tegen Venus.'},sn:{i:'Een <b>CCD-camera</b>: een chip die licht veel nauwkeuriger meet dan een fotografische plaat. Dezelfde techniek zit in de camera van een telefoon.',h:'In de jaren 90 werden supernova’s Ia dé standaardkaars voor grote afstanden. Twee teams zochten er met grote telescopen in Chili en op Hawaï naar.'},hbl:{i:'Een <b>spectrograaf met CCD</b>: die meet precies bij welke golflengte een lijn in het spectrum ligt.',h:'Vesto Slipher mat vanaf 1912 dat de meeste sterrenstelsels van ons af bewegen. Georges Lemaître voorspelde in 1927 het verband met de afstand. Edwin Hubble liet het in 1929 met metingen zien.'}};
+function echtUit(lv){return lvDone(lv)?`<h3 style="font-size:17px;margin:14px 0 4px">Hun uitkomst</h3>${HIST[lv.id]()}`:''}
+function echtHTML(lv){const E=ECHT[lv.id];if(!E)return'';
+ return`<details class="how echt"><summary>Zo ging het echt</summary><p><b>Instrument.</b> ${E.i}</p><p><b>Geschiedenis.</b> ${E.h}</p><div id="echt-uit">${echtUit(lv)}</div></details>`}
+/* ---------- uitleg bij moeilijke woorden (muis erop of tikken) ---------- */
+const GW=w=>new RegExp('(?<![\\p{L}])'+w+'(?![\\p{L}])','iu');
+const GLOS=[
+ [GW('opposities?'),'Mars staat precies tegenover de zon: zon, aarde en Mars op één lijn. De hoek zon–Mars is dan 180°.'],
+ [GW('kwadrant(?:en)?'),'Een groot kwart van een cirkel met een schaalverdeling in graden. Je kijkt langs een vizier naar een planeet en leest de hoek af.'],
+ [GW('dierenriem'),'De band van sterrenbeelden (Ram, Stier, Tweelingen, …) waar de zon, de maan en de planeten langs de hemel schuiven.'],
+ [GW('gnomon'),'Een rechte stok die rechtop staat. Aan zijn schaduw zie je hoe hoog de zon staat.'],
+ [GW('kernschaduw'),'Het donkerste deel van een schaduw: daar komt helemaal geen zonlicht.'],
+ [new RegExp('(?<![\\p{L}])AE(?![\\p{L}])','u'),'Astronomische eenheid: de gemiddelde afstand van de aarde tot de zon.'],
+ [GW('parallax(?:en|hoek)?'),'De kleine verschuiving van een voorwerp tegen de achtergrond als je vanaf een andere plek kijkt. Hoe dichterbij, hoe groter de verschuiving.'],
+ [/\d+(?:,\d+)?″/u,'″ is een boogseconde: een heel kleine hoek. 1″ = 1/3600 graad.'],
+ [GW('koorden?'),'Een rechte lijn tussen twee punten op de rand van een cirkel.'],
+ [GW('zwarte[- ]druppeleffect'),'Vlak bij de zonnerand lijkt Venus even aan de rand vast te plakken, als een zwarte druppel. Daardoor is het moment van contact lastig te timen.'],
+ [GW('hoofdreeks'),'De band in het HR-diagram waar de meeste sterren liggen: sterren zoals de zon, die in hun kern waterstof fuseren tot helium.'],
+ [GW('effectieve temperatuur'),'De temperatuur van het oppervlak van een ster. Die bepaalt de kleur van de ster.'],
+ [GW('lichtkracht'),'Het vermogen P dat een ster in totaal als licht uitzendt, in watt.'],
+ [GW('intensiteit'),'Hoeveel licht er per vierkante meter bij ons aankomt: I in W/m². Hoe verder weg de ster, hoe kleiner I.'],
+ [GW('Cepheïden?'),'Een ster die regelmatig helderder en zwakker wordt. Hoe langer de periode, hoe groter de lichtkracht.'],
+ [GW('standaardkaars(?:en)?'),'Een lichtbron waarvan je de lichtkracht kent. Uit hoe helder hij lijkt, volgt dan de afstand.'],
+ [GW('spectr(?:um|a)'),'Licht uit elkaar gehaald in kleuren (golflengtes). Donkere of heldere lijnen verraden welke stoffen er zijn.'],
+ [GW('herijk(?:en|t|te)?'),'Opnieuw instellen met een betere meting. Als de AE verandert, veranderen alle afstanden die erop rusten mee.']];
+const GSKIP=new Set(['SVG','BUTTON','SUMMARY','SELECT','OPTION','TEXTAREA','OUTPUT','A','H1','H3','SCRIPT','STYLE','CANVAS','INPUT','text','tspan']);
+function glossify(app){const roots=[...app.querySelectorAll('header,details,.panel')];
+ for(const root of roots){for(const[re,tip]of GLOS){
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){for(let e=n.parentElement;e&&e!==root;e=e.parentElement){if(GSKIP.has(e.tagName)||e.classList.contains('term')||e.tagName==='DETAILS'||e.closest('svg'))return NodeFilter.FILTER_REJECT}return NodeFilter.FILTER_ACCEPT}});
+  let n;while(n=tw.nextNode()){const m=re.exec(n.nodeValue);if(!m)continue;
+   const after=n.splitText(m.index);after.splitText(m[0].length);const sp=document.createElement('span');sp.className='term';sp.tabIndex=0;sp.dataset.tip=tip;sp.textContent=m[0];after.replaceWith(sp);break}}}}
 const HOW={
 era:()=>`<ol><li>Meet de lengte <i>s</i> van de schaduw. De stok is <i>h</i> = 2,00 m hoog. Het einde van de schaduw is wat vaag, omdat de zon geen punt is: neem het midden van de overgang.</li>
 <li>Bereken de hoek α tussen de stok en de zonnestralen met tan α = <i>s</i> / <i>h</i>.</li>
 <li>De zonnestralen lopen evenwijdig. Daardoor is α óók de hoek in het middelpunt van de aarde tussen Syene en Alexandrië (Z-hoeken, zie de schets).</li>
 <li>Bij die hoek α hoort een boog van 800 km. Gebruik booglengte = <i>R</i> · α (α in radialen), of: omtrek = (360° / α) · 800 km.</li></ol>`,
-ecl:()=>`<ol><li><b>De vier momenten.</b> T1: de voorkant van de maan raakt de kernschaduw. T2: de maan is helemaal donker, dus ook de achterkant is in de schaduw. T3: de voorkant komt er weer uit. T4: ook de achterkant is eruit.</li><li><b>Van T1 tot T2</b> schuift de maan precies één eigen diameter op. Met snelheid <i>v</i>: <i>D</i><sub>maan</sub> = <i>v</i> · (T2 − T1).</li><li><b>Van T1 tot T4</b> schuift de maan de hele schaduw over, plus nog één maandiameter: <i>S</i> + <i>D</i><sub>maan</sub> = <i>v</i> · (T4 − T1).</li><li><b>Deel de twee op elkaar</b>, dan valt <i>v</i> weg:<div class="eq"><span class="frac"><span><i>S</i> + <i>D</i><sub>maan</sub></span><span><i>D</i><sub>maan</sub></span></span> = <span class="frac"><span>T4 − T1</span><span>T2 − T1</span></span> &nbsp;&nbsp;dus&nbsp;&nbsp; <span class="frac"><span><i>S</i></span><span><i>D</i><sub>maan</sub></span></span> = <span class="frac"><span>T4 − T1</span><span>T2 − T1</span></span> − 1</div>Reken met tijdsverschillen in minuten; de rekenhulp hierboven doet dat voor je.</li><li><b>Controle:</b> de uittrede duurt even lang als de intrede, dus T4 − T3 hoort gelijk te zijn aan T2 − T1. Verschillen ze, gebruik dan voor T2 − T1 het gemiddelde van beide.</li><li><b>Van verhouding naar kilometers.</b> Bij de maan is de kernschaduw ongeveer één maandiameter smaller dan de aarde zelf: <i>D</i><sub>aarde</sub> ≈ <i>S</i> + <i>D</i><sub>maan</sub>. Schrijf dat als <i>D</i><sub>aarde</sub> = <i>D</i><sub>maan</sub> · (<i>S</i>/<i>D</i><sub>maan</sub> + 1). Volgens stap 4 is <i>S</i>/<i>D</i><sub>maan</sub> + 1 = (T4 − T1)/(T2 − T1), en <i>D</i><sub>aarde</sub> = 2<i>R</i>. Dus:<div class="eq"><i>D</i><sub>maan</sub> = 2<i>R</i> · <span class="frac"><span>T2 − T1</span><span>T4 − T1</span></span></div>met jouw aardstraal uit het level van Eratosthenes: 2<i>R</i> = <span class="you">${fmt(2*(S.res.R||0),5)} km</span>.
-<details class="how" style="background:rgba(0,0,0,.2);margin-top:10px"><summary>Waarom is de schaduw één maandiameter smaller?</summary><svg viewBox="0 0 520 210" role="img" aria-label="Zijaanzicht: zon, aarde en de smaller wordende kernschaduw met de maan erin">
+ecl:()=>`<ol><li><b>Noteer vier tijdstippen.</b> T1: de maan raakt de schaduw. T2: de maan is helemaal donker. T3: de maan komt eruit. T4: de maan is er helemaal uit.</li>
+<li><b>Zie de schets.</b> Van T1 tot T2 schuift de maan één eigen diameter op. Van T1 tot T4 schuift hij over de hele schaduw, plus één diameter. Dus:<div class="eq"><span class="frac"><span><i>S</i> + <i>D</i><sub>maan</sub></span><span><i>D</i><sub>maan</sub></span></span> = <span class="frac"><span>T4 − T1</span><span>T2 − T1</span></span></div></li>
+<li><b>De schaduw is één maandiameter smaller dan de aarde</b>, dus <i>S</i> + <i>D</i><sub>maan</sub> = 2<i>R</i>. Daaruit volgt:<div class="eq"><i>D</i><sub>maan</sub> = 2<i>R</i> · <span class="frac"><span>T2 − T1</span><span>T4 − T1</span></span></div>met jouw 2<i>R</i> = <span class="you">${fmt(2*(S.res.R||0),5)} km</span>.
+<p style="margin:12px 0 0"><b>Waarom is de schaduw één maandiameter smaller?</b></p><svg viewBox="0 0 520 210" role="img" aria-label="Zijaanzicht: zon, aarde en de smaller wordende kernschaduw met de maan erin">
 <circle cx="-22" cy="100" r="74" fill="#ffd98a"/><text x="6" y="200" fill="#ffd98a" font-size="13">zon</text>
 <polygon points="170,60 470,100 170,140" fill="#3c1a10"/>
 <g stroke="#ffd98a" stroke-width="1.5"><line x1="20" y1="40" x2="470" y2="100"/><line x1="20" y1="160" x2="470" y2="100"/></g>
@@ -516,71 +676,67 @@ ecl:()=>`<ol><li><b>De vier momenten.</b> T1: de voorkant van de maan raakt de k
 <text x="76" y="104" fill="#e8ecf4" font-size="13">D<tspan font-size="10" dy="3">aarde</tspan></text>
 <line x1="276" y1="76" x2="276" y2="124" stroke="#7cc4ff" stroke-width="1.5"/><text x="260" y="104" fill="#7cc4ff" font-size="13">S</text>
 <text x="370" y="136" fill="#9cadc9" font-size="12">kernschaduw</text><text x="360" y="200" fill="#9cadc9" font-size="11">(niet op schaal)</text></svg>
-<ol><li>De zon is geen punt, maar een schijf die je ziet onder een hoek θ<sub>zon</sub>. De stralen langs de rand van de zon lopen daardoor onder een hoek ½ θ<sub>zon</sub> schuin naar binnen. De schaduw van de aarde is dus een kegel die steeds smaller wordt.</li>
-<li>Over de afstand <i>d</i> van aarde tot maan wordt de schaduw aan elke kant ½ · <i>d</i> · θ<sub>zon</sub> smaller, in totaal <i>d</i> · θ<sub>zon</sub>.</li>
-<li>Zon en maan lijken aan de hemel even groot: bij een zonsverduistering bedekt de maan de zon net precies. Dus θ<sub>zon</sub> ≈ θ<sub>maan</sub> = <i>D</i><sub>maan</sub> / <i>d</i>.</li>
-<li>Invullen: de schaduw wordt <i>d</i> · <i>D</i><sub>maan</sub> / <i>d</i> = <i>D</i><sub>maan</sub> smaller. Zo komt <i>S</i> ≈ <i>D</i><sub>aarde</sub> − <i>D</i><sub>maan</sub>.</li></ol>
-<p>De afstand <i>d</i> valt weg. Dat is de truc van Aristarchus: je kunt de maan opmeten zonder te weten hoe ver weg hij staat.</p></details></li></ol><p class="info">In deze simulatie gaat de maan precies door het midden van de schaduw. De lichte bijschaduw (halfschaduw) telt niet mee; met ‘Toon de rand van de kernschaduw’ zie je waar de echte rand ligt.</p>`,
+<p>De zon is geen punt. Daardoor is de schaduw van de aarde een kegel die steeds smaller wordt. Tot aan de maan wordt hij precies één maandiameter smaller, omdat zon en maan aan de hemel even groot lijken.</p></li></ol>`,
 dio:()=>`<ol><li>Kijk door het oogje aan het eind van de lat. Schuif het schijfje tot het de maan precies bedekt: er is geen licht randje meer te zien, maar het schijfje is ook niet groter. Lees de afstand <i>L</i> af.</li>
 <li>Oog, schijfje en maanrand vormen gelijkvormige driehoeken: <i>b</i> / <i>L</i> = <i>D</i><sub>maan</sub> / <i>d</i>.</li>
 <li>De hoekdiameter van de maan is θ = <i>b</i> / <i>L</i>. Omdat de hoek zo klein is, komt dat direct uit in radialen, en dat is precies wat je in de volgende stap nodig hebt. Ter vergelijking: omgerekend is het ongeveer een halve graad.</li>
 <li>Gebruik jouw maandiameter uit level 2: <i>d</i> = <i>D</i><sub>maan</sub> / θ, met <i>D</i><sub>maan</sub> = <span class="you">${fmt(S.res.Dm||0,4)} km</span>.</li></ol>`,
-kep:()=>`<ol><li><b>Kijk vanaf de aarde.</b> De zon schuift in een jaar één keer langs de dierenriem. Mars schuift langzamer mee, maar loopt af en toe een stukje terug: een lus.</li><li><b>Oppositie:</b> Mars staat precies tegenover de zon (hoek zon–Mars = 180°), midden in de lus. Zon, aarde en Mars staan dan op één lijn, met de aarde in het midden. Noteer de dagen van twee opeenvolgende opposities.</li><li>De tijd ertussen is de <b>synodische periode</b> <i>T</i><sub>syn</sub>. Dat is niet de omlooptijd van Mars: in die tijd moet de aarde Mars weer inhalen.</li><li><b>Waarom de formule klopt.</b> In de tijd <i>T</i><sub>syn</sub> draait de aarde <span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>aarde</sub></span></span> rondjes en Mars <span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>Mars</sub></span></span> rondjes. Omdat de aarde Mars precies één keer inhaalt, is het verschil precies 1 rondje:<div class="eq"><span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>aarde</sub></span></span> − <span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>Mars</sub></span></span> = 1 &nbsp;&nbsp;dus&nbsp;&nbsp; <span class="frac"><span>1</span><span><i>T</i><sub>Mars</sub></span></span> = <span class="frac"><span>1</span><span><i>T</i><sub>aarde</sub></span></span> − <span class="frac"><span>1</span><span><i>T</i><sub>syn</sub></span></span></div>met <i>T</i><sub>aarde</sub> = 365,25 dagen.</li><li><b>Derde wet van Kepler:</b> <span class="frac"><span><i>T</i>²</span><span><i>a</i>³</span></span> is voor alle planeten gelijk. Voor de aarde geldt <i>T</i> = 1 jaar en <i>a</i> = 1 AE, dus <i>a</i><sub>Mars</sub> = (<i>T</i><sub>Mars</sub> in jaren)<sup>2/3</sup> AE.</li></ol>`,
+kep:()=>`<ol><li><b>Kijk vanaf de aarde.</b> De zon schuift in een jaar één keer langs de dierenriem. Mars schuift langzamer mee, maar loopt af en toe een stukje terug: een lus.</li><li><b>Oppositie:</b> Mars staat precies tegenover de zon (hoek zon–Mars = 180°), midden in de lus. Zon, aarde en Mars staan dan op één lijn, met de aarde in het midden. Noteer de dagen van twee opeenvolgende opposities.</li><li>De tijd ertussen is de <b>synodische periode</b> <i>T</i><sub>syn</sub>. Dat is niet de omlooptijd van Mars: in die tijd moet de aarde Mars weer inhalen.</li><li><b>Waarom de formule klopt.</b> In de tijd <i>T</i><sub>syn</sub> draait de aarde <span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>aarde</sub></span></span> rondjes en Mars <span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>Mars</sub></span></span> rondjes. Omdat de aarde Mars precies één keer inhaalt, is het verschil precies 1 rondje:<div class="eq"><span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>aarde</sub></span></span> − <span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>Mars</sub></span></span> = 1 &nbsp;&nbsp;dus&nbsp;&nbsp; <span class="frac"><span>1</span><span><i>T</i><sub>Mars</sub></span></span> = <span class="frac"><span>1</span><span><i>T</i><sub>aarde</sub></span></span> − <span class="frac"><span>1</span><span><i>T</i><sub>syn</sub></span></span></div>met <i>T</i><sub>aarde</sub> = 365,25 dagen.${DR.inhalen()}</li><li><b>Derde wet van Kepler:</b> <span class="frac"><span><i>T</i>²</span><span><i>a</i>³</span></span> is voor alle planeten gelijk. Voor de aarde geldt <i>T</i> = 1 jaar en <i>a</i> = 1 AE, dus <i>a</i><sub>Mars</sub> = (<i>T</i><sub>Mars</sub> in jaren)<sup>2/3</sup> AE.</li></ol>`,
 cas:()=>`<ol><li>Meet in beide kijkers een paar keer de afstand tussen Mars en de achtergrondster. Elke meting heeft ruis, dus neem per stad het gemiddelde.</li>
 <li>De parallaxhoek is het verschil: φ = gemiddelde Parijs − gemiddelde Cayenne.</li>
 <li>Parijs ligt op 48,8° noorderbreedte, Cayenne op 4,9°. De hoek in het middelpunt van de aarde is dus 43,9°. De rechte basislijn (koorde) is <i>b</i> = 2<i>R</i>·sin(43,9°/2). Reken die uit met jouw eigen aardstraal uit tijdperk I: <i>R</i> = <span class="you">${fmt(S.res.R||0,4)} km</span>. Zo werkt jouw meting van Eratosthenes door in de afstand tot Mars.</li>
 <li>Afstand tot Mars: <i>d</i> = <i>b</i> / φ (φ in radialen, 1 rad = 206.265″).</li>
-<li>Bij oppositie staat Mars op <i>a</i><sub>Mars</sub> − 1 AE van de aarde. Dus 1 AE = <i>d</i> / (<i>a</i><sub>Mars</sub> − 1), met jouw <i>a</i><sub>Mars</sub> = <span class="you">${fmt(S.res.aM||0,4)} AE</span>.</li></ol>
+<li>Bij oppositie staat Mars op <i>a</i><sub>Mars</sub> − 1 AE van de aarde. Dus 1 AE = <i>d</i> / (<i>a</i><sub>Mars</sub> − 1), met jouw <i>a</i><sub>Mars</sub> = <span class="you">${fmt(S.res.aM||0,4)} AE</span>.${DR.opp()}</li></ol>
 <p class="info">In dit spel liggen beide steden op dezelfde lengtegraad en staat de basislijn loodrecht op de kijkrichting naar Mars.</p>`,
 lea:()=>`<ol><li>Alle Cepheïden in de Kleine Magelhaense Wolk staan ongeveer even ver weg. Een twee keer zo grote intensiteit <i>I</i> betekent dus ook een twee keer zo grote lichtkracht <i>P</i>.</li>
 <li>Beide assen zijn logaritmisch. Een verband <i>P</i> ∝ <i>T</i><sup>k</sup> wordt dan een rechte lijn.</li>
 <li>Sleep de twee handvatten zo dat de lijn zo goed mogelijk door de punten loopt. Zet ze bij een periode die 10× zo groot is, bijvoorbeeld bij 2 en 20 dagen.</li>
-<li>De factor is de verhouding van de twee helderheden die je onder de grafiek afleest.</li>
+<li>De factor is de verhouding van de twee helderheden die je onder de grafiek afleest.${DR.loglog()}</li>
 <li>Denkvraag: waarom kon Leavitt hiermee nog geen afstanden uitrekenen?</li></ol>`,
 dce:()=>`<ol><li>Meet zo veel mogelijk nachten. Op een bewolkte nacht kun je niet meten.</li>
 <li>De periode <i>T</i> is de tijd tussen twee maxima. Nauwkeuriger: neem de tijd tussen het eerste en het laatste maximum dat je ziet en deel door het aantal perioden daartussen.</li>
 <li>Afstand: <i>d</i> = 1 AE / <i>p</i>, met <i>p</i> = 0,00367″ (in radialen!) en jouw AE = <span class="you">${fmt(AUkm(),4)} km</span>.</li>
 <li>De gemiddelde intensiteit <i>I</i> is het gemiddelde van je metingen (de blauwe stippellijn). Meet over een paar hele perioden, anders klopt dat gemiddelde niet.</li>
-<li><i>P</i> = 4π<i>d</i>²<i>I</i>. Let op: <i>I</i> is in W/m², dus <i>d</i> moet in meter.</li></ol>`,
+<li><i>P</i> = 4π<i>d</i>²<i>I</i>. Let op: <i>I</i> is in W/m², dus <i>d</i> moet in meter.${DR.kwad()}</li></ol>`,
 hub:()=>`<ol><li>Zoek de Andromedanevel in de zoeker en richt de telescoop.</li>
 <li>Blink tussen twee nachten: welke ster verandert van helderheid? Klik hem aan en meet hem zo veel mogelijk nachten.</li>
 <li>Bepaal de periode <i>T</i> en de gemiddelde intensiteit <i>I</i>.</li>
 <li>Lichtkracht met de relatie van Leavitt en jouw ijking: <i>P</i> = <i>P</i><sub>δ Cep</sub> · (<i>T</i> / <i>T</i><sub>δ Cep</sub>)<sup>k</sup>, met <i>k</i> = log(factor).<br>Jouw waarden: <i>P</i><sub>δ Cep</sub> = <span class="you">${fmt(S.res.Lref||0,3)} W</span>, <i>T</i><sub>δ Cep</sub> = <span class="you">${fmt(S.res.Pdc||PDC,4)} d</span>, factor = <span class="you">${fmt(S.res.f10||0,3)}</span>, dus <i>k</i> = <span class="you">${fmt(Math.log10(S.res.f10||10),3)}</span>.</li>
-<li><i>d</i> = √(<i>P</i> / (4π<i>I</i>)) in meter. Omrekenen: 1 lichtjaar = 9,461·10¹⁵ m.</li></ol>`,
+<li><i>d</i> = √(<i>P</i> / (4π<i>I</i>)) in meter. Omrekenen: 1 lichtjaar = 9,461·10¹⁵ m.${DR.kwad()}</li></ol>`,
 ven:()=>`<ol><li>Speel de overgang af en noteer per plek twee tijdstippen: contact II (Venus komt helemaal los van de rand, op weg naar binnen) en contact III (Venus raakt de rand weer, op weg naar buiten). Kijk in de vergroting naar het moment dat het zwarte bruggetje knapt of verschijnt.</li>
 <li>Duur <i>t</i> = contact III − contact II. Venus schuift met 240″ per uur over de zon, dus de koorde is <i>L</i> = 240″/h · <i>t</i>.</li>
-<li>Het middelpunt van Venus loopt binnen een cirkel met straal <i>R</i> = 919″. Met Pythagoras: afstand van de koorde tot het midden van de zon <i>y</i> = √(<i>R</i>² − (<i>L</i>/2)²).</li>
+<li>Het middelpunt van Venus loopt binnen een cirkel met straal <i>R</i> = 919″. Met Pythagoras: afstand van de koorde tot het midden van de zon <i>y</i> = √(<i>R</i>² − (<i>L</i>/2)²).${DR.koorde()}</li>
 <li>Δ = <i>y</i><sub>Vardø</sub> − <i>y</i><sub>Tahiti</sub>. Hoe groter de afstand tussen de waarnemers, hoe groter Δ.</li>
 <li>Basislijn: Vardø (70,4° N) en Tahiti (17,5° Z) liggen 87,9° uit elkaar, dus <i>b</i> = 2<i>R</i><sub>aarde</sub>·sin(43,95°), met jouw <i>R</i><sub>aarde</sub> = <span class="you">${fmt(S.res.R||0,4)} km</span>.</li>
 <li><b>Waar komt 2,61 vandaan?</b> De kijklijnen van beide waarnemers kruisen bij Venus (linker schets). De driehoeken aan weerszijden van Venus zijn gelijkvormig: A′B′ / AB = 0,723 / 0,277 = 2,61. Op de zon schuift het beeld van Venus dus 2,61·<i>b</i> op. Gezien vanaf de aarde, op 1 AE van de zon, is dat de hoek Δ = 2,61·<i>b</i> / AE (Δ in radialen). Dus <b>1 AE = 2,61·<i>b</i> / Δ</b>.</li></ol>
 <p class="info">In dit spel staat de lijn Vardø–Tahiti loodrecht op de baan van Venus over de zon.</p>`,
-rad:()=>`<ol><li>Eén echo is veel zwakker dan de ruis van de ontvanger. Zend daarom veel pulsen: het spel telt de signalen op en laat het gemiddelde zien. De echo komt elke keer op hetzelfde moment terug, de ruis is elke keer anders. Daardoor middelt de ruis weg: bij <i>N</i> pulsen wordt hij √<i>N</i> keer kleiner.</li>
+rad:()=>`<ol><li>Eén echo is veel zwakker dan de ruis van de ontvanger. Zend daarom veel pulsen: het spel telt de signalen op en laat het gemiddelde zien. De echo komt elke keer op hetzelfde moment terug, de ruis is elke keer anders. Daardoor middelt de ruis weg: bij <i>N</i> pulsen wordt hij √<i>N</i> keer kleiner.${DR.ruis()}</li>
 <li>Zoom in en zet de cursor op het begin van de echo: dat is de looptijd <i>t</i>.</li>
 <li>De puls gaat heen en terug: <i>d</i> = <i>c</i>·<i>t</i>/2, met <i>c</i> = 2,998·10⁵ km/s.</li>
 <li>Venus staat op dat moment precies tussen de aarde en de zon. Venus draait in 224,7 dagen om de zon. Met de derde wet van Kepler vind je de baanstraal van Venus in AE.</li>
-<li>Afstand aarde–Venus = (1 − <i>a</i><sub>Venus</sub>) AE. Dus 1 AE = <i>d</i> / (1 − <i>a</i><sub>Venus</sub>).</li>
+<li>Afstand aarde–Venus = (1 − <i>a</i><sub>Venus</sub>) AE. Dus 1 AE = <i>d</i> / (1 − <i>a</i><sub>Venus</sub>).${DR.radopp()}</li>
 <li><b>Herijk je ladder.</b> Elke afstand buiten het zonnestelsel volgt uit een parallax, en is dus evenredig met de AE. Herijkfactor = AE<sub>radar</sub> / AE<sub>tijdperk II</sub>, met jouw AE uit tijdperk II = <span class="you">${fmt(S.res.AU||0,4)} km</span>.</li>
 <li>Herijkte afstand Andromeda = herijkfactor × jouw afstand uit tijdperk IV (<span class="you">${fmt(S.res.M31||0,4)} lj</span>).</li></ol>`,
-sn:()=>`<ol><li>Kies eerst de ijk-supernova in M101 en meet elke nacht. Zoek de grootste intensiteit <i>I</i><sub>max</sub> (neem bij ruis het gemiddelde van de metingen rond de top).</li>
+sn:()=>`<ol><li>Kies eerst de ijk-supernova in M101 en meet elke nacht. Zoek de grootste intensiteit <i>I</i><sub>max</sub> (neem bij ruis het gemiddelde van de metingen rond de top).${DR.snlc()}</li>
 <li>De afstand tot M101 ken je via de Cepheïden. Met jouw ijking uit tijdperk IV${S.res.M31h?', herijkt met de radar-AE,':''} is dat <span class="you">${fmt(dCal()/1e6,4)} miljoen lichtjaar</span>.</li>
 <li>Lichtkracht op het maximum: <i>P</i> = 4π<i>d</i>²<i>I</i><sub>max</sub> (<i>d</i> in meter).</li>
-<li>Meet daarna de verre supernova op dezelfde manier. Omdat elke supernova Ia even lichtsterk is: <i>d</i> = √(<i>P</i> / (4π<i>I</i><sub>max</sub>)).</li>
+<li>Meet daarna de verre supernova op dezelfde manier. Omdat elke supernova Ia even lichtsterk is: <i>d</i> = √(<i>P</i> / (4π<i>I</i><sub>max</sub>)).${DR.kwad()}</li>
 <li>Reken om naar miljoen lichtjaar (1 lj = 9,461·10¹⁵ m).</li></ol>`,
 hbl:()=>`<ol><li>Kies een sterrenstelsel en sleep de cursor naar de top van de sterkste lijn: dat is Hα. In het lab ligt Hα bij 656,3 nm.</li>
 <li>Snelheid: <i>v</i> = <i>c</i>·Δλ/λ, met Δλ = λ<sub>gemeten</sub> − 656,3 nm en <i>c</i> = 2,998·10⁵ km/s.</li>
 <li>Vul de snelheden in de tabel in. De afstanden zijn gemeten met supernova’s die geijkt zijn zoals jij deed; de laatste is jouw eigen supernova.</li>
-<li>Draai aan de schuif tot de lijn door de oorsprong zo goed mogelijk door de punten gaat. De helling is <i>H</i>₀ in km/s per Mpc (1 Mpc = 3,26 miljoen lichtjaar).</li>
+<li>Draai aan de schuif tot de lijn door de oorsprong zo goed mogelijk door de punten gaat. De helling is <i>H</i>₀ in km/s per Mpc (1 Mpc = 3,26 miljoen lichtjaar).${DR.hubvd()}</li>
 <li>Als alles altijd even snel uitdijde, zat alles 1/<i>H</i>₀ geleden op één punt. Reken om: 1/<i>H</i>₀ in miljard jaar = 977,8 / <i>H</i>₀.</li></ol>`,
 lum:()=>`<ol><li>Kies een ster. Draai aan de fotometer tot de twee helften van het beeldveld precies even helder zijn: de scheidslijn verdwijnt bijna. Lees de intensiteit <i>I</i> van de kunstster af en noteer hem.</li>
 <li>Afstand: <i>d</i> = 1 AE / <i>p</i>, met <i>p</i> in radialen. Parallaxen: Wega 0,130″, Sirius 0,379″. Jouw AE = <span class="you">${fmt(AUkm(),4)} km</span>. Voor 61 Cygni gebruik je jouw eigen afstand: <span class="you">${fmt(S.res.d61||0,3)} lj</span>.</li>
-<li>Lichtkracht: <i>P</i> = 4π<i>d</i>²<i>I</i>, met <i>d</i> in meter (1 lj = 9,461·10¹⁵ m).</li>
+<li>Lichtkracht: <i>P</i> = 4π<i>d</i>²<i>I</i>, met <i>d</i> in meter (1 lj = 9,461·10¹⁵ m).${DR.kwad()}</li>
 <li>Deel door de lichtkracht van de zon, <i>P</i><sub>zon</sub> = 3,828·10²⁶ W.</li>
 <li>Denkvraag: wat betekent je uitkomst voor het idee om afstanden te schatten door aan te nemen dat elke ster net zo helder is als de zon?</li></ol>`,
 hya:()=>`<p><b>Deel A · één ster</b> (zo deed Walter Adams het in 1914)</p><ol>
 <li>De grijze en oranje punten zijn sterren waarvan de afstand bekend is uit parallaxen. De oranje punten heb jij zelf gemeten. De meeste liggen op een band: de hoofdreeks.</li>
 <li>Kies een ster uit de Hyaden. Je kent haar effectieve temperatuur <i>T</i><sub>eff</sub> en haar intensiteit <i>I</i> aan de hemel. Reken log(<i>T</i><sub>eff</sub>) uit.</li>
-<li>Neem aan dat het een hoofdreeksster is. Lees in het diagram log(<i>P</i>/<i>P</i><sub>zon</sub>) af van de hoofdreeks bij die log(<i>T</i><sub>eff</sub>). Let op: de temperatuur loopt van rechts naar links op.</li>
-<li>Reken om: <i>P</i> = 10<sup>log(<i>P</i>/<i>P</i><sub>zon</sub>)</sup> × <i>P</i><sub>zon</sub>, met <i>P</i><sub>zon</sub> = 3,83·10²⁶ W. Gebruik dan en gebruik de kwadratenwet: <i>I</i> = <i>P</i> / (4π<i>d</i>²), dus <i>d</i> = √(<i>P</i> / 4π<i>I</i>). Reken om naar lichtjaar (1 lj = 9,46·10¹⁵ m).</li></ol>
+<li>Neem aan dat het een hoofdreeksster is. Lees in het diagram log(<i>P</i>/<i>P</i><sub>zon</sub>) af van de hoofdreeks bij die log(<i>T</i><sub>eff</sub>). Let op: de temperatuur loopt van rechts naar links op.${DR.hrlees()}</li>
+<li>Reken om: <i>P</i> = 10<sup>log(<i>P</i>/<i>P</i><sub>zon</sub>)</sup> × <i>P</i><sub>zon</sub>, met <i>P</i><sub>zon</sub> = 3,83·10²⁶ W. Gebruik dan de kwadratenwet: <i>I</i> = <i>P</i> / (4π<i>d</i>²), dus <i>d</i> = √(<i>P</i> / 4π<i>I</i>). Reken om naar lichtjaar (1 lj = 9,46·10¹⁵ m).${DR.kwad()}</li></ol>
 <p><b>Deel B · de hele sterrenhoop</b> (hoofdreeks passen)</p><ol>
 <li>Van de Hyaden ken je de intensiteit en de kleur. Om ze in het diagram te zetten moet je een afstand aannemen: <i>P</i> = 4π<i>d</i>²<i>I</i>.</li>
 <li>Schuif de afstand tot de blauwe punten van de Hyaden precies op de hoofdreeks van de nabije sterren vallen. Dat is de afstand van de sterrenhoop.</li>
@@ -589,27 +745,27 @@ hya:()=>`<p><b>Deel A · één ster</b> (zo deed Walter Adams het in 1914)</p><o
 bes:()=>`<ol><li>Terwijl de aarde om de zon draait, zie je een nabije ster steeds vanuit een iets andere richting. Tegen de verre achtergrondsterren beschrijft hij in een jaar een piepklein ellipsje.</li>
 <li>Meet op opnames verspreid over het jaar de afstand tussen 61 Cyg A en vergelijkingsster <b>a</b>. Ster a staat heel ver weg en ligt in de richting waarin 61 Cyg heen en weer schuift.</li>
 <li>Meet elke opname een paar keer: de grafiek tekent per opname het gemiddelde als open rondje. Door ruis wordt het verschil tussen losse uitschieters te groot, dus kijk naar de gemiddelden.</li>
-<li>De parallaxhoek <i>p</i> is de helft van het verschil tussen de grootste en de kleinste (gemiddelde) afstand.</li>
+<li>De parallaxhoek <i>p</i> is de helft van het verschil tussen de grootste en de kleinste (gemiddelde) afstand.${DR.besg()}</li>
 <li>Gebruik <i>d</i> = 1 AE / <i>p</i>, met <i>p</i> in radialen (1 rad = 206.265″). Gebruik jouw AE = <span class="you">${fmt(AUkm(),4)} km</span> en 1 lichtjaar = 9,461·10¹² km.</li>
 <li>Denkvraag: waarom verandert de afstand tussen 61 Cyg A en B niet?</li></ol>`};
 
 const HIST={
-era:()=>`<p>Eratosthenes kwam uit op 250.000 stadiën voor de omtrek. Hoe lang zijn stadion precies was weten we niet zeker; het komt neer op ongeveer 39.000 tot 46.000 km.</p>`+cmpTable([['Straal aarde',S.res.R,6371,'km']]),
-ecl:()=>`<p>Aristarchus schatte de schaduw op ongeveer 2 maandiameters en vond dat de maan ruwweg een derde van de aarde is. Hipparchus gebruikte later 2,5 maandiameters.</p>`+cmpTable([['Diameter maan',S.res.Dm,3474,'km']]),
-dio:()=>`<p>Hipparchus schatte de maanafstand op ongeveer 60 à 70 aardstralen; Ptolemaeus kwam later uit op 59. De afstand schommelt tussen 356.500 en 406.700 km. Jouw resultaat in aardstralen: <span class="you">${fmt(S.res.dmoon/S.res.R,3)}</span>.</p>`+cmpTable([['Afstand maan',S.res.dmoon,384400,'km'],['… in aardstralen',S.res.dmoon/S.res.R,60.3,'']]),
-kep:()=>`<p>Copernicus berekende de omlooptijd van Mars al op ongeveer 687 dagen. Kepler ontdekte met de metingen van Tycho Brahe dat de baan een ellips is, gemiddeld ruim anderhalve AE van de zon. Het zonnestelsel had nu een vorm, maar nog geen maat.</p>`+cmpTable([['Baanstraal Mars',S.res.aM,1.5237,'AE']]),
-cas:()=>`<p>Cassini en Richer vonden een zonsparallax van ongeveer 9,5″. Dat komt neer op een AE van zo’n 138 miljoen km: voor het eerst een redelijke maat voor het zonnestelsel. Hun eigen meting was nog erg onzeker; pas met de Venusovergangen van de 18e eeuw werd het beter.</p>`+cmpTable([['1 AE',S.res.AU,1.496e8,'km']]),
-lea:()=>`<p>Henrietta Leavitt vond in de Kleine Magelhaense Wolk honderden veranderlijke sterren. In 1912 publiceerde ze dat bij 25 Cepheïden de helderste de langste periode hebben. Afstanden kon ze er nog niet mee meten: daarvoor moest eerst van één Cepheïde de echte lichtkracht bekend zijn.</p>`+cmpTable([['Factor bij 10× periode',S.res.f10,9.33,'×']]),
-dce:()=>`<p>John Goodricke ontdekte in 1784 dat δ Cephei van helderheid verandert. Een parallax van een Cepheïde was in 1913 nog onmeetbaar klein; Ejnar Hertzsprung gebruikte daarom een slimme maar ruwe statistische methode. Moderne metingen geven voor δ Cephei ongeveer 890 lichtjaar en zo’n 2000 keer de lichtkracht van de zon.</p>`+cmpTable([['Periode',S.res.Pdc,5.366,'d'],['Afstand δ Cephei',S.res.ddc,890,'lj'],['Lichtkracht',S.res.Lref,LREF(),'W']]),
-hub:()=>`<p>Hubble kwam in 1924 uit op ongeveer 900.000 lichtjaar: ver buiten de Melkweg, dus Andromeda bleek een eigen sterrenstelsel. Zijn ijking bleek later deels op een ander soort Cepheïden te berusten. Toen Walter Baade in 1952 de twee soorten uit elkaar haalde, werden alle afstanden buiten de Melkweg ruwweg twee keer zo groot.</p>`+cmpTable([['Periode',S.res.Pv1,31.4,'d'],['Afstand Andromeda',S.res.M31,2.5e6,'lj']]),
-ven:()=>`<p>Bij de overgangen van 1761 en 1769 keken honderden waarnemers op tientallen plekken. Door het zwarte-druppeleffect verschilden hun tijden soms een minuut, ook bij buren met vergelijkbare telescopen. De uitkomsten liepen uiteen van ongeveer 8,4″ tot 8,9″ zonsparallax, rond 150 miljoen km. Het was veel beter dan Cassini, maar nog geen precisiemeting.</p>`+cmpTable([['1 AE',S.res.AU,1.496e8,'km']]),
-rad:()=>`<p>In 1961 kaatsten radiotelescopen in de Verenigde Staten, Engeland en de Sovjet-Unie radarpulsen tegen Venus. Daarmee was de AE in één klap tot op een paar honderd kilometer bekend: 149,6 miljoen km. Hieronder zie je hoe goed jouw AE uit tijdperk II was.</p>`+cmpTable([['Jouw AE (tijdperk II)',S.res.AU,1.496e8,'km'],['Jouw AE (radar)',S.res.AUr,1.496e8,'km']]),
-sn:()=>`<p>Supernova’s type Ia werden in de jaren 90 dé standaardkaars voor grote afstanden. In 1998 ontdekten twee onderzoeksteams met verre supernova’s dat de uitdijing van het heelal versnelt. Daarvoor kregen Perlmutter, Schmidt en Riess in 2011 de Nobelprijs.</p>`+cmpTable([['Afstand verre supernova',S.res.dSN,978.5,'mlj']]),
-hbl:()=>`<p>Hubble vond in 1929 een waarde van ongeveer 500 km/s per Mpc: veel te groot, omdat zijn afstanden te klein waren (zie Andromeda). Georges Lemaître had het verband al in 1927 voorspeld. Moderne metingen geven 67 à 73 km/s per Mpc. Dat die twee niet goed samengaan, de ‘Hubble-spanning’, is een van de grote open vragen in de kosmologie.</p>`+cmpTable([['H₀',S.res.H0,70,'km/s/Mpc'],['Leeftijd (1/H₀)',S.res.H0?977.8/S.res.H0:null,13.8,'mld jaar']]),
-lum:()=>`<p>Struve vond in 1837 voor Wega een parallax van ongeveer 0,125″, Henderson in 1839 voor α Centauri bijna 1″. Met de eerste afstanden bleek dat sterren onderling enorm verschillen: Wega zendt zo’n 40 keer zoveel licht uit als de zon, 61 Cygni maar een fractie. Je kunt de afstand van een ster dus niet schatten door aan te nemen dat hij net zo helder is als de zon.</p>`+cmpTable([['Wega',S.res.Lvega,40,'P☉'],['Sirius',S.res.Lsir,25,'P☉'],['61 Cygni',S.res.L61,.15,'P☉']]),
-hya:()=>`<p>Hertzsprung tekende in 1911 de eerste kleur-helderheidsdiagrammen van de Pleiaden en de Hyaden; Russell maakte in 1913 het bekende diagram van nabije sterren. In 1914 liet Walter Adams zien dat je uit het spectrum van één ster kunt afleiden of het een reus of een dwerg is: de spectroscopische parallax. Hoofdreeks passen werd een vaste trede van de ladder. De Hyaden zijn ermee een van de belangrijkste ijkpunten geworden. De satellieten Hipparcos en Gaia meten hun afstand inmiddels direct met parallaxen: ongeveer 150 lichtjaar.</p>`+cmpTable([['Hyaden',S.res.dhya,153,'lj']]),
-bes:()=>`<p>Bessel publiceerde in 1838 een parallax van 0,314″: ruim 10 lichtjaar. Het was de eerste gemeten afstand tot een ster.</p>`+cmpTable([['Parallax',S.ans.p!=null?parseNum(S.ans.p,W.p):null,0.286,'″'],['Afstand 61 Cygni',S.res.d61,11.4,'lj']])};
-function cmpTable(rows){if(!S.final)return`<p class="info">Hoe jouw waarde zich verhoudt tot de moderne waarde, zie je in je eindrapport aan het eind van het spel.</p>`;return`<div class="scroll"><table><thead><tr><th></th><th>Jij</th><th>Modern</th><th>Verschil</th></tr></thead><tbody>${rows.map(([n,y,m,u])=>`<tr><td>${n}</td><td class="you">${fmt(y,4)} ${u}</td><td class="refc">${fmt(m,4)} ${u}</td><td>${y?((y-m)/m*100>0?'+':'')+fmt((y-m)/m*100,2)+'%':'–'}</td></tr>`).join('')}</tbody></table></div>`}
+era:()=>`<p>Eratosthenes vond 250.000 stadiën voor de omtrek. Hoe lang een stadion precies was, weten we niet: het komt neer op 39.000 tot 46.000 km.</p>`+cmpTable([['Straal aarde',S.res.R,6371,'km']]),
+ecl:()=>`<p>Aristarchus schatte de schaduw op ongeveer 2 maandiameters, Hipparchus later op 2,5. De maan bleek ruwweg een derde van de aarde.</p>`+cmpTable([['Diameter maan',S.res.Dm,3474,'km']]),
+dio:()=>`<p>Hipparchus vond 60 à 70 aardstralen, Ptolemaeus later 59. Jij vond <span class="you">${fmt(S.res.dmoon/S.res.R,3)}</span> aardstralen.</p>`+cmpTable([['Afstand maan',S.res.dmoon,384400,'km'],['… in aardstralen',S.res.dmoon/S.res.R,60.3,'']]),
+kep:()=>`<p>Copernicus vond al een omlooptijd van ongeveer 687 dagen. Kepler ontdekte dat de baan een ellips is, gemiddeld ruim anderhalve AE van de zon.</p>`+cmpTable([['Baanstraal Mars',S.res.aM,1.5237,'AE']]),
+cas:()=>`<p>Ze vonden een AE van zo’n 138 miljoen km. Nog erg onzeker, maar voor het eerst een redelijke maat voor het zonnestelsel.</p>`+cmpTable([['1 AE',S.res.AU,1.496e8,'km']]),
+lea:()=>`<p>Bij 25 Cepheïden hadden de helderste de langste periode. Afstanden meten kon nog niet: eerst moest van één Cepheïde de echte lichtkracht bekend zijn.</p>`+cmpTable([['Factor bij 10× periode',S.res.f10,9.33,'×']]),
+dce:()=>`<p>Moderne metingen geven voor δ Cephei ongeveer 890 lichtjaar en zo’n 2000 keer de lichtkracht van de zon.</p>`+cmpTable([['Periode',S.res.Pdc,5.366,'d'],['Afstand δ Cephei',S.res.ddc,890,'lj'],['Lichtkracht',S.res.Lref,LREF(),'W']]),
+hub:()=>`<p>Hubble vond in 1924 ongeveer 900.000 lichtjaar: ver buiten de Melkweg. Andromeda is dus een eigen sterrenstelsel. In 1952 bleken er twee soorten Cepheïden te zijn; daarna werden alle afstanden buiten de Melkweg ongeveer twee keer zo groot.</p>`+cmpTable([['Periode',S.res.Pv1,31.4,'d'],['Afstand Andromeda',S.res.M31,2.5e6,'lj']]),
+ven:()=>`<p>De uitkomsten lagen rond 150 miljoen km, maar liepen nogal uiteen. Beter dan Cassini, maar nog geen precisiemeting.</p>`+cmpTable([['1 AE',S.res.AU,1.496e8,'km']]),
+rad:()=>`<p>De AE was nu bekend tot op een paar honderd kilometer: 149,6 miljoen km. In de tabel zie je hoe goed jouw AE uit tijdperk II was.</p>`+cmpTable([['Jouw AE (tijdperk II)',S.res.AU,1.496e8,'km'],['Jouw AE (radar)',S.res.AUr,1.496e8,'km']]),
+sn:()=>`<p>In 1998 ontdekten beide teams met verre supernova’s dat de uitdijing van het heelal versnelt. Daarvoor kregen Perlmutter, Schmidt en Riess in 2011 de Nobelprijs.</p>`+cmpTable([['Afstand verre supernova',S.res.dSN,978.5,'mlj']]),
+hbl:()=>`<p>Hubble vond ongeveer 500 km/s per Mpc: veel te groot, omdat zijn afstanden te klein waren. Nu meet men 67 à 73. Dat die twee waarden niet goed samengaan, de ‘Hubble-spanning’, is een grote open vraag.</p>`+cmpTable([['H₀',S.res.H0,70,'km/s/Mpc'],['Leeftijd (1/H₀)',S.res.H0?977.8/S.res.H0:null,13.8,'mld jaar']]),
+lum:()=>`<p>Wega zendt zo’n 40 keer zoveel licht uit als de zon, 61 Cygni maar een fractie. Sterren verschillen dus enorm: je kunt niet aannemen dat elke ster zo helder is als de zon.</p>`+cmpTable([['Wega',S.res.Lvega,40,'P☉'],['Sirius',S.res.Lsir,25,'P☉'],['61 Cygni',S.res.L61,.15,'P☉']]),
+hya:()=>`<p>In 1914 liet Walter Adams zien hoe je uit het spectrum ziet of een ster een reus of een dwerg is. Hoofdreeks passen werd een vaste trede van de ladder. De satellieten Hipparcos en Gaia meten de afstand nu direct: ongeveer 150 lichtjaar.</p>`+cmpTable([['Hyaden',S.res.dhya,153,'lj']]),
+bes:()=>`<p>Bessel vond een parallax van 0,314″: ruim 10 lichtjaar. De eerste gemeten afstand tot een ster.</p>`+cmpTable([['Parallax',S.ans.p!=null?parseNum(S.ans.p,W.p):null,0.286,'″'],['Afstand 61 Cygni',S.res.d61,11.4,'lj']])};
+function cmpTable(rows){if(!S.final)return'';return`<div class="scroll"><table><thead><tr><th></th><th>Jij</th><th>Modern</th><th>Verschil</th></tr></thead><tbody>${rows.map(([n,y,m,u])=>`<tr><td>${n}</td><td class="you">${fmt(y,4)} ${u}</td><td class="refc">${fmt(m,4)} ${u}</td><td>${y?((y-m)/m*100>0?'+':'')+fmt((y-m)/m*100,2)+'%':'–'}</td></tr>`).join('')}</tbody></table></div>`}
 
 /* ---------- schermen ---------- */
 let cleanups=[];
@@ -620,7 +776,7 @@ function render(){$('#cr').textContent=S.credits;$('#lvlb').textContent=S.level?
   if(!S.level){$('#app').innerHTML=startPage();return}
   document.querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===S.screen)));
   const app=$('#app');const lv=LV.find(l=>'lv:'+l.id===S.screen);
-  if(lv&&lvOpen(lv)){app.innerHTML=levelPage(lv);INIT[lv.id]();bindQs(lv);return}
+  if(lv&&lvOpen(lv)){app.innerHTML=levelPage(lv);INIT[lv.id]();bindQs(lv);try{glossify(app)}catch(e){}return}
   if(S.screen==='intro')app.innerHTML=introPage();
   else if(S.screen==='shop')app.innerHTML=shopPage();
   else if(S.screen==='time')app.innerHTML=timePage();
@@ -685,27 +841,26 @@ function miniLadder(){const CY=146,H=x=>8+(x-24)/(512-24)*104,top=x=>CY-H(x),bot
 function levelPage(lv){
   return`<button class="btn" data-go="home">← Overzicht</button>
   <header style="margin-top:14px"><p class="yr">Tijdperk ${roman(lv.era)} · ${lv.when}</p><h1>${lv.title}</h1><p class="lead">${lv.story}</p></header>
-  ${gearBox(lv)}${NOTE[lv.id]?`<p class="sky">${NOTE[lv.id]}</p>`:''}<div class="panel">${OBS[lv.id]()}</div>
-  <div class="panel"><h2>Bereken</h2><div class="sketch">${FIG[lv.id]()}</div>
-   <details class="how"><summary>Hoe werkt dit? Stappenplan</summary>${HOW[lv.id]()}</details>
+  ${gearBox(lv)}${echtHTML(lv)}<div class="panel">${OBS[lv.id]()}</div>
+  <div class="panel"><h2>Bereken</h2>
+   <details class="how"><summary>Hoe werkt dit? Stappenplan</summary><div class="sketch">${FIG[lv.id]()}</div>${HOW[lv.id]()}</details>
    ${AUTOM()&&AUTO[lv.id]?autoHTML(lv):lv.qs.map(q=>`<div class="q"><label for="in-${q.id}">${q.label}</label><span class="stars" id="st-${q.id}">${starStr(S.best[q.id]||0)}</span>
     <div class="row"><input type="text" inputmode="decimal" autocomplete="off" id="in-${q.id}" value="${(S.ans[q.id]??'').toString().replace(/"/g,'')}"><span class="unit">${q.unit}</span><button class="btn pri" data-check="${q.id}">Controleer</button></div>
     <div class="seen" id="seen-${q.id}"></div><div class="res" id="res-${q.id}" aria-live="polite"></div></div>`).join('')}
    ${uncLine(lv)}<div id="after">${afterHTML(lv)}</div></div>`}
 
-function gearBox(lv){if(!lv.gear)return'';const todo=lv.gear.filter(id=>!S.owned[id]),need=todo.some(id=>ITEMS.find(x=>x.id===id).need);return`<div class="panel gear"><h3 style="margin-top:0">Uitrusting voor dit level</h3>${need?'<p class="bad" style="margin-top:0">Zonder het instrument met het label ‘nodig’ kun je dit level niet doen.</p>':todo.length?'<p class="info" style="margin-top:0">Tip: met een beter instrument uit de winkel meet je nauwkeuriger, en dat levert meer sterren en credits op. Je kunt hier direct kopen.</p>':''}${lv.gear.map(id=>{const i=ITEMS.find(x=>x.id===id),own=S.owned[id];
-  return`<div class="item"><div><b>${i.name}</b>${i.need?' <span class="need">nodig</span>':''}<p>${i.txt}</p></div>${own?'<span class="ok">In bezit</span>':`<button class="btn pri" data-buy="${id}" ${S.credits<i.cost?'disabled':''}>Koop · ${i.cost} credits</button>`}</div>`}).join('')}</div>`}
+function gearBox(lv){if(!lv.gear)return'';const todo=lv.gear.filter(id=>!S.owned[id]),need=todo.some(id=>ITEMS.find(x=>x.id===id).need);return`<div class="panel gear"><h3 style="margin:0 0 4px">Uitrusting</h3>${lv.gear.map(id=>{const i=ITEMS.find(x=>x.id===id),own=S.owned[id];
+  return`<div class="item" style="padding:8px 0"><div><b>${i.name}</b> <span class="info">(${i.k})</span>${i.need?' <span class="need">nodig</span>':''}</div>${own?'<span class="ok">In bezit</span>':`<button class="btn pri" data-buy="${id}" ${S.credits<i.cost?'disabled':''}>Koop · ${i.cost} credits</button>`}</div>`}).join('')}</div>`}
 
 function afterHTML(lv){if(!lvDone(lv))return'';const i=LV.indexOf(lv);let nx=LV[i+1];if(lv.alt&&nx&&nx.alt===lv.alt)nx=LV[i+2];
   const gate=nx&&nx.era!==lv.era&&!eraDone(lv.era)?`<p class="bad">Voor de tijdmachine heb je bij elk level van dit tijdperk minstens een goede meting (★★) nodig voor de hoofdvraag.</p>`:'';
   const next=nx&&lvOpen(nx)?`<button class="btn pri" data-go="lv:${nx.id}">Volgende: ${nx.title} →</button>`:(nx&&!S.eras[nx.era]?`<button class="btn pri" data-go="time">Naar de tijdmachine →</button>`:'');
-  return`<div class="hist"><h3>Zo ging het echt</h3>${HIST[lv.id]()}</div>${lv.id==='hbl'?finalReport():''}${gate}<div class="ctrl"><button class="btn" data-go="ladder">Bekijk je ladder</button>${next}</div>`}
+  return`${lv.id==='hbl'?finalReport():''}${gate}<div class="ctrl"><button class="btn" data-go="ladder">Bekijk je ladder</button>${next}</div>`}
 
 function bindQs(lv){const auto=AUTOM()&&AUTO[lv.id];for(const q of(auto?AUTO[lv.id].m:lv.qs)){const inp=$('#in-'+q.id);
   const show=()=>{const v=parseNum(inp.value,hint(q));$('#seen-'+q.id).textContent=inp.value.trim()===''?'':v==null?'Dit kan ik niet lezen als getal.':'Gelezen als '+plain(v)+' '+q.unit.replace(/<[^>]+>/g,'')};
   inp.addEventListener('input',show);inp.addEventListener('keydown',e=>{if(e.key==='Enter')auto?autoCheck(lv):check(lv,q)});show()}}
 
-const NOTE={"ecl": "Iedereen speelt in een eigen universum: de maan staat in werkelijkheid elke maand op een andere afstand (tussen 356.500 en 406.700 km), en in dit spel ook voor elke speler. Jouw verduistering kan dus net langer of korter duren dan die van een andere speler. Vergelijk je methode, niet je getal.", "dio": "Iedereen speelt in een eigen universum: jouw maan staat op een iets andere afstand dan die van een andere speler, dus hij lijkt ook iets groter of kleiner. Het schijfje staat bij jou dus op een andere plek. Vergelijk je methode, niet je getal.", "bes": "Iedereen speelt in een eigen universum: de parallax van 61 Cygni verschilt in dit spel een klein beetje per speler. Vergelijk je methode, niet je getal.", "hbl": "Iedereen speelt in een eigen universum: de snelheden van de stelsels verschillen per speler een beetje. Ook de afstanden verschillen, want die volgen uit jouw eigen ladder. Vergelijk je methode, niet je getal."};
 const RUIM=()=>S.level===1||S.level===3,AUTOM=()=>S.level===1||S.level===2;
 const PAYM=()=>RUIM()?1.5:0.8,TOLM=()=>S.level===4?0.6:1;
 const LEVELS=[
@@ -720,7 +875,7 @@ ecl:{m:[{id:'m_t21',label:'T2 − T1',unit:'min',exp:()=>W.t21},{id:'m_t41',labe
  f:m=>{const k=m.m_t41/m.m_t21-1,D=2*S.res.R/(k+1);return{vals:{ratio:k,Dm:D},steps:[`S / D<sub>maan</sub> = (T4 − T1) / (T2 − T1) − 1 = ${fmt(m.m_t41,3)} / ${fmt(m.m_t21,3)} − 1 = ${fmt(k,3)}`,`D<sub>maan</sub> = 2R / (S/D<sub>maan</sub> + 1) = ${fmt(2*S.res.R,5)} km / ${fmt(k+1,3)} = ${fmt(D,4)} km`]}}},
 dio:{m:[{id:'m_L',label:'Afstand L van oog tot schijfje',unit:'cm',exp:()=>1.5/W.theta}],
  f:m=>{const th=1.5/m.m_L,d=S.res.Dm/th;return{vals:{theta:th,dmoon:d},steps:[`θ = b / L = 1,50 cm / ${fmt(m.m_L,4)} cm = ${fmt(th,3)} rad`,`d = D<sub>maan</sub> / θ = ${fmt(S.res.Dm,4)} km / ${fmt(th,3)} = ${fmt(d,4)} km`]}}},
-kep:{m:[{id:'m_Tsyn',label:'Tijd tussen twee opposities',unit:'dagen',exp:()=>779.94}],
+kep:{m:[{id:'m_Tsyn',label:'Aantal dagen tussen twee opposities (hoek zon–Mars = 180°)',unit:'dagen',exp:()=>779.94}],
  f:m=>{const T=1/(1/365.25-1/m.m_Tsyn),a=(T/365.25)**(2/3);return{vals:{Tsyn:m.m_Tsyn,TM:T,aM:a},steps:[`1/T<sub>Mars</sub> = 1/365,25 − 1/${fmt(m.m_Tsyn,4)}, dus T<sub>Mars</sub> = ${fmt(T,4)} dagen = ${fmt(T/365.25,4)} jaar`,`a<sub>Mars</sub> = (T in jaren)<sup>2/3</sup> = ${fmt(a,4)} AE`]}}},
 cas:{m:[{id:'m_phi',label:'Parallaxhoek φ (gemiddelde Parijs − gemiddelde Cayenne)',unit:'″',exp:()=>W.phi}],
  f:m=>{const b=basis(),d=b/(m.m_phi/RAD),A=d/(S.res.aM-1);return{vals:{phi:m.m_phi,dM:d,AU:A},steps:[`b = 2R·sin(43,9°/2) = ${fmt(b,4)} km (met jouw R)`,`d = b / φ = ${fmt(b,4)} km / (${fmt(m.m_phi,3)} / 206.265) = ${fmt(d,3)} km`,`1 AE = d / (a<sub>Mars</sub> − 1) = ${fmt(d,3)} / ${fmt(S.res.aM-1,3)} = ${fmt(A,4)} km`]}}},
@@ -748,20 +903,20 @@ function grade(lv,q,x){S.bestC=S.bestC||{};const e=q.exp(),rel=Math.abs(x-e)/Mat
   const pay=(q.main?[0,15,30,60,100]:[0,5,15,30,50]).map(v=>Math.round(v*M)),prevC=S.bestC[q.id]??[0,2,3,4][S.best[q.id]||0];
   let gain=0;if(c>prevC){gain=pay[c]-pay[prevC];S.credits+=gain;S.bestC[q.id]=c;S.best[q.id]=Math.max(S.best[q.id]||0,st)}
   if(q.store&&st>=1&&c>=prevC){S.res[q.store]=x;if(UQ[q.id]){S.uinfo=S.uinfo||{};S.uinfo[q.store]=UQ[q.id]()}}return{c,st,gain,prevC}}
-function gearTip(lv,c){if(c>=4)return'';const it=(lv.gear||[]).map(id=>ITEMS.find(x=>x.id===id)).find(i=>!S.owned[i.id]);return it?` <span class="info">Tip: met de ${it.name.toLowerCase()} uit de winkel (${it.cost} credits) meet je nauwkeuriger.</span>`:''}
+function gearTip(lv,c){if(c>=4)return'';const it=(lv.gear||[]).map(id=>ITEMS.find(x=>x.id===id)).find(i=>!S.owned[i.id]);return''}
 function check(lv,q){const inp=$('#in-'+q.id),x=parseNum(inp.value,hint(q)),out=$('#res-'+q.id);
   if(x==null){out.innerHTML='<span class="bad">Vul een getal in, bijvoorbeeld 6,4·10^3 of 6400.</span>';return}
   S.ans[q.id]=inp.value.trim();const wasDone=lvDone(lv),{c,st,gain,prevC}=grade(lv,q,x);
   save();$('#cr').textContent=S.credits;$('#st-'+q.id).textContent=starStr(S.best[q.id]||0);
-  const help=c<=1?' <span class="info">Controleer je aflezing, je eenheden en je berekening, of open ‘Hoe werkt dit?’. Het oordeel gaat over jouw eigen waarneming, dus het antwoord van iemand anders kan bij jou anders uitvallen.</span>':'';
+  const help=c<=1?' <span class="info">Controleer je aflezing, eenheden en berekening.</span>':'';
   out.innerHTML=`<b class="${c>=2?'ok':'bad'}">${CAT[c]}</b> ${st?`<span class="stars">${starStr(st)}</span>`:''} ${gain?`<b class="you">+${gain} credits</b>`:(c<=prevC&&prevC>0?'<span class="info">Geen nieuwe credits: je had al een '+CAT[prevC].toLowerCase()+'.</span>':'')}${help}${q.note?' <span class="info">'+q.note+'</span>':''}${gearTip(lv,c)}${q.main&&(S.best[q.id]||0)===1?' <span class="bad">Voor de tijdmachine heb je minstens een goede meting nodig.</span>':''}${c>=2&&q.store?sfTip(q,inp.value):''}`;
   {const ul=$('#unc');if(ul)ul.outerHTML=uncLine(lv)}
   if(q.id==='M31h'&&c>=2)out.innerHTML+=herijkTable();
-  if(q.main&&st>0){$('#after').innerHTML=afterHTML(lv);if(!wasDone)toast('Nieuwe trede op je ladder!')}}
+  if(q.main&&st>0){$('#after').innerHTML=afterHTML(lv);{const eu=$('#echt-uit');if(eu)eu.innerHTML=echtUit(lv)}if(!wasDone)toast('Nieuwe trede op je ladder!')}}
 function herijkTable(){const A1=S.res.AU,A2=S.res.AUr;if(!A1||!A2)return'';const f=A2/A1,pc=x=>(x>=0?'+':'−')+fmt(Math.abs(x)*100,2).replace(/^–$/,'0')+'%';
  const rows=[['61 Cygni','d61'],['Hyaden','dhya'],['δ Cephei','ddc'],['Andromeda','M31']].filter(([n,k])=>S.res[k]!=null);
  return`<div class="panel" style="margin-top:12px"><h3 style="margin-top:0">Je ladder herijkt</h3><p>Alle afstanden voorbij het zonnestelsel hangen via de parallax aan de AE, en zijn er dus evenredig mee. Met de radar-AE schuift elke trede met dezelfde factor ${fmt(f,4)}: ${pc(f-1)}. Vanaf nu rekent je ladder met de herijkte afstand tot Andromeda.</p><div class="scroll"><table><thead><tr><th>Trede</th><th>Met je AE uit tijdperk II</th><th>Herijkt met de radar</th></tr></thead><tbody>${rows.map(([n,k])=>`<tr><td>${n}</td><td>${fmt(S.res[k],4)} lj</td><td class="you">${fmt(S.res[k]*f,4)} lj</td></tr>`).join('')}</tbody></table></div></div>`}
-function autoHTML(lv){const A=AUTO[lv.id];return`<p class="sky" style="margin-top:0">Niveau ${'★'.repeat(S.level)}: je vult je metingen in. Het spel rekent de rest voor je uit en laat zien hoe.</p>
+function autoHTML(lv){const A=AUTO[lv.id];return`
  ${A.m.map(q=>`<div class="q"><label for="in-${q.id}">${q.label}</label><span></span><div class="row"><input type="text" inputmode="decimal" autocomplete="off" id="in-${q.id}" value="${(S.ans[q.id]??'').toString().replace(/"/g,'')}"><span class="unit">${q.unit}</span></div><div class="seen" id="seen-${q.id}"></div></div>`).join('')}
  <div class="ctrl"><button class="btn pri" data-autocheck>Bereken en controleer</button></div><div id="autores" aria-live="polite"></div>${lv.qs.map(q=>`<span id="st-${q.id}" hidden></span>`).join('')}`}
 function autoCheck(lv){const A=AUTO[lv.id],m={};for(const q of A.m){const x=parseNum($('#in-'+q.id).value,hint(q));if(x==null||(x<=0&&!q.neg)){$('#autores').innerHTML=`<p class="bad">Vul eerst een getal in bij ‘${q.label}’.</p>`;return}m[q.id]=x;S.ans[q.id]=$('#in-'+q.id).value.trim()}
@@ -769,9 +924,9 @@ function autoCheck(lv){const A=AUTO[lv.id],m={};for(const q of A.m){const x=pars
   const rows=lv.qs.map(q=>{const x=vals[q.id];const g=isFinite(x)?grade(lv,q,x):{c:0,st:0,gain:0,prevC:0};total+=g.gain;if(q.main)worst=g.c;return`<tr><td>${q.label}</td><td class="you">${isFinite(x)?fmt(x,4):'–'} ${q.unit}</td><td class="${g.c>=2?'ok':'bad'}" style="text-align:left">${CAT[g.c]}</td></tr>`}).join('');
   save();$('#cr').textContent=S.credits;
   $('#autores').innerHTML=`<h3>Zo rekende het spel verder</h3><ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol><div class="scroll"><table><thead><tr><th>Grootheid</th><th>Uitkomst</th><th style="text-align:left">Oordeel</th></tr></thead><tbody>${rows}</tbody></table></div>
-   <p>${total?`<b class="you">+${total} credits</b>`:'<span class="info">Geen nieuwe credits: je had al een even goede of betere meting.</span>'}${lv.qs.filter(q=>q.note).map(q=>' <span class="info">'+q.note+'</span>').join('')}${worst<=1?' <span class="info">Controleer je aflezing en je eenheden. Het oordeel gaat over jouw eigen waarneming.</span>':''}${gearTip(lv,worst)}${worst===2?' <span class="bad">Voor de tijdmachine heb je minstens een goede meting nodig.</span>':''}</p>${lv.id==='rad'?herijkTable():''}`;
+   <p>${total?`<b class="you">+${total} credits</b>`:'<span class="info">Geen nieuwe credits: je had al een even goede of betere meting.</span>'}${lv.qs.filter(q=>q.note).map(q=>' <span class="info">'+q.note+'</span>').join('')}${worst<=1?' <span class="info">Controleer je aflezing, eenheden en berekening.</span>':''}${gearTip(lv,worst)}${worst===2?' <span class="bad">Voor de tijdmachine heb je minstens een goede meting nodig.</span>':''}</p>${lv.id==='rad'?herijkTable():''}`;
   {const ul=$('#unc');if(ul)ul.outerHTML=uncLine(lv)}
-  if(lvDone(lv)){$('#after').innerHTML=afterHTML(lv);if(!wasDone)toast('Nieuwe trede op je ladder!')}}
+  if(lvDone(lv)){$('#after').innerHTML=afterHTML(lv);{const eu=$('#echt-uit');if(eu)eu.innerHTML=echtUit(lv)}if(!wasDone)toast('Nieuwe trede op je ladder!')}}
 
 function shopPage(){return`<h1>Instrumentenwinkel</h1><p class="lead">Betere instrumenten geven nauwkeurigere waarnemingen, dus meer sterren en meer credits. En zonder de juiste uitrusting kom je soms niet verder: voor de tijdmachine heb je bij elk level minstens een goede meting (★★) nodig. Je kunt alleen kopen wat bestaat in een tijdperk dat je al hebt bereikt.</p>
  ${ERAS.filter(e=>ITEMS.some(i=>i.era===e.n)).map(e=>`<section class="panel"><h2>Tijdperk ${roman(e.n)} · ${e.name}</h2>${ITEMS.filter(i=>i.era===e.n).map(i=>{const own=S.owned[i.id],avail=S.eras[e.n]&&i.cost>0,lv=LV.find(l=>l.id===i.lv);
@@ -942,7 +1097,7 @@ const OBS={
 era:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Alexandrië, 21 juni, 12:00</h2>${S.owned.maatlat?'<output class="big" id="rd">s = –</output>':''}</div>
  <canvas id="cv" aria-label="Stok met schaduw en vergroot meetlint. Sleep de streep naar het einde van de schaduw."></canvas>
  <div class="ctrl"><button class="btn" data-nudge="-1" aria-label="Streep naar links">◀</button><button class="btn" data-nudge="1" aria-label="Streep naar rechts">▶</button>
- <span class="info">${S.owned.maatlat?'Zet de streep op het midden van de schaduw van de bol. Aflezen op 1 mm.':'De rand van de schaduw is vaag: de zon is geen punt maar een schijfje. Zet de streep op het midden van de vage rand. Lees de lengte zelf af op het touw: om de 2 cm zit een knoop.'}</span></div>`,
+ <span class="info">${S.owned.maatlat?'Zet de streep op het midden van de schaduw van de bol. Aflezen op 1 mm.':'Zet de streep op het midden van de vage schaduwrand.'}</span></div>`,
 ecl:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Maansverduistering</h2><output class="big" id="clk">--:--</output></div>
  <canvas id="cv" aria-label="Animatie van een maansverduistering"></canvas>
  <div class="ctrl"><button class="btn pri" id="play">▶ Afspelen</button><select id="spd" aria-label="Snelheid"><option value="2">langzaam</option><option value="6" selected>normaal</option><option value="15">snel</option></select>
@@ -950,16 +1105,17 @@ ecl:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h
  <div class="ctrl"><label class="tg"><input type="checkbox" id="edge">Toon de rand van de kernschaduw</label><span class="info">Klok: ${S.owned.klok?'waterklok van Ctesibius, afleesbaar op 1 minuut':'eenvoudige waterklok, afleesbaar op 10 minuten'}.</span></div>
  <div class="ctrl"><span class="info">Notities:</span><div class="chips" id="notes"></div></div>
  <div class="ctrl"><b>Rekenhulp</b>${['T1','T2','T3','T4'].map(k=>`<label class="tg" style="color:var(--ink)">${k}<input type="text" id="h${k}" placeholder="uu:mm" style="width:6.5em" autocomplete="off"></label>`).join('')}</div><p id="tdiff" class="you"></p>`,
-dio:()=>`<p class="sky" style="margin-top:0;margin-bottom:14px"><b>Wat is een dioptra?</b> Een rechte lat van ongeveer 2 meter. Aan het ene uiteinde zit een kijkgaatje voor je oog, en over de lat schuift een klein schijfje. Je kijkt door het gaatje en schuift het schijfje tot het de maan precies bedekt. Hoe verder van je oog het schijfje dan staat, hoe kleiner de maan aan de hemel lijkt. Hipparchus gebruikte zo’n instrument rond 150 v.Chr. om te meten hoe groot de zon en de maan aan de hemel lijken.</p><div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Door de dioptra</h2><output class="big" id="Lout">L = –</output></div>
+dio:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Door de dioptra</h2><output class="big" id="Lout">L = –</output></div>
  <canvas id="cv" aria-label="Links: zicht door de dioptra op de maan en het schijfje. Rechts: zijaanzicht."></canvas>
  <div class="ctrl"><button class="btn" id="Lm" aria-label="Schijfje dichterbij">−</button><input type="range" id="Ls" min="100" max="250" step="${S.owned.nonius?0.1:1}" value="200" aria-label="Afstand L van oog tot schijfje"><button class="btn" id="Lp" aria-label="Schijfje verder weg">+</button>
  ${S.owned.nonius?'<label class="tg"><input type="checkbox" id="zoom">Vizierloep 4×</label>':''}</div>
- <p class="info">Schijfje: b = 1,50 cm. ${S.owned.nonius?'Met de nonius lees je L af op 1 mm.':'Je leest L af op 1 cm.'} Links zie je wat je oog ziet. Rechts de lat van opzij, met de hoeken overdreven: de oranje lijnen langs het schijfje vallen samen met de blauwe lijnen naar de maanranden als het schijfje de maan precies bedekt.</p>`,
+ <p class="info">Schijfje: b = 1,50 cm. ${S.owned.nonius?'Met de nonius lees je L af op 1 mm.':'Je leest L af op 1 cm.'} Schuif tot het schijfje de maan precies bedekt.</p>`,
 kep:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0" id="kh">De dierenriem, gezien vanaf de aarde</h2><output class="big" id="day">dag 0</output></div>
+ <p class="sky" style="margin:0 0 12px"><b>Wat moet je doen?</b> Speel de tijd af. Staat de hoek zon–Mars op 180°? Klik dan op ‘Noteer dag’. Doe dat bij twee opposities na elkaar.</p>
  <canvas id="cv" aria-label="Strook van de dierenriem met de stand van de zon en Mars"></canvas>
  <div class="ctrl"><button class="btn pri" id="play">▶ Afspelen</button><select id="spd" aria-label="Snelheid"><option value="25">langzaam</option><option value="80" selected>normaal</option><option value="200">snel</option></select>
  <input type="range" id="ts" aria-label="Tijd in dagen"><button class="btn" id="dm" aria-label="Een dag terug">−1 d</button><button class="btn" id="dp" aria-label="Een dag verder">+1 d</button><button class="btn" id="note">Noteer dag</button></div>
- <div class="ctrl"><output class="big" id="elo" style="font-size:17px">–</output><label class="tg"><input type="checkbox" id="trail" checked>Spoor van Mars</label>${lvDone(LV.find(l=>l.id==='kep'))?'<label class="tg"><input type="checkbox" id="top">Bekijk van bovenaf</label>':'<span class="info">Na dit level kun je het zonnestelsel ook van bovenaf bekijken.</span>'}</div>
+ <div class="ctrl"><output class="big" id="elo" style="font-size:17px">–</output><label class="tg"><input type="checkbox" id="trail" checked>Spoor van Mars</label>${lvDone(LV.find(l=>l.id==='kep'))?'<label class="tg"><input type="checkbox" id="top">Bekijk van bovenaf</label>':''}</div>
  <div class="ctrl"><span class="info">Notities:</span><div class="chips" id="notes"></div></div>`,
 cas:()=>S.owned.kijker?`<div class="ctrl" style="margin-top:0"><h2 style="margin:0">Twee kijkers, één moment</h2></div>
  <div class="pair">${['P','C'].map(k=>`<div><h3>${k==='P'?'Parijs (Cassini)':'Cayenne (Richer)'}</h3><canvas id="cv${k}" aria-label="Beeld door de kijker in ${k==='P'?'Parijs':'Cayenne'}"></canvas>
@@ -974,8 +1130,8 @@ lea:()=>`<div class="ctrl" style="margin-top:0"><h2 style="margin:0">Cepheïden 
 dce:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">δ Cephei, nacht na nacht</h2><output class="big" id="night">nacht 1</output></div>
  <canvas id="cv" aria-label="δ Cephei en een vergelijkingsster aan de hemel"></canvas>
  ${lcControls(1)}
- <p class="info">Parallax van δ Cephei: p = 0,00367″ (gemeten met de methode van Bessel). Je kunt 30 nachten meten, elke nacht om 21, 01 en 05 uur. Meetruis per meting: ±${S.owned.fotometer?'1,5% (fotometer)':'6% (fotografische plaat)'}.</p>`,
-hub:()=>`${finderHTML('2 · Telescoop op Mount Wilson',S.hubAimed,'<svg viewBox="0 0 230 165" style="width:230px;height:auto;float:right;margin:0 0 8px 14px;background:#060a14;border-radius:10px" role="img" aria-label="Vorm van het sterrenbeeld Andromeda met de Andromedanevel boven Mirach"><g stroke="#7cc4ff" stroke-opacity=".6"><line x1="187.6" y1="126.5" x2="150.1" y2="115.8"/><line x1="150.1" y1="115.8" x2="113.2" y2="87.3"/><line x1="113.2" y1="87.3" x2="47.5" y2="47"/><line x1="113.2" y1="87.3" x2="128.9" y2="70" stroke-dasharray="3 3"/><line x1="128.9" y1="70" x2="137.4" y2="54.5" stroke-dasharray="3 3"/></g><g fill="#f4f6ff"><circle cx="187.6" cy="126.5" r="4"/><circle cx="150.1" cy="115.8" r="3"/><circle cx="113.2" cy="87.3" r="4"/><circle cx="47.5" cy="47" r="3.6"/><circle cx="128.9" cy="70" r="2.4"/><circle cx="137.4" cy="54.5" r="2"/></g><ellipse cx="148" cy="45" rx="13" ry="4.5" fill="#f0e4d0" fill-opacity=".55" stroke="#ff8f5e" stroke-width="1.3" transform="rotate(-35 148 45)"/><g font-size="12" fill="#e8ecf4"><text x="160" y="148">Alpheratz</text><text x="62" y="104">Mirach</text><text x="22" y="38">Almach</text><text x="150" y="30" fill="#ff8f5e">nevel</text><text x="8" y="16" fill="#9cadc9">Andromeda</text></g></svg>De Andromedanevel staat in het sterrenbeeld Andromeda, op RA 0h 43m, Dec +41° 16′. In de zoeker zie je hem als een wazig vlekje. Zoek eerst de keten van heldere sterren van Andromeda (zie het kaartje). Vanaf Mirach ga je via twee zwakkere sterren omhoog naar de nevel. De zoeker staat nu op Deneb, in de Zwaan: Andromeda staat een flink stuk naar links.')}
+ <p class="info">Parallax van δ Cephei: p = 0,00367″. Je kunt 30 nachten meten. Meetruis per meting: ±${S.owned.fotometer?'1,5% (fotometer)':'6% (fotografische plaat)'}.</p>`,
+hub:()=>`${finderHTML('2 · Telescoop op Mount Wilson',S.hubAimed,'<svg viewBox="0 0 230 165" style="width:230px;height:auto;float:right;margin:0 0 8px 14px;background:#060a14;border-radius:10px" role="img" aria-label="Vorm van het sterrenbeeld Andromeda met de Andromedanevel boven Mirach"><g stroke="#7cc4ff" stroke-opacity=".6"><line x1="187.6" y1="126.5" x2="150.1" y2="115.8"/><line x1="150.1" y1="115.8" x2="113.2" y2="87.3"/><line x1="113.2" y1="87.3" x2="47.5" y2="47"/><line x1="113.2" y1="87.3" x2="128.9" y2="70" stroke-dasharray="3 3"/><line x1="128.9" y1="70" x2="137.4" y2="54.5" stroke-dasharray="3 3"/></g><g fill="#f4f6ff"><circle cx="187.6" cy="126.5" r="4"/><circle cx="150.1" cy="115.8" r="3"/><circle cx="113.2" cy="87.3" r="4"/><circle cx="47.5" cy="47" r="3.6"/><circle cx="128.9" cy="70" r="2.4"/><circle cx="137.4" cy="54.5" r="2"/></g><ellipse cx="148" cy="45" rx="13" ry="4.5" fill="#f0e4d0" fill-opacity=".55" stroke="#ff8f5e" stroke-width="1.3" transform="rotate(-35 148 45)"/><g font-size="12" fill="#e8ecf4"><text x="160" y="148">Alpheratz</text><text x="62" y="104">Mirach</text><text x="22" y="38">Almach</text><text x="150" y="30" fill="#ff8f5e">nevel</text><text x="8" y="16" fill="#9cadc9">Andromeda</text></g></svg>De Andromedanevel staat in het sterrenbeeld Andromeda. In de zoeker zie je hem als een wazig vlekje. Zoek eerst de keten van heldere sterren van Andromeda (zie het kaartje). Vanaf Mirach ga je via twee zwakkere sterren omhoog naar de nevel. De zoeker staat nu op Deneb, in de Zwaan: Andromeda staat een flink stuk naar links.')}
  <div id="pT" hidden>${S.owned.hooker?`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h3 style="margin:0">Opname van een stukje van de Andromedanevel</h3><output class="big" id="night">nacht 1</output></div>
   <canvas id="pcv" aria-label="Sterren in de Andromedanevel. Klik een ster aan om hem te meten."></canvas>
   <div class="ctrl"><label class="tg"><input type="checkbox" id="blink">Blinken met nacht</label><select id="cmpN" aria-label="Vergelijkingsnacht">${Array.from({length:60},(_,i)=>`<option ${i===14?'selected':''}>${i+1}</option>`).join('')}</select><span class="info" id="sinfo">Nog geen ster gekozen.</span></div>
@@ -984,7 +1140,7 @@ ven:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h
  <div class="pair">${['V','T'].map(k=>`<div><h3>${k==='V'?'Vardø (Hell)':'Tahiti (Cook)'}</h3><canvas id="cv${k}" aria-label="Vergroting van Venus bij de zonnerand vanuit ${k==='V'?'Vardø':'Tahiti'}"></canvas>
   <div class="ctrl"><button class="btn" data-note="${k}">Noteer tijd ${k==='V'?'Vardø':'Tahiti'}</button></div><div class="chips" id="n${k}"></div></div>`).join('')}</div>
  <div class="ctrl"><button class="btn pri" id="play">▶ Afspelen</button><select id="spd" aria-label="Snelheid"><option value="1">1 min/s</option><option value="6" selected>6 min/s</option><option value="30">30 min/s</option></select><input type="range" id="ts" aria-label="Tijd"><button class="btn" id="bk" aria-label="10 seconden terug">−10 s</button><button class="btn" id="fw" aria-label="10 seconden verder">+10 s</button></div>
- <p class="info">Je ziet Venus steeds vergroot; het kleine rondje linksboven toont waar Venus op de zon staat. Tijden in wereldtijd. Door het zwarte-druppeleffect lijkt Venus tot ongeveer ${S.owned.achromaat?'15':'60'} s langer aan de rand vast te plakken.</p>`,
+ <p class="info">Je ziet Venus steeds vergroot; het kleine rondje linksboven toont waar Venus op de zon staat. Door het zwarte-druppeleffect lijkt Venus tot ongeveer ${S.owned.achromaat?'15':'60'} s langer aan de rand vast te plakken.</p>`,
 rad:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Radarecho van Venus</h2><output class="big" id="tout">t = –</output></div>
  <canvas id="cv" aria-label="Boven: puls van aarde naar Venus. Onder: gemiddeld ontvangen signaal tegen de tijd, met een verschuifbare cursor."></canvas>
  <div class="ctrl"><button class="btn pri" data-rp="1">Zend 1 puls</button><button class="btn pri" data-rp="10">Zend 10 pulsen</button><button class="btn pri" data-rp="100">Zend 100 pulsen</button><button class="btn" id="rclr">Wis de pulsen</button><span class="info" id="rinfo"></span></div>
@@ -1010,7 +1166,7 @@ hya:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h
  <div id="pB" hidden><div class="ctrl"><span class="info">Aangenomen afstand Hyaden</span><input type="range" id="ds" min="1.3" max="3.3" step="0.001" aria-label="Aangenomen afstand tot de Hyaden (logaritmisch)"><label class="tg"><input type="checkbox" id="hshow" checked>Toon Hyaden</label></div>
  ${S.ans.dA?`<p class="info">Jouw schatting met één ster (deel A): <b class="you">${S.ans.dA} lichtjaar</b>. Komt die overeen met wat je nu vindt?</p>`:''}</div>
  <p class="info"><span style="color:#cfd8ea">●</span> nabije sterren met bekende parallax &nbsp; <span class="you">●</span> jouw eigen metingen &nbsp; <span class="refc">●</span> Hyaden</p>`,
-bes:()=>`${finderHTML('2 · Telescoop en heliometer',S.bes.aimed,'<svg viewBox="0 0 230 165" style="width:230px;height:auto;float:right;margin:0 0 8px 14px;background:#060a14;border-radius:10px" role="img" aria-label="Vorm van het sterrenbeeld Zwaan (Cygnus): een kruis met Deneb bovenaan en 61 Cygni links van de vleugel"><g stroke="#7cc4ff" stroke-opacity=".6"><line x1="95.4" y1="36.3" x2="117.4" y2="66.4"/><line x1="117.4" y1="66.4" x2="176.6" y2="140.2"/><line x1="160.3" y1="37.2" x2="117.4" y2="66.4"/><line x1="117.4" y1="66.4" x2="89.9" y2="104.2"/><line x1="89.9" y1="104.2" x2="59.2" y2="126.6"/></g><g fill="#f4f6ff"><circle cx="95.4" cy="36.3" r="4.5"/><circle cx="117.4" cy="66.4" r="3.6"/><circle cx="176.6" cy="140.2" r="3"/><circle cx="160.3" cy="37.2" r="3"/><circle cx="89.9" cy="104.2" r="3.2"/><circle cx="59.2" cy="126.6" r="2.8"/><circle cx="66.1" cy="75.5" r="1.8"/></g><circle cx="66.1" cy="75.5" r="8" fill="none" stroke="#ff8f5e" stroke-width="1.5"/><g font-size="12" fill="#e8ecf4"><text x="72" y="26">Deneb</text><text x="160" y="158">Albireo</text><text x="8" y="66" fill="#ff8f5e">61 Cygni</text><text x="8" y="16" fill="#9cadc9">Cygnus</text></g></svg>61 Cygni staat in het sterrenbeeld Zwaan (Cygnus), op RA 21h 07m, Dec +38° 45′. Met helderheid 5,2 is hij net met het blote oog te zien. De Zwaan lijkt op een groot kruis, met de heldere ster Deneb bovenaan (zie het kaartje). Zoek die vorm aan de hemel. De zoeker staat nu op Wega: de Zwaan staat daar niet ver vandaan. Klik op een ster om te zien welke het is. Vanuit Königsberg gaat 61 Cygni nooit onder: je kunt het hele jaar door meten.')}
+bes:()=>`${finderHTML('2 · Telescoop en heliometer',S.bes.aimed,'<svg viewBox="0 0 230 165" style="width:230px;height:auto;float:right;margin:0 0 8px 14px;background:#060a14;border-radius:10px" role="img" aria-label="Vorm van het sterrenbeeld Zwaan (Cygnus): een kruis met Deneb bovenaan en 61 Cygni links van de vleugel"><g stroke="#7cc4ff" stroke-opacity=".6"><line x1="95.4" y1="36.3" x2="117.4" y2="66.4"/><line x1="117.4" y1="66.4" x2="176.6" y2="140.2"/><line x1="160.3" y1="37.2" x2="117.4" y2="66.4"/><line x1="117.4" y1="66.4" x2="89.9" y2="104.2"/><line x1="89.9" y1="104.2" x2="59.2" y2="126.6"/></g><g fill="#f4f6ff"><circle cx="95.4" cy="36.3" r="4.5"/><circle cx="117.4" cy="66.4" r="3.6"/><circle cx="176.6" cy="140.2" r="3"/><circle cx="160.3" cy="37.2" r="3"/><circle cx="89.9" cy="104.2" r="3.2"/><circle cx="59.2" cy="126.6" r="2.8"/><circle cx="66.1" cy="75.5" r="1.8"/></g><circle cx="66.1" cy="75.5" r="8" fill="none" stroke="#ff8f5e" stroke-width="1.5"/><g font-size="12" fill="#e8ecf4"><text x="72" y="26">Deneb</text><text x="160" y="158">Albireo</text><text x="8" y="66" fill="#ff8f5e">61 Cygni</text><text x="8" y="16" fill="#9cadc9">Cygnus</text></g></svg>61 Cygni staat in het sterrenbeeld Zwaan (Cygnus). De Zwaan lijkt op een groot kruis, met de heldere ster Deneb bovenaan (zie het kaartje). Zoek die vorm aan de hemel. De zoeker staat nu op Wega: de Zwaan staat daar niet ver vandaan.')}
  <div id="pT" hidden><canvas id="pcv" aria-label="Fotografische opname rond 61 Cygni. Klik twee sterren aan om hun afstand te meten."></canvas>
    <div class="ctrl"><label class="tg"><input type="checkbox" id="blink">Blinken met</label><select id="cmp" aria-label="Vergelijkingsplaat"></select><label class="tg"><input type="checkbox" id="exag">Verschuiving 400× overdreven</label></div>
   <div class="two"><div><h3>Opname maken</h3><div class="ctrl" style="margin-top:0"><select id="pd" aria-label="Dag"><option value="1">1</option><option value="15">15</option></select><select id="pm" aria-label="Maand en jaar">${[7,8,9,10,11,0,1,2,3,4,5,6].map(i=>`<option value="${i}">${MON[i]} ${i>=7?1837:1838}</option>`).join('')}</select><button class="btn pri" id="shot">Maak opname</button></div>
@@ -1020,8 +1176,7 @@ bes:()=>`${finderHTML('2 · Telescoop en heliometer',S.bes.aimed,'<svg viewBox="
   <h3 style="margin-top:18px">Metingen tegen de datum</h3><div class="ctrl" style="margin-top:0"><select id="pair" aria-label="Sterrenpaar"></select></div>
   <div class="fig"><svg id="plot" style="height:240px" role="img" aria-label="Gemeten afstand tegen de datum"></svg></div>
   <div class="scroll" style="max-height:260px;overflow-y:auto"><table><thead><tr><th>Opname</th><th>Sterren</th><th>Gemeten afstand</th><th></th></tr></thead><tbody id="mt"></tbody></table></div>
-  <h3 style="margin-top:18px">Gemiddelde per opname</h3><div class="scroll"><table><thead><tr><th>Opname</th><th>Sterren</th><th>Aantal metingen</th><th>Gemiddelde afstand</th></tr></thead><tbody id="mavg"></tbody></table></div>
-  <p class="info">In dit spel is de eigenbeweging van 61 Cygni er al uitgehaald: je ziet alleen de parallax.</p></div>`};
+  <h3 style="margin-top:18px">Gemiddelde per opname</h3><div class="scroll"><table><thead><tr><th>Opname</th><th>Sterren</th><th>Aantal metingen</th><th>Gemiddelde afstand</th></tr></thead><tbody id="mavg"></tbody></table></div></div>`};
 const MON=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 
 /* ---------- zoeker (echte sterrenhemel), gedeeld door Bessel en Hubble ---------- */
