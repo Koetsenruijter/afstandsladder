@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nb[aria-current=true]{border-color:var(--ref);color:#fff}
 .cred{font-weight:600;color:var(--you);padding:8px 14px;border:1px solid #ff8f5e66;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
 main{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 72px}
-.lead{color:var(--mut);max-width:70ch;font-size:17px}
+.lead{color:var(--mut);font-size:17px}
 .yr{color:var(--mut);margin:0 0 4px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
 .hero svg{width:100%;max-width:760px;height:auto;justify-self:start}
@@ -354,9 +354,9 @@ const UQ={
  Dm:()=>{const dt=(S.owned.klok?1:10)*.7,b=W.t21,r=W.ratio,a=(r+1)*b,ur=(dt/b+dt/a)*(a/b)/r;return{s:ur*r/(r+1),d:{R:1}}},
  dmoon:()=>({s:S.owned.nonius?.004:.012,d:{Dm:1}}),
  aM:()=>({s:.005,d:{}}),
- AU:()=>{const sig=S.owned.auzout?1:3,C=S.cas||{},N=Math.max(2,Math.min((C.P||[]).length,(C.C||[]).length)),aM=S.res.aM||1.524;return{s:Math.min(.5,sig*Math.SQRT2/Math.sqrt(N)/W.phi),d:{R:1,aM:aM/(aM-1)}}},
+ AU:()=>{const sig=S.owned.auzout?1:3,C=S.cas||{},N=Math.max(S.teacher&&!(C.P||[]).length?6:2,Math.min((C.P||[]).length,(C.C||[]).length)),aM=S.res.aM||1.524;return{s:Math.min(.5,sig*Math.SQRT2/Math.sqrt(N)/W.phi),d:{R:1,aM:aM/(aM-1)}}},
  AUv:()=>({s:S.owned.achromaat?.01:.03,d:{R:1}}),
- d61:()=>{const sig=S.owned.helio?.025:.10,n=Math.max(2,((S.bes&&S.bes.meas)||[]).length)/2;return{s:Math.min(.6,sig*Math.SQRT2/Math.sqrt(n)/W.p),d:{AU:1}}},
+ d61:()=>{const sig=S.owned.helio?.025:.10,n=Math.max(S.teacher&&!((S.bes&&S.bes.meas)||[]).length?12:2,((S.bes&&S.bes.meas)||[]).length)/2;return{s:Math.min(.6,sig*Math.SQRT2/Math.sqrt(n)/W.p),d:{AU:1}}},
  Lvega:()=>({s:.05,d:{AU:2}}),Lsir:()=>({s:.05,d:{AU:2}}),L61:()=>({s:.05,d:{d61:2}}),
  dhya:()=>({s:.06,d:{AU:1}}),
  f10:()=>({s:.05,d:{}}),
@@ -376,7 +376,7 @@ function sfCount(str){let t=String(str).trim().replace(/^[-+−]/,'');t=t.split(
  if(/[.,]/.test(d)){d=d.replace(/[.,]/g,'').replace(/^0+/,'');return d.length||1}d=d.replace(/^0+/,'').replace(/0+$/,'');return d.length||1}
 const pct=u=>(u>=.1?fmt(u*100,2):u>=.01?fmt(u*100,2):fmt(u*100,1)).replace(/^–$/,'0')+'%';
 function uncLine(lv){const q=lv.qs.find(x=>x.main&&UQ[x.id]);if(!q)return'';const u=uNow(q);if(!u)return'';const n=sfFor(u.t);
- return`<div class="info" id="unc" style="margin-top:14px"><b style="color:var(--ink)">Onzekerheid in je uitkomst:</b> <b class="you">± ${pct(u.t)}</b>. Geef dus ${n} significant${n>1?'e':''} cijfer${n>1?'s':''}.${u.b>.0005?`<details class="mini"><summary>Waar komt dat vandaan?</summary>Je eigen meting: ± ${pct(u.s)}. Doorgewerkt uit eerdere treden: ± ${pct(u.b)}. Samen: ± ${pct(u.t)}. Met betere instrumenten wordt je eigen deel kleiner.</details>`:''}</div>`}
+ return`<div class="info" id="unc" style="margin-top:14px"><b style="color:var(--ink)">Onzekerheid in je uitkomst:</b> ${u.t>1?'<b class="you">meer dan 100%</b>. Je uitkomst geeft alleen de orde van grootte.':`<b class="you">± ${pct(u.t)}</b>. Geef dus ${n} significant${n>1?'e':''} cijfer${n>1?'s':''}.`}${u.b>.0005?`<details class="mini"><summary>Waar komt dat vandaan?</summary>Je eigen meting: ± ${pct(u.s)}. Doorgewerkt uit eerdere treden: ± ${pct(u.b)}. Samen: ± ${pct(u.t)}. Met betere instrumenten wordt je eigen deel kleiner.</details>`:''}</div>`}
 function sfTip(q,str){const u=uNow(q);if(!u)return'';const n=sfCount(str),r=sfFor(u.t);if(n==null)return'';
  if(n>r+1)return` <span class="info">Je geeft ${n} significante cijfers. Met een onzekerheid van ± ${pct(u.t)} ${r>1?'zijn':'is'} er ongeveer ${r} zinvol.</span>`;
  if(n<r-1)return` <span class="info">Je meting is nauwkeurig genoeg voor ongeveer ${r} significante cijfers; je gaf er ${n}.</span>`;return''}
@@ -524,7 +524,7 @@ inhalen:()=>{const cx=120,cy=120,re=55,rm=92,a=48.7*D2R,P=(r,t)=>[cx+r*Math.cos(
  ${DT(250,78,'aarde: 2 rondjes + een stukje','#7cc4ff',14)}
  ${DT(250,104,'Mars: 1 rondje + hetzelfde stukje','#ff8f5e',14)}
  ${DT(250,140,'verschil: precies 1 rondje','#e8ecf4',14,'font-weight="600"')}
- <text x="250" y="168" fill="#9cadc9" font-size="12">(de tijd ertussen is T<tspan font-size="9" dy="3">syn</tspan><tspan dy="-3">)</tspan></text>`)},
+ <text x="250" y="168" fill="#9cadc9" font-size="12">(tijd ertussen: T<tspan font-size="9" dy="3">syn</tspan><tspan dy="-3">)</tspan></text>`)},
 opp:()=>{const y=60,xs=40,xe=200,xm=40+1.524*160;
  return DRS('0 0 470 150','Zon, aarde en Mars op één lijn bij oppositie',
  `<line x1="${xs}" y1="${y}" x2="${xm}" y2="${y}" stroke="#9cadc9" stroke-dasharray="3 4"/>
@@ -681,13 +681,14 @@ dio:()=>`<ol><li>Kijk door het oogje aan het eind van de lat. Schuif het schijfj
 <li>Oog, schijfje en maanrand vormen gelijkvormige driehoeken: <i>b</i> / <i>L</i> = <i>D</i><sub>maan</sub> / <i>d</i>.</li>
 <li>De hoekdiameter van de maan is θ = <i>b</i> / <i>L</i>. Omdat de hoek zo klein is, komt dat direct uit in radialen, en dat is precies wat je in de volgende stap nodig hebt. Ter vergelijking: omgerekend is het ongeveer een halve graad.</li>
 <li>Gebruik jouw maandiameter uit level 2: <i>d</i> = <i>D</i><sub>maan</sub> / θ, met <i>D</i><sub>maan</sub> = <span class="you">${fmt(S.res.Dm||0,4)} km</span>.</li></ol>`,
-kep:()=>`<ol><li><b>Kijk vanaf de aarde.</b> De zon schuift in een jaar één keer langs de dierenriem. Mars schuift langzamer mee, maar loopt af en toe een stukje terug: een lus.</li><li><b>Oppositie:</b> Mars staat precies tegenover de zon (hoek zon–Mars = 180°), midden in de lus. Zon, aarde en Mars staan dan op één lijn, met de aarde in het midden. Noteer de dagen van twee opeenvolgende opposities.</li><li>De tijd ertussen is de <b>synodische periode</b> <i>T</i><sub>syn</sub>. Dat is niet de omlooptijd van Mars: in die tijd moet de aarde Mars weer inhalen.</li><li><b>Waarom de formule klopt.</b> In de tijd <i>T</i><sub>syn</sub> draait de aarde <span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>aarde</sub></span></span> rondjes en Mars <span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>Mars</sub></span></span> rondjes. Omdat de aarde Mars precies één keer inhaalt, is het verschil precies 1 rondje:<div class="eq"><span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>aarde</sub></span></span> − <span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>Mars</sub></span></span> = 1 &nbsp;&nbsp;dus&nbsp;&nbsp; <span class="frac"><span>1</span><span><i>T</i><sub>Mars</sub></span></span> = <span class="frac"><span>1</span><span><i>T</i><sub>aarde</sub></span></span> − <span class="frac"><span>1</span><span><i>T</i><sub>syn</sub></span></span></div>met <i>T</i><sub>aarde</sub> = 365,25 dagen.${DR.inhalen()}</li><li><b>Derde wet van Kepler:</b> <span class="frac"><span><i>T</i>²</span><span><i>a</i>³</span></span> is voor alle planeten gelijk. Voor de aarde geldt <i>T</i> = 1 jaar en <i>a</i> = 1 AE, dus <i>a</i><sub>Mars</sub> = (<i>T</i><sub>Mars</sub> in jaren)<sup>2/3</sup> AE.</li></ol>`,
-cas:()=>`<ol><li>Meet in beide kijkers een paar keer de afstand tussen Mars en de achtergrondster. Elke meting heeft ruis, dus neem per stad het gemiddelde.</li>
-<li>De parallaxhoek is het verschil: φ = gemiddelde Parijs − gemiddelde Cayenne.</li>
-<li>Parijs ligt op 48,8° noorderbreedte, Cayenne op 4,9°. De hoek in het middelpunt van de aarde is dus 43,9°. De rechte basislijn (koorde) is <i>b</i> = 2<i>R</i>·sin(43,9°/2). Reken die uit met jouw eigen aardstraal uit tijdperk I: <i>R</i> = <span class="you">${fmt(S.res.R||0,4)} km</span>. Zo werkt jouw meting van Eratosthenes door in de afstand tot Mars.</li>
+kep:()=>`<ol><li><b>Noteer twee opposities.</b> Bij een oppositie staat Mars precies tegenover de zon (hoek zon–Mars = 180°), midden in de lus. De tijd ertussen is de <b>synodische periode</b> <i>T</i><sub>syn</sub>.</li>
+<li><b>Van <i>T</i><sub>syn</sub> naar <i>T</i><sub>Mars</sub>.</b> In de tijd <i>T</i><sub>syn</sub> draait de aarde precies één rondje meer dan Mars (zie de schets). Dus:<div class="eq"><span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>aarde</sub></span></span> − <span class="frac"><span><i>T</i><sub>syn</sub></span><span><i>T</i><sub>Mars</sub></span></span> = 1 &nbsp;&nbsp;dus&nbsp;&nbsp; <span class="frac"><span>1</span><span><i>T</i><sub>Mars</sub></span></span> = <span class="frac"><span>1</span><span><i>T</i><sub>aarde</sub></span></span> − <span class="frac"><span>1</span><span><i>T</i><sub>syn</sub></span></span></div>met <i>T</i><sub>aarde</sub> = 365,25 dagen.${DR.inhalen()}</li>
+<li><b>Derde wet van Kepler:</b> <span class="frac"><span><i>T</i>²</span><span><i>a</i>³</span></span> is voor alle planeten gelijk. Voor de aarde geldt <i>T</i> = 1 jaar en <i>a</i> = 1 AE, dus <i>a</i><sub>Mars</sub> = (<i>T</i><sub>Mars</sub> in jaren)<sup>2/3</sup> AE.</li></ol>`,
+cas:()=>`<ol><li>Meet in beide kijkers een paar keer de afstand tussen Mars en de achtergrondster. Neem per stad het gemiddelde.</li>
+<li>Parallaxhoek: φ = gemiddelde Parijs − gemiddelde Cayenne.</li>
+<li>Basislijn: Parijs (48,8° N) en Cayenne (4,9° N) liggen 43,9° uit elkaar, dus <i>b</i> = 2<i>R</i>·sin(43,9°/2), met jouw <i>R</i> = <span class="you">${fmt(S.res.R||0,4)} km</span>.</li>
 <li>Afstand tot Mars: <i>d</i> = <i>b</i> / φ (φ in radialen, 1 rad = 206.265″).</li>
-<li>Bij oppositie staat Mars op <i>a</i><sub>Mars</sub> − 1 AE van de aarde. Dus 1 AE = <i>d</i> / (<i>a</i><sub>Mars</sub> − 1), met jouw <i>a</i><sub>Mars</sub> = <span class="you">${fmt(S.res.aM||0,4)} AE</span>.${DR.opp()}</li></ol>
-<p class="info">In dit spel liggen beide steden op dezelfde lengtegraad en staat de basislijn loodrecht op de kijkrichting naar Mars.</p>`,
+<li>Bij oppositie is <i>d</i> = <i>a</i><sub>Mars</sub> − 1 AE. Dus 1 AE = <i>d</i> / (<i>a</i><sub>Mars</sub> − 1), met jouw <i>a</i><sub>Mars</sub> = <span class="you">${fmt(S.res.aM||0,4)} AE</span>.${DR.opp()}</li></ol>`,
 lea:()=>`<ol><li>Alle Cepheïden in de Kleine Magelhaense Wolk staan ongeveer even ver weg. Een twee keer zo grote intensiteit <i>I</i> betekent dus ook een twee keer zo grote lichtkracht <i>P</i>.</li>
 <li>Beide assen zijn logaritmisch. Een verband <i>P</i> ∝ <i>T</i><sup>k</sup> wordt dan een rechte lijn.</li>
 <li>Sleep de twee handvatten zo dat de lijn zo goed mogelijk door de punten loopt. Zet ze bij een periode die 10× zo groot is, bijvoorbeeld bij 2 en 20 dagen.</li>
@@ -703,19 +704,17 @@ hub:()=>`<ol><li>Zoek de Andromedanevel in de zoeker en richt de telescoop.</li>
 <li>Bepaal de periode <i>T</i> en de gemiddelde intensiteit <i>I</i>.</li>
 <li>Lichtkracht met de relatie van Leavitt en jouw ijking: <i>P</i> = <i>P</i><sub>δ Cep</sub> · (<i>T</i> / <i>T</i><sub>δ Cep</sub>)<sup>k</sup>, met <i>k</i> = log(factor).<br>Jouw waarden: <i>P</i><sub>δ Cep</sub> = <span class="you">${fmt(S.res.Lref||0,3)} W</span>, <i>T</i><sub>δ Cep</sub> = <span class="you">${fmt(S.res.Pdc||PDC,4)} d</span>, factor = <span class="you">${fmt(S.res.f10||0,3)}</span>, dus <i>k</i> = <span class="you">${fmt(Math.log10(S.res.f10||10),3)}</span>.</li>
 <li><i>d</i> = √(<i>P</i> / (4π<i>I</i>)) in meter. Omrekenen: 1 lichtjaar = 9,461·10¹⁵ m.${DR.kwad()}</li></ol>`,
-ven:()=>`<ol><li>Speel de overgang af en noteer per plek twee tijdstippen: contact II (Venus komt helemaal los van de rand, op weg naar binnen) en contact III (Venus raakt de rand weer, op weg naar buiten). Kijk in de vergroting naar het moment dat het zwarte bruggetje knapt of verschijnt.</li>
-<li>Duur <i>t</i> = contact III − contact II. Venus schuift met 240″ per uur over de zon, dus de koorde is <i>L</i> = 240″/h · <i>t</i>.</li>
-<li>Het middelpunt van Venus loopt binnen een cirkel met straal <i>R</i> = 919″. Met Pythagoras: afstand van de koorde tot het midden van de zon <i>y</i> = √(<i>R</i>² − (<i>L</i>/2)²).${DR.koorde()}</li>
-<li>Δ = <i>y</i><sub>Vardø</sub> − <i>y</i><sub>Tahiti</sub>. Hoe groter de afstand tussen de waarnemers, hoe groter Δ.</li>
+ven:()=>`<ol><li>Noteer per plek contact II (Venus komt los van de rand, naar binnen) en contact III (Venus raakt de rand weer, naar buiten). Let op het moment dat het zwarte bruggetje knapt of verschijnt.</li>
+<li>Duur <i>t</i> = contact III − contact II. Venus schuift 240″ per uur, dus de koorde is <i>L</i> = 240″/h · <i>t</i>.</li>
+<li>Met Pythagoras: <i>y</i> = √(<i>R</i>² − (<i>L</i>/2)²), met <i>R</i> = 919″.${DR.koorde()}</li>
+<li>Δ = <i>y</i><sub>Vardø</sub> − <i>y</i><sub>Tahiti</sub>.</li>
 <li>Basislijn: Vardø (70,4° N) en Tahiti (17,5° Z) liggen 87,9° uit elkaar, dus <i>b</i> = 2<i>R</i><sub>aarde</sub>·sin(43,95°), met jouw <i>R</i><sub>aarde</sub> = <span class="you">${fmt(S.res.R||0,4)} km</span>.</li>
-<li><b>Waar komt 2,61 vandaan?</b> De kijklijnen van beide waarnemers kruisen bij Venus (linker schets). De driehoeken aan weerszijden van Venus zijn gelijkvormig: A′B′ / AB = 0,723 / 0,277 = 2,61. Op de zon schuift het beeld van Venus dus 2,61·<i>b</i> op. Gezien vanaf de aarde, op 1 AE van de zon, is dat de hoek Δ = 2,61·<i>b</i> / AE (Δ in radialen). Dus <b>1 AE = 2,61·<i>b</i> / Δ</b>.</li></ol>
-<p class="info">In dit spel staat de lijn Vardø–Tahiti loodrecht op de baan van Venus over de zon.</p>`,
-rad:()=>`<ol><li>Eén echo is veel zwakker dan de ruis van de ontvanger. Zend daarom veel pulsen: het spel telt de signalen op en laat het gemiddelde zien. De echo komt elke keer op hetzelfde moment terug, de ruis is elke keer anders. Daardoor middelt de ruis weg: bij <i>N</i> pulsen wordt hij √<i>N</i> keer kleiner.${DR.ruis()}</li>
-<li>Zoom in en zet de cursor op het begin van de echo: dat is de looptijd <i>t</i>.</li>
+<li><b>1 AE = 2,61·<i>b</i> / Δ</b> (Δ in radialen). De factor 2,61 = 0,723 / 0,277 komt uit de gelijkvormige driehoeken in de linker schets.</li></ol>`,
+rad:()=>`<ol><li>Eén echo verdwijnt in de ruis. Tel daarom veel pulsen op: bij <i>N</i> pulsen wordt de ruis √<i>N</i> keer kleiner.${DR.ruis()}</li>
+<li>Zet de cursor op het begin van de echo: dat is de looptijd <i>t</i>.</li>
 <li>De puls gaat heen en terug: <i>d</i> = <i>c</i>·<i>t</i>/2, met <i>c</i> = 2,998·10⁵ km/s.</li>
-<li>Venus staat op dat moment precies tussen de aarde en de zon. Venus draait in 224,7 dagen om de zon. Met de derde wet van Kepler vind je de baanstraal van Venus in AE.</li>
-<li>Afstand aarde–Venus = (1 − <i>a</i><sub>Venus</sub>) AE. Dus 1 AE = <i>d</i> / (1 − <i>a</i><sub>Venus</sub>).${DR.radopp()}</li>
-<li><b>Herijk je ladder.</b> Elke afstand buiten het zonnestelsel volgt uit een parallax, en is dus evenredig met de AE. Herijkfactor = AE<sub>radar</sub> / AE<sub>tijdperk II</sub>, met jouw AE uit tijdperk II = <span class="you">${fmt(S.res.AU||0,4)} km</span>.</li>
+<li>Bereken <i>a</i><sub>Venus</sub> met de derde wet van Kepler (omlooptijd 224,7 dagen). Venus staat tussen de aarde en de zon, dus 1 AE = <i>d</i> / (1 − <i>a</i><sub>Venus</sub>).${DR.radopp()}</li>
+<li><b>Herijk je ladder.</b> Alle afstanden buiten het zonnestelsel zijn evenredig met de AE. Herijkfactor = AE<sub>radar</sub> / AE<sub>tijdperk II</sub>, met jouw AE uit tijdperk II = <span class="you">${fmt(S.res.AU||0,4)} km</span>.</li>
 <li>Herijkte afstand Andromeda = herijkfactor × jouw afstand uit tijdperk IV (<span class="you">${fmt(S.res.M31||0,4)} lj</span>).</li></ol>`,
 sn:()=>`<ol><li>Kies eerst de ijk-supernova in M101 en meet elke nacht. Zoek de grootste intensiteit <i>I</i><sub>max</sub> (neem bij ruis het gemiddelde van de metingen rond de top).${DR.snlc()}</li>
 <li>De afstand tot M101 ken je via de Cepheïden. Met jouw ijking uit tijdperk IV${S.res.M31h?', herijkt met de radar-AE,':''} is dat <span class="you">${fmt(dCal()/1e6,4)} miljoen lichtjaar</span>.</li>
@@ -732,21 +731,18 @@ lum:()=>`<ol><li>Kies een ster. Draai aan de fotometer tot de twee helften van h
 <li>Lichtkracht: <i>P</i> = 4π<i>d</i>²<i>I</i>, met <i>d</i> in meter (1 lj = 9,461·10¹⁵ m).${DR.kwad()}</li>
 <li>Deel door de lichtkracht van de zon, <i>P</i><sub>zon</sub> = 3,828·10²⁶ W.</li>
 <li>Denkvraag: wat betekent je uitkomst voor het idee om afstanden te schatten door aan te nemen dat elke ster net zo helder is als de zon?</li></ol>`,
-hya:()=>`<p><b>Deel A · één ster</b> (zo deed Walter Adams het in 1914)</p><ol>
-<li>De grijze en oranje punten zijn sterren waarvan de afstand bekend is uit parallaxen. De oranje punten heb jij zelf gemeten. De meeste liggen op een band: de hoofdreeks.</li>
-<li>Kies een ster uit de Hyaden. Je kent haar effectieve temperatuur <i>T</i><sub>eff</sub> en haar intensiteit <i>I</i> aan de hemel. Reken log(<i>T</i><sub>eff</sub>) uit.</li>
-<li>Neem aan dat het een hoofdreeksster is. Lees in het diagram log(<i>P</i>/<i>P</i><sub>zon</sub>) af van de hoofdreeks bij die log(<i>T</i><sub>eff</sub>). Let op: de temperatuur loopt van rechts naar links op.${DR.hrlees()}</li>
-<li>Reken om: <i>P</i> = 10<sup>log(<i>P</i>/<i>P</i><sub>zon</sub>)</sup> × <i>P</i><sub>zon</sub>, met <i>P</i><sub>zon</sub> = 3,83·10²⁶ W. Gebruik dan de kwadratenwet: <i>I</i> = <i>P</i> / (4π<i>d</i>²), dus <i>d</i> = √(<i>P</i> / 4π<i>I</i>). Reken om naar lichtjaar (1 lj = 9,46·10¹⁵ m).${DR.kwad()}</li></ol>
-<p><b>Deel B · de hele sterrenhoop</b> (hoofdreeks passen)</p><ol>
-<li>Van de Hyaden ken je de intensiteit en de kleur. Om ze in het diagram te zetten moet je een afstand aannemen: <i>P</i> = 4π<i>d</i>²<i>I</i>.</li>
-<li>Schuif de afstand tot de blauwe punten van de Hyaden precies op de hoofdreeks van de nabije sterren vallen. Dat is de afstand van de sterrenhoop.</li>
-<li>Kijk naar het midden van de hoofdreeks. Een paar sterren liggen erboven: dat zijn reuzen. Had jij in deel A toevallig zo'n ster gekozen?</li>
-<li>Vergelijk deel A en deel B. Met één ster ben je ongeveer ± 40% onzeker (de hoofdreeks is breed en aflezen op een log-schaal is lastig). Met tientallen sterren tegelijk middel je dat grotendeels weg.</li></ol>`,
-bes:()=>`<ol><li>Terwijl de aarde om de zon draait, zie je een nabije ster steeds vanuit een iets andere richting. Tegen de verre achtergrondsterren beschrijft hij in een jaar een piepklein ellipsje.</li>
-<li>Meet op opnames verspreid over het jaar de afstand tussen 61 Cyg A en vergelijkingsster <b>a</b>. Ster a staat heel ver weg en ligt in de richting waarin 61 Cyg heen en weer schuift.</li>
-<li>Meet elke opname een paar keer: de grafiek tekent per opname het gemiddelde als open rondje. Door ruis wordt het verschil tussen losse uitschieters te groot, dus kijk naar de gemiddelden.</li>
-<li>De parallaxhoek <i>p</i> is de helft van het verschil tussen de grootste en de kleinste (gemiddelde) afstand.${DR.besg()}</li>
-<li>Gebruik <i>d</i> = 1 AE / <i>p</i>, met <i>p</i> in radialen (1 rad = 206.265″). Gebruik jouw AE = <span class="you">${fmt(AUkm(),4)} km</span> en 1 lichtjaar = 9,461·10¹² km.</li>
+hya:()=>`<p><b>Deel A · één ster</b></p><ol>
+<li>Kies een ster uit de Hyaden en reken log(<i>T</i><sub>eff</sub>) uit.</li>
+<li>Neem aan dat het een hoofdreeksster is. Lees bij die log(<i>T</i><sub>eff</sub>) op de hoofdreeks log(<i>P</i>/<i>P</i><sub>zon</sub>) af. Heet staat links.${DR.hrlees()}</li>
+<li><i>P</i> = 10<sup>log(<i>P</i>/<i>P</i><sub>zon</sub>)</sup> × <i>P</i><sub>zon</sub>, met <i>P</i><sub>zon</sub> = 3,83·10²⁶ W. Dan is <i>d</i> = √(<i>P</i> / 4π<i>I</i>). Reken om naar lichtjaar (1 lj = 9,46·10¹⁵ m).${DR.kwad()}</li></ol>
+<p><b>Deel B · de hele sterrenhoop</b></p><ol>
+<li>Kies een afstand: het spel zet de Hyaden dan met <i>P</i> = 4π<i>d</i>²<i>I</i> in het diagram. Schuif tot de blauwe punten op de hoofdreeks van de nabije sterren vallen. Dat is de afstand van de sterrenhoop.</li>
+<li>Een paar Hyaden liggen boven de hoofdreeks: dat zijn reuzen. Had jij in deel A zo'n ster gekozen?</li>
+<li>Met één ster ben je ongeveer ± 40% onzeker. Met tientallen sterren tegelijk middel je dat grotendeels weg.</li></ol>`,
+bes:()=>`<ol><li>Meet op opnames verspreid over het jaar de afstand tussen 61 Cyg A en de verre ster <b>a</b>.</li>
+<li>Meet elke opname een paar keer en kijk naar de gemiddelden: de open rondjes in de grafiek.</li>
+<li>De parallaxhoek <i>p</i> is de helft van het verschil tussen de grootste en de kleinste gemiddelde afstand.${DR.besg()}</li>
+<li><i>d</i> = 1 AE / <i>p</i>, met <i>p</i> in radialen (1 rad = 206.265″). Jouw AE = <span class="you">${fmt(AUkm(),4)} km</span>; 1 lichtjaar = 9,461·10¹² km.</li>
 <li>Denkvraag: waarom verandert de afstand tussen 61 Cyg A en B niet?</li></ol>`};
 
 const HIST={
@@ -771,8 +767,10 @@ function cmpTable(rows){if(!S.final)return'';return`<div class="scroll"><table><
 let cleanups=[];
 function stopAll(){for(const f of cleanups)try{f()}catch(e){}cleanups=[]}
 function go(scr){stopAll();S.screen=scr;save();render();window.scrollTo(0,0)}
+function teacherLevel(){const m=document.createElement('div');m.className='modal-bg';m.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="tlt" style="max-width:340px"><h3 id="tlt" style="margin:0 0 10px">Niveau wisselen</h3><div style="display:grid;gap:6px">${LEVELS.map(l=>`<button class="btn${l.n===S.level?' pri':''}" data-tl="${l.n}" style="justify-content:flex-start;text-align:left">${'★'.repeat(l.n)} ${l.t}</button>`).join('')}</div><div class="ctrl" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-mcancel>Sluiten</button></div></div>`;document.body.appendChild(m);
+ m.addEventListener('click',e=>{const b=e.target.closest('[data-tl]');if(b){S.level=+b.dataset.tl;save();m.remove();toast('Je speelt nu op niveau '+'★'.repeat(S.level));rerender();return}if(e.target===m||e.target.closest('[data-mcancel]'))m.remove()});m.addEventListener('keydown',e=>{if(e.key==='Escape')m.remove()});m.querySelector('[data-tl]').focus()}
 function rerender(){const y=window.scrollY;stopAll();render();window.scrollTo(0,y)}
-function render(){$('#cr').textContent=S.credits;$('#lvlb').textContent=S.level?'Niveau '+'★'.repeat(S.level):'';document.querySelector('.top nav').hidden=!S.level;$('#swb').hidden=!S.level;document.querySelector('.cred').hidden=!S.level;
+function render(){$('#cr').textContent=S.credits;$('#lvlb').textContent=S.level?'Niveau '+'★'.repeat(S.level)+(S.teacher?' ▾':''):'';{const lb=$('#lvlb');lb.style.cursor=S.teacher?'pointer':'';lb.title=S.teacher?'Docent: klik om van niveau te wisselen':'';lb.tabIndex=S.teacher?0:-1;lb.onclick=S.teacher?teacherLevel:null;lb.onkeydown=S.teacher?(e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();teacherLevel()}}):null}document.querySelector('.top nav').hidden=!S.level;$('#swb').hidden=!S.level;document.querySelector('.cred').hidden=!S.level;
   if(!S.level){$('#app').innerHTML=startPage();return}
   document.querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===S.screen)));
   const app=$('#app');const lv=LV.find(l=>'lv:'+l.id===S.screen);
@@ -806,10 +804,25 @@ function howBody(){return`<div class="how-cards">${HWS.map(([ic,t,d])=>`<div cla
 function docentHTML(){return`<details class="how" id="docent" style="margin-top:28px;text-align:left"><summary>Voor de docent</summary><p>Met de docentcode opent alles, krijg je 500 credits en zie je de antwoorden die horen bij de waarnemingen in déze browser. Elke browser heeft een eigen ‘wereld’, dus de antwoorden van leerlingen verschillen.</p>
  <div class="ctrl"><input type="text" id="tcode" aria-label="Docentcode" placeholder="code"><button class="btn" data-code>Toepassen</button></div>
  ${S.teacher?(S.final?'<div class="ctrl"><button class="btn" data-unfinal>Eindrapport weer openzetten (deze browser)</button></div>':'')+answerTable():''}</details>`}
-function introPage(){return`<section class="start">${introTop()}</section><section class="start"><h2>Zo werkt het</h2>${howBody()}<div class="ctrl c"><button class="btn pri big" data-go="home">Naar de levels →</button></div>${docentHTML()}</section>`}
+function overHTML(){return`<details class="how" id="over" style="margin-top:16px;text-align:left"><summary>Over deze app</summary>
+ <p><b>Maker.</b> Parsec is gemaakt door Gijs Koetsenruijter, natuurkundedocent. Gemaakt met hulp van Claude.</p>
+ <p><b>Contact.</b> Feedback of een fout gevonden? Mail naar <a href="mailto:g.a.koetsenruijter@rvec.nl">g.a.koetsenruijter@rvec.nl</a>.</p>
+ <p><b>Verantwoording.</b> Alle waarnemingen in het spel zijn gesimuleerd. Ze volgen de methodes die astronomen echt gebruikten, maar de getallen zijn soms vereenvoudigd. Elke speler krijgt een eigen universum: de waarden wijken een beetje af van de echte, zodat iedereen met eigen getallen rekent. De sterrenhemel in de zoeker bevat echte sterren tot ongeveer magnitude 6.</p>
+ <p><b>Bronnen</b></p><ul>
+ <li>Sterrenhemel: Olaf Frohn, <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener"><i>d3-celestial</i></a> (BSD-3-licentie).</li>
+ <li>Bessel, F.W. (1838). <a href="https://zenodo.org/records/1424605" target="_blank" rel="noopener">Bestimmung der Entfernung des 61sten Sterns des Schwans</a>. <i>Astronomische Nachrichten</i> 16, 65–96.</li>
+ <li>Leavitt, H.S. &amp; Pickering, E.C. (1912). <a href="https://ui.adsabs.harvard.edu/abs/1912HarCi.173....1L/abstract" target="_blank" rel="noopener">Periods of 25 variable stars in the Small Magellanic Cloud</a>. <i>Harvard College Observatory Circular</i> 173.</li>
+ <li>Hertzsprung, E. (1913). <a href="https://ui.adsabs.harvard.edu/abs/1913AN....196..201H/abstract" target="_blank" rel="noopener">Über die räumliche Verteilung der Veränderlichen vom δ Cephei-Typus</a>. <i>Astronomische Nachrichten</i> 196, 201.</li>
+ <li>Hubble, E. (1929). <a href="https://doi.org/10.1073/pnas.15.3.168" target="_blank" rel="noopener">A relation between distance and radial velocity among extra-galactic nebulae</a>. <i>PNAS</i> 15, 168–173.</li>
+ <li>IAU (2012). <a href="https://iauarchive.eso.org/static/resolutions/IAU2012_English.pdf" target="_blank" rel="noopener">Resolutie B2</a>: de astronomische eenheid is precies 149.597.870.700 m.</li>
+ <li>Benedict, G.F. e.a. (2002). <a href="https://doi.org/10.1086/342014" target="_blank" rel="noopener">Astrometry with the Hubble Space Telescope: a parallax of the fundamental distance calibrator δ Cephei</a>. <i>Astronomical Journal</i> 124, 1695–1705.</li>
+ <li>Gaia Collaboration (2018). <a href="https://doi.org/10.1051/0004-6361/201832843" target="_blank" rel="noopener">Gaia Data Release 2: Observational Hertzsprung-Russell diagrams</a>. <i>Astronomy &amp; Astrophysics</i> 616, A10.</li>
+ <li>Riess, A.G. e.a. (2022). <a href="https://doi.org/10.3847/2041-8213/ac5c5b" target="_blank" rel="noopener">A comprehensive measurement of the local value of the Hubble constant</a>. <i>Astrophysical Journal Letters</i> 934, L7.</li>
+ <li>Planck Collaboration (2020). <a href="https://doi.org/10.1051/0004-6361/201833910" target="_blank" rel="noopener">Planck 2018 results VI: Cosmological parameters</a>. <i>Astronomy &amp; Astrophysics</i> 641, A6.</li></ul></details>`}
+function introPage(){return`<section class="start">${introTop()}</section><section class="start"><h2>Zo werkt het</h2>${howBody()}<div class="ctrl c"><button class="btn pri big" data-go="home">Naar de levels →</button></div>${docentHTML()}${overHTML()}</section>`}
 function startPage(){return startStep===0?`<section class="start">${introTop()}
- <div class="ctrl c"><button class="btn pri big" data-startgo="1">Zo werkt het →</button></div></section>`:startStep===1?`<section class="start"><h1>Zo werkt het</h1>${howBody()}
- <div class="ctrl c"><button class="btn" data-startgo="0">← Terug</button><button class="btn pri big" data-startgo="2">Beginnen →</button></div><p class="info" style="margin-top:22px">Docent? Bekijk alle levels met de docentcode.</p>${docentHTML()}</section>`:`<section class="start"><p class="yr" style="margin-bottom:6px">Jouw naam als astronoom</p><p class="aname">${astroName()}</p><p class="info" style="margin-top:0">Deze naam hoort bij jouw eigen universum en staat ook op je eindrapport. <button class="linkbtn" data-nameinfo>Op wie is mijn naam gebaseerd?</button></p><h1 style="margin-top:28px">Kies je niveau</h1><p class="lead">Je speelt het hele spel op dit niveau. Wil je later wisselen, dan begin je helemaal opnieuw.</p>
+ <div class="ctrl c"><button class="btn pri big" data-startgo="1">Zo werkt het →</button></div><p class="info" style="text-align:center;margin-top:14px"><button class="linkbtn" data-over>Over deze app</button></p></section>`:startStep===1?`<section class="start"><h1>Zo werkt het</h1>${howBody()}
+ <div class="ctrl c"><button class="btn" data-startgo="0">← Terug</button><button class="btn pri big" data-startgo="2">Beginnen →</button></div><p class="info" style="margin-top:22px">Docent? Bekijk alle levels met de docentcode.</p>${docentHTML()}${overHTML()}</section>`:`<section class="start"><p class="yr" style="margin-bottom:6px">Jouw naam als astronoom</p><p class="aname">${astroName()}</p><p class="info" style="margin-top:0">Deze naam hoort bij jouw eigen universum en staat ook op je eindrapport. <button class="linkbtn" data-nameinfo>Op wie is mijn naam gebaseerd?</button></p><h1 style="margin-top:28px">Kies je niveau</h1><p class="lead">Je speelt het hele spel op dit niveau. Wil je later wisselen, dan begin je helemaal opnieuw.</p>
  <div class="lvl-cards">${LEVELS.map(l=>`<button class="card" data-level="${l.n}"><span class="stars" style="font-size:20px">${'★'.repeat(l.n)}</span><b>${l.t}</b><small style="color:var(--ink);font-size:15px">${l.d}</small></button>`).join('')}</div>
  <div class="ctrl c"><button class="btn" data-startgo="1">← Terug naar de uitleg</button></div></section>`}
 
@@ -840,7 +853,7 @@ function miniLadder(){const CY=146,H=x=>8+(x-24)/(512-24)*104,top=x=>CY-H(x),bot
 
 function levelPage(lv){
   return`<button class="btn" data-go="home">← Overzicht</button>
-  <header style="margin-top:14px"><p class="yr">Tijdperk ${roman(lv.era)} · ${lv.when}</p><h1>${lv.title}</h1><p class="lead">${lv.story}</p></header>
+  <header style="margin-top:14px"><p class="yr">${lv.when} · tijdperk ${roman(lv.era)}</p><h1>${lv.title}</h1><p class="lead">${lv.story}</p></header>
   ${gearBox(lv)}${echtHTML(lv)}<div class="panel">${OBS[lv.id]()}</div>
   <div class="panel"><h2>Bereken</h2>
    <details class="how"><summary>Hoe werkt dit? Stappenplan</summary><div class="sketch">${FIG[lv.id]()}</div>${HOW[lv.id]()}</details>
@@ -1023,13 +1036,13 @@ function mapSVG(R){const r=S.res,k=380/R,L=Math.log10(R),A=r.AU||AU,YOU='#ff8f5e
  if(r.M31!=null){const m=gal(121.2,-21.6,r.M31*LJ),o=vis(1.2e5*LJ,1e99);ell(m,1.1e5*LJ,.32,2.5,'#e8dcc8',o*.75,-38);line(SUN,m,vis(1.2e5*LJ,2e8*LJ));text(m,0,-14,'Andromeda: '+fmt(r.M31/1e6,3)+' miljoen lj',vis(1.2e5*LJ,4e7*LJ),{a:'middle',c:YOU});
   const p33=gal(133.6,-31.3,2.73e6*LJ);ell(p33,3e4*LJ,.6,2,GREY,vis(3e4*LJ,1e99)*.8,20);text(p33,8,-6,'M33',vis(1.5e5*LJ,2e7*LJ),{c:GREY,s:12});
   [['Grote Magelhaense Wolk',280.5,-32.9,1.63e5,7000],['Kleine Magelhaense Wolk',302.8,-44.3,2.0e5,3500]].forEach(([n,l,b,d,s],i)=>{const p=gal(l,b,d*LJ),pl=[p[0],p[1],0],o=vis(3e4*LJ,1e99);
-   line(pl,p,vis(3e4*LJ,3e6*LJ)*.8,GREY,'3 4');ell(p,s*LJ,.7,2,GREY,o*.8);text(p,10,i?16:-6,n,vis(3e4*LJ,6e5*LJ),{c:GREY,s:12})})}
+   ell(p,s*LJ,.7,2,GREY,o*.8);text(p,10,i?16:-6,n,vis(3e4*LJ,6e5*LJ),{c:GREY,s:12})})}
  if(r.ddc!=null){const p=gal(105.2,.5,r.ddc*LJ),o=vis(100*LJ,4e5*LJ);line(SUN,p,o);disc(p,0,4,YOU,o);text(p,8,-8,'δ Cephei: '+fmt(r.ddc,3)+' lj',vis(100*LJ,1.5e4*LJ),{c:YOU})}
  /* buurt van de zon */
  if(r.d61!=null){const q=mulberry(S.seed^0x57a);for(let j=0;j<8;j++){const Ly=10**(1+.5*j),Lk=Ly*LJ,o=vis(Lk/3.5,Lk*1.1),H=Math.min(Ly,600);for(let i=0;i<170;i++){let u,v;do{u=q()*2-1;v=q()*2-1}while(u*u+v*v>1);const w=(q()*2-1),sz=.8+q()*1.1,op=.55+q()*.45;if(o<=.01)continue;if(Ly<=600&&u*u+v*v+w*w>1)continue;const p=[u*Lk,v*Lk,w*H*LJ];if(Math.hypot(p[0],p[1],p[2])<3.5*LJ)continue;const[x,y]=P(p);if(inV(x,y,2))g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${sz.toFixed(1)}" fill="#c9d3ea" opacity="${(o*op).toFixed(2)}"/>`}}}
  if(r.d61!=null){[['α Centauri',4.37,150],['ster van Barnard',5.96,105],['Sirius',8.6,245],['ε Eridani',10.5,282],['Procyon',11.5,312],['τ Ceti',11.9,340],['Altair',16.7,70],['Wega',25,95]].forEach(([n,d,a])=>{const p=ang(d*LJ,a);disc(p,0,2.5,'#cfd8ea',vis(.3*LJ,3e4*LJ));text(p,6,-5,n,vis(1.2*LJ,160*LJ),{c:GREY,s:12})});
   const p=gal(82.3,-5.8,r.d61*LJ),o=vis(.5*LJ,5e3*LJ);line(SUN,p,vis(.5*LJ,800*LJ));disc(p,0,4.5,YOU,o);text(p,8,-8,'61 Cygni: '+fmt(r.d61,3)+' lj',vis(.5*LJ,600*LJ),{c:YOU})}
- if(r.dhya!=null){const p=gal(180.1,-22.3,r.dhya*LJ),o=vis(12*LJ,3e4*LJ);line(SUN,p,vis(12*LJ,3e3*LJ));ell(p,10*LJ,1,3,'#cfd8ea',o*.6);text(p,10,14,'Hyaden: '+fmt(r.dhya,3)+' lj',vis(12*LJ,3e3*LJ),{c:YOU})}
+ if(r.dhya!=null){const p=gal(180.1,-22.3,r.dhya*LJ),o=vis(12*LJ,3e4*LJ);line(SUN,p,vis(12*LJ,3e3*LJ));{const rh=mulberry(4242);for(let k=0;k<14;k++){const q=[p[0]+(rh()-.5)*16*LJ,p[1]+(rh()-.5)*16*LJ,p[2]+(rh()-.5)*16*LJ];disc(q,0,1.4,'#cfd8ea',o*.85)}}text(p,10,14,'Hyaden: '+fmt(r.dhya,3)+' lj',vis(12*LJ,3e3*LJ),{c:YOU})}
  /* zonnestelsel */
  if(r.AU!=null){[['Venus',.7233,130,'#ffe0a8'],['Mars',r.aM||1.524,330,'#e0703a'],['Jupiter',5.20,60,'#d8b48a'],['Saturnus',9.54,280,'#e6d29a']].forEach(([n,a,gg,c],i)=>{const p=ang(a*A,gg),hi=i<2?60:400;ring(SUN,a*A,vis(1e7,hi*A));disc(p,0,3,c,vis(1e7,hi*A));text(p,7,-6,n,vis(i<2?2e7:1.5e8,(i<2?6:120)*A),{c,s:13})});
   ring(SUN,A,vis(1e7,400*A));line(SUN,E,vis(6e7,60*A));text([E[0]/2,E[1]/2],0,-10,'1 AE = '+fmt(A,3)+' km (jouw meting)',vis(6e7,6*A),{a:'end',c:YOU,s:13})}
@@ -1102,7 +1115,7 @@ ecl:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h
  <canvas id="cv" aria-label="Animatie van een maansverduistering"></canvas>
  <div class="ctrl"><button class="btn pri" id="play">▶ Afspelen</button><select id="spd" aria-label="Snelheid"><option value="2">langzaam</option><option value="6" selected>normaal</option><option value="15">snel</option></select>
  <input type="range" id="ts" aria-label="Tijd"><button class="btn" id="note">Noteer tijd</button></div>
- <div class="ctrl"><label class="tg"><input type="checkbox" id="edge">Toon de rand van de kernschaduw</label><span class="info">Klok: ${S.owned.klok?'waterklok van Ctesibius, afleesbaar op 1 minuut':'eenvoudige waterklok, afleesbaar op 10 minuten'}.</span></div>
+ <div class="ctrl"><span class="info">Klok: ${S.owned.klok?'waterklok van Ctesibius, afleesbaar op 1 minuut':'eenvoudige waterklok, afleesbaar op 10 minuten'}.</span></div>
  <div class="ctrl"><span class="info">Notities:</span><div class="chips" id="notes"></div></div>
  <div class="ctrl"><b>Rekenhulp</b>${['T1','T2','T3','T4'].map(k=>`<label class="tg" style="color:var(--ink)">${k}<input type="text" id="h${k}" placeholder="uu:mm" style="width:6.5em" autocomplete="off"></label>`).join('')}</div><p id="tdiff" class="you"></p>`,
 dio:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Door de dioptra</h2><output class="big" id="Lout">L = –</output></div>
@@ -1115,7 +1128,7 @@ kep:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h
  <canvas id="cv" aria-label="Strook van de dierenriem met de stand van de zon en Mars"></canvas>
  <div class="ctrl"><button class="btn pri" id="play">▶ Afspelen</button><select id="spd" aria-label="Snelheid"><option value="25">langzaam</option><option value="80" selected>normaal</option><option value="200">snel</option></select>
  <input type="range" id="ts" aria-label="Tijd in dagen"><button class="btn" id="dm" aria-label="Een dag terug">−1 d</button><button class="btn" id="dp" aria-label="Een dag verder">+1 d</button><button class="btn" id="note">Noteer dag</button></div>
- <div class="ctrl"><output class="big" id="elo" style="font-size:17px">–</output><label class="tg"><input type="checkbox" id="trail" checked>Spoor van Mars</label>${lvDone(LV.find(l=>l.id==='kep'))?'<label class="tg"><input type="checkbox" id="top">Bekijk van bovenaf</label>':''}</div>
+ <div class="ctrl"><output class="big" id="elo" style="font-size:17px">–</output>${lvDone(LV.find(l=>l.id==='kep'))?'<label class="tg"><input type="checkbox" id="top">Bekijk van bovenaf</label>':''}</div>
  <div class="ctrl"><span class="info">Notities:</span><div class="chips" id="notes"></div></div>`,
 cas:()=>S.owned.kijker?`<div class="ctrl" style="margin-top:0"><h2 style="margin:0">Twee kijkers, één moment</h2></div>
  <div class="pair">${['P','C'].map(k=>`<div><h3>${k==='P'?'Parijs (Cassini)':'Cayenne (Richer)'}</h3><canvas id="cv${k}" aria-label="Beeld door de kijker in ${k==='P'?'Parijs':'Cayenne'}"></canvas>
@@ -1163,12 +1176,12 @@ hya:()=>`<div class="ctrl" style="margin-top:0;justify-content:space-between"><h
  <div class="ctrl" role="tablist"><button class="btn" role="tab" id="hA">Deel A · één ster</button><button class="btn" role="tab" id="hB">Deel B · hele sterrenhoop</button></div>
  <canvas id="cv" aria-label="HR-diagram met nabije sterren en de Hyaden"></canvas>
  <div id="pA"><div class="ctrl"><label for="hstar" class="info">Kies een ster uit de Hyaden</label><select id="hstar"></select></div><p class="info" id="hinfo"></p><p class="info">Klik in het diagram op de hoofdreeks, recht boven de kleur van jouw ster, en lees de lichtkracht af. Let op: de verticale as is logaritmisch.</p></div>
- <div id="pB" hidden><div class="ctrl"><span class="info">Aangenomen afstand Hyaden</span><input type="range" id="ds" min="1.3" max="3.3" step="0.001" aria-label="Aangenomen afstand tot de Hyaden (logaritmisch)"><label class="tg"><input type="checkbox" id="hshow" checked>Toon Hyaden</label></div>
+ <div id="pB" hidden><div class="ctrl"><span class="info">Aangenomen afstand Hyaden</span><input type="range" id="ds" min="1.3" max="3.3" step="0.001" aria-label="Aangenomen afstand tot de Hyaden (logaritmisch)"></div>
  ${S.ans.dA?`<p class="info">Jouw schatting met één ster (deel A): <b class="you">${S.ans.dA} lichtjaar</b>. Komt die overeen met wat je nu vindt?</p>`:''}</div>
  <p class="info"><span style="color:#cfd8ea">●</span> nabije sterren met bekende parallax &nbsp; <span class="you">●</span> jouw eigen metingen &nbsp; <span class="refc">●</span> Hyaden</p>`,
 bes:()=>`${finderHTML('2 · Telescoop en heliometer',S.bes.aimed,'<svg viewBox="0 0 230 165" style="width:230px;height:auto;float:right;margin:0 0 8px 14px;background:#060a14;border-radius:10px" role="img" aria-label="Vorm van het sterrenbeeld Zwaan (Cygnus): een kruis met Deneb bovenaan en 61 Cygni links van de vleugel"><g stroke="#7cc4ff" stroke-opacity=".6"><line x1="95.4" y1="36.3" x2="117.4" y2="66.4"/><line x1="117.4" y1="66.4" x2="176.6" y2="140.2"/><line x1="160.3" y1="37.2" x2="117.4" y2="66.4"/><line x1="117.4" y1="66.4" x2="89.9" y2="104.2"/><line x1="89.9" y1="104.2" x2="59.2" y2="126.6"/></g><g fill="#f4f6ff"><circle cx="95.4" cy="36.3" r="4.5"/><circle cx="117.4" cy="66.4" r="3.6"/><circle cx="176.6" cy="140.2" r="3"/><circle cx="160.3" cy="37.2" r="3"/><circle cx="89.9" cy="104.2" r="3.2"/><circle cx="59.2" cy="126.6" r="2.8"/><circle cx="66.1" cy="75.5" r="1.8"/></g><circle cx="66.1" cy="75.5" r="8" fill="none" stroke="#ff8f5e" stroke-width="1.5"/><g font-size="12" fill="#e8ecf4"><text x="72" y="26">Deneb</text><text x="160" y="158">Albireo</text><text x="8" y="66" fill="#ff8f5e">61 Cygni</text><text x="8" y="16" fill="#9cadc9">Cygnus</text></g></svg>61 Cygni staat in het sterrenbeeld Zwaan (Cygnus). De Zwaan lijkt op een groot kruis, met de heldere ster Deneb bovenaan (zie het kaartje). Zoek die vorm aan de hemel. De zoeker staat nu op Wega: de Zwaan staat daar niet ver vandaan.')}
  <div id="pT" hidden><canvas id="pcv" aria-label="Fotografische opname rond 61 Cygni. Klik twee sterren aan om hun afstand te meten."></canvas>
-   <div class="ctrl"><label class="tg"><input type="checkbox" id="blink">Blinken met</label><select id="cmp" aria-label="Vergelijkingsplaat"></select><label class="tg"><input type="checkbox" id="exag">Verschuiving 400× overdreven</label></div>
+   <div class="ctrl"><label class="tg"><input type="checkbox" id="blink">Blinken met</label><select id="cmp" aria-label="Vergelijkingsplaat"></select><span class="info">Let op: in het beeld is de verschuiving van 61 Cygni 400× overdreven. Je metingen zijn wel echt.</span></div>
   <div class="two"><div><h3>Opname maken</h3><div class="ctrl" style="margin-top:0"><select id="pd" aria-label="Dag"><option value="1">1</option><option value="15">15</option></select><select id="pm" aria-label="Maand en jaar">${[7,8,9,10,11,0,1,2,3,4,5,6].map(i=>`<option value="${i}">${MON[i]} ${i>=7?1837:1838}</option>`).join('')}</select><button class="btn pri" id="shot">Maak opname</button></div>
    <p class="info">Opnames:</p><div class="chips" id="plates"></div></div>
    <div><h3>Meten</h3><p class="info" id="minfo">Klik op twee sterren op de opname om hun onderlinge afstand te meten. Ruis per meting: ±${S.owned.helio?'0,025″ (heliometer)':'0,10″ (draadmicrometer)'}.</p>
@@ -1180,8 +1193,8 @@ bes:()=>`${finderHTML('2 · Telescoop en heliometer',S.bes.aimed,'<svg viewBox="
 const MON=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 
 /* ---------- zoeker (echte sterrenhemel), gedeeld door Bessel en Hubble ---------- */
-function finderHTML(tab2,aimed,hint){return`<div class="tabs" role="tablist"><button class="tab" role="tab" id="tF" aria-selected="true">1 · Zoeker</button><button class="tab" role="tab" id="tT" ${aimed?'':'disabled'} aria-selected="false">${tab2}</button></div>
- <div id="pF"><canvas id="fcv" aria-label="Sterrenkaart. Sleep om de hemel te verschuiven, klik op een ster voor informatie."></canvas>
+function finderHTML(tab2,aimed,hint){return`<div class="tabs" role="tablist" hidden><button class="tab" role="tab" id="tF" aria-selected="true">1 · Zoeker</button><button class="tab" role="tab" id="tT" ${aimed?'':'disabled'} aria-selected="false">${tab2}</button></div>
+ <div id="pF" hidden><canvas id="fcv" aria-label="Sterrenkaart. Sleep om de hemel te verschuiven, klik op een ster voor informatie."></canvas>
   <div class="ctrl"><output class="big" id="fpos" style="font-size:17px">–</output><span class="info" id="finfo">Klik op een ster om te zien welke het is.</span></div>
   <div class="ctrl"><span class="info">Ga naar</span><input type="text" id="gra" aria-label="Rechte klimming in uren en minuten" placeholder="RA, bv. 21 07" style="width:9em"><input type="text" id="gde" aria-label="Declinatie in graden" placeholder="Dec, bv. 38,7" style="width:8em"><button class="btn" id="go">Ga</button>
   <label class="tg"><input type="checkbox" id="cl" checked>Sterrenbeelden</label><button class="btn pri" id="aim">Richt de telescoop</button></div>
@@ -1279,12 +1292,12 @@ ecl(){const cv=$('#cv'),c=setupCanvas(cv,760,340);const t1=W.t1,t21=W.t21,t4=t1+
   const x=cx-(tm-tc)*vpx;drawMoon(c,x,cy,rm);c.save();c.beginPath();c.arc(x,cy,rm,0,7);c.clip();
   c.fillStyle='rgba(5,6,16,.2)';c.beginPath();c.arc(cx,cy,rp,0,7);c.fill();
   const g=c.createRadialGradient(cx,cy,0,cx,cy,ru+1.5);g.addColorStop(0,'rgba(62,20,9,.9)');g.addColorStop((ru-1.5)/(ru+1.5),'rgba(62,20,9,.9)');g.addColorStop(1,'rgba(62,20,9,0)');c.fillStyle=g;c.beginPath();c.arc(cx,cy,ru+1.5,0,7);c.fill();c.restore();
-  if($('#edge').checked){c.strokeStyle='rgba(124,196,255,.55)';c.setLineDash([5,5]);c.beginPath();c.arc(cx,cy,ru,0,7);c.stroke();c.setLineDash([])}
+  {c.strokeStyle='rgba(124,196,255,.55)';c.setLineDash([5,5]);c.beginPath();c.arc(cx,cy,ru,0,7);c.stroke();c.setLineDash([])}
   $('#clk').textContent=clock(tm);ts.value=tm}
  function loop(t){if(!play)return;if(last)tm+=(t-last)/1000*(+$('#spd').value);last=t;if(tm>=tmax){tm=tmax;stop()}draw();raf=requestAnimationFrame(loop)}
  function stop(){play=false;last=0;$('#play').textContent='▶ Afspelen'}
  $('#play').onclick=()=>{if(play){stop();return}if(tm>=tmax)tm=tmin;play=true;$('#play').textContent='❚❚ Pauze';raf=requestAnimationFrame(loop)};
- ts.oninput=()=>{tm=+ts.value;draw()};$('#edge').onchange=draw;
+ ts.oninput=()=>{tm=+ts.value;draw()};
  S.eclT=S.eclT||{};S.notes=S.notes.slice(0,4);
  const notes=()=>{$('#notes').innerHTML=S.notes.length?S.notes.map((n,i)=>`<button class="chip" data-del="${i}" aria-label="Verwijder T${i+1} = ${n}">T${i+1} = ${n} ×</button>`).join(''):'<span class="info">nog geen: noteer achtereenvolgens T1, T2, T3 en T4</span>';
   $('#note').textContent=S.notes.length<4?'Noteer T'+(S.notes.length+1):'Alle vier genoteerd'};
@@ -1330,7 +1343,7 @@ kep(){const cv=$('#cv'),c=setupCanvas(cv,760,380),TE=365.25,TM=686.98,AM=1.5237,
   for(let l=0;l<=360;l+=30){c.strokeStyle='#1c2a48';c.beginPath();c.moveTo(X(l),60);c.lineTo(X(l),280);c.stroke();c.fillStyle='#9cadc9';c.fillText(l+'°',X(l),298)}
   c.fillText('ecliptische lengte (positie langs de dierenriem)',380,318);c.fillText('hoogte boven/onder de ecliptica sterk overdreven',380,338);c.strokeStyle='rgba(255,217,138,.35)';c.setLineDash([4,5]);c.beginPath();c.moveTo(30,170);c.lineTo(730,170);c.stroke();c.setLineDash([]);
   const P=pos(t);
-  if($('#trail').checked){for(let d=Math.max(0,t-300);d<t;d+=3){const q=pos(d);c.fillStyle='rgba(224,112,58,.35)';c.beginPath();c.arc(X(q.lM),Y(q.bM),1.6,0,7);c.fill()}}
+  if(true){for(let d=Math.max(0,t-300);d<t;d+=3){const q=pos(d);c.fillStyle='rgba(224,112,58,.35)';c.beginPath();c.arc(X(q.lM),Y(q.bM),1.6,0,7);c.fill()}}
   let g=c.createRadialGradient(X(P.lS),170,2,X(P.lS),170,22);g.addColorStop(0,'#fff6c8');g.addColorStop(.5,'#ffd98a');g.addColorStop(1,'rgba(255,217,138,0)');c.fillStyle=g;c.beginPath();c.arc(X(P.lS),170,22,0,7);c.fill();
   c.fillStyle='#e0703a';c.beginPath();c.arc(X(P.lM),Y(P.bM),5.5,0,7);c.fill();
   c.textAlign='start';c.font='14px "Source Sans 3",sans-serif';c.fillStyle='#ffd98a';c.fillText('zon',X(P.lS)+16,150);c.fillStyle='#e0703a';c.fillText('Mars',X(P.lM)+9,Y(P.bM)-9);
@@ -1345,7 +1358,7 @@ kep(){const cv=$('#cv'),c=setupCanvas(cv,760,380),TE=365.25,TM=686.98,AM=1.5237,
  function loop(x){if(!play)return;if(last)t+=(x-last)/1000*(+$('#spd').value);last=x;if(t>=TMAX){t=TMAX;stop()}draw();raf=requestAnimationFrame(loop)}
  function stop(){play=false;last=0;$('#play').textContent='▶ Afspelen'}
  $('#play').onclick=()=>{if(play){stop();return}if(t>=TMAX)t=0;play=true;$('#play').textContent='❚❚ Pauze';raf=requestAnimationFrame(loop)};
- ts.oninput=()=>{t=+ts.value;draw()};$('#trail').onchange=draw;if($('#top'))$('#top').onchange=draw;
+ ts.oninput=()=>{t=+ts.value;draw()};if($('#top'))$('#top').onchange=draw;
  $('#dm').onclick=()=>{t=Math.max(0,Math.round(t)-1);draw()};$('#dp').onclick=()=>{t=Math.min(TMAX,Math.round(t)+1);draw()};
  S.notes2=S.notes2||[];const notes=()=>{$('#notes').innerHTML=S.notes2.length?S.notes2.map((n,i)=>`<button class="chip" data-del="${i}" aria-label="Verwijder notitie dag ${n}">dag ${n} ×</button>`).join(''):'<span class="info">nog geen</span>'};
  $('#note').onclick=()=>{S.notes2.push(Math.round(t));save();notes()};
@@ -1404,7 +1417,7 @@ dce(){const cv=$('#cv'),c=setupCanvas(cv,760,260),sig=S.owned.fotometer?.015:.06
  $('#mnight').onclick=()=>{if(D.n>=30&&D.k===2&&D.pts.some(q=>Math.abs(q[0]-tNow())<1e-6)){toast('Je bent bij de laatste nacht');return}if(cloudy(D.n))toast('Bewolkt: deze nacht kun je niet meten');else{const n=D.n;while(D.n===n){const t=tNow();if(!D.pts.some(q=>Math.abs(q[0]-t)<1e-6))D.pts.push([t,FDC*lc(t,PDC,W.ph1)*(1+gaussR()*sig)]);if(D.k===2)break;D.k++}save();plot()}if(D.n<30){D.n++;D.k=0}save();draw()};
  const ro=new ResizeObserver(()=>{try{plot()}catch(e){}});ro.observe($('#plot'));cleanups.push(()=>ro.disconnect());draw()},
 
-hub(){const tab=t=>{$('#tF').setAttribute('aria-selected',String(t==='F'));$('#tT').setAttribute('aria-selected',String(t==='T'));$('#pF').hidden=t!=='F';$('#pT').hidden=t!=='T';if(t==='T'&&S.owned.hooker){drawP();plot()}else if(t==='F')drawF()};
+hub(){S.hubAimed=true;const tab=t=>{$('#tF').setAttribute('aria-selected',String(t==='F'));$('#tT').setAttribute('aria-selected',String(t==='T'));$('#pF').hidden=t!=='F';$('#pT').hidden=t!=='T';if(t==='T'&&S.owned.hooker){drawP();plot()}else if(t==='F')drawF()};
  $('#tF').onclick=()=>tab('F');$('#tT').onclick=()=>{if(S.hubAimed)tab('T')};
  const drawF=makeFinder({start:[310.36,45.28],target:{ra:10.685,dec:41.269,name:'de Andromedanevel',label:'Andromedanevel (M31)',ext:1,con:'And'},onAim:()=>{S.hubAimed=true;save();$('#tT').disabled=false;tab('T')}});
  let drawP=()=>{},plot=()=>{};
@@ -1558,13 +1571,13 @@ hya(){const cv=$('#cv'),c=setupCanvas(cv,760,470),ds=$('#ds'),au2=2*Math.log10(a
   for(const[b,l]of mine){c.fillStyle='#ff8f5e';c.beginPath();c.arc(X(b),Y(l),5.5,0,7);c.fill()}
   if(S.hyMode==='A'){const A=hyA();c.strokeStyle='#7cc4ff';c.setLineDash([4,4]);c.beginPath();c.moveTo(X(A.bv),25);c.lineTo(X(A.bv),425);c.stroke();c.setLineDash([]);c.fillStyle='#7cc4ff';c.fillText('jouw ster',X(A.bv)+5,38);
    if(cross){c.strokeStyle='#ff8f5e';c.beginPath();c.moveTo(70,cross[1]);c.lineTo(740,cross[1]);c.moveTo(cross[0],25);c.lineTo(cross[0],425);c.stroke();const L=10**Yi(cross[1]);$('#dout').textContent='log(T eff) = '+dec(Xi(cross[0]),2)+' · log(P/P zon) = '+dec(Yi(cross[1]),2)}else $('#dout').textContent='Klik in het diagram'}
-  else{if($('#hshow').checked)for(const[b,F]of hF){const l=Math.log10(4*Math.PI*(d*LJ*1000)**2*F/LSUN);if(l<-4.2||l>3.2)continue;c.fillStyle='#7cc4ff';c.beginPath();c.arc(X(b),Y(l),4,0,7);c.fill()}
+  else{for(const[b,F]of hF){const l=Math.log10(4*Math.PI*(d*LJ*1000)**2*F/LSUN);if(l<-4.2||l>3.2)continue;c.fillStyle='#7cc4ff';c.beginPath();c.arc(X(b),Y(l),4,0,7);c.fill()}
    $('#dout').textContent='d = '+fmt(d,3)+' lj'}}
  cv.addEventListener('pointerdown',e=>{if(S.hyMode!=='A')return;const p=ptr(cv,e);if(p.x<70||p.x>740||p.y<25||p.y>425)return;cross=[p.x,p.y];draw()});
  sel.onchange=()=>{S.hyStar=+sel.value;save();info();draw()};$('#hA').onclick=()=>mode('A');$('#hB').onclick=()=>mode('B');
- ds.oninput=()=>{S.hyd=+ds.value;save();draw()};$('#hshow').onchange=draw;info();mode(S.hyMode)},
+ ds.oninput=()=>{S.hyd=+ds.value;save();draw()};info();mode(S.hyMode)},
 
-bes(){const B=S.bes;
+bes(){const B=S.bes;B.aimed=true;
  const tab=t=>{$('#tF').setAttribute('aria-selected',String(t==='F'));$('#tT').setAttribute('aria-selected',String(t==='T'));$('#pF').hidden=t!=='F';$('#pT').hidden=t!=='T';if(t==='T')drawPlate();else drawF()};
  $('#tF').onclick=()=>tab('F');$('#tT').onclick=()=>{if(B.aimed)tab('T')};
  const drawF=makeFinder({start:[279.23,38.78],target:{ra:316.725,dec:38.749,name:'61 Cygni',con:'Cyg'},onAim:()=>{B.aimed=true;save();$('#tT').disabled=false;tab('T')}});
@@ -1580,7 +1593,7 @@ bes(){const B=S.bes;
  let picked=[],blinkOn=false,showAlt=false,iv=0;
  function drawPlate(){const c=pc;c.fillStyle='#04060c';c.fillRect(0,0,760,440);
   if(B.cur<0||!B.plates[B.cur]){c.fillStyle='#9cadc9';c.font='16px "Source Sans 3",sans-serif';c.textAlign='center';c.fillText('Nog geen opname. Kies een datum en klik op ‘Maak opname’.',380,220);c.textAlign='start';return}
-  let pi=B.cur;if(blinkOn&&showAlt&&$('#cmp').value!=='')pi=+$('#cmp').value;const pl=B.plates[pi],t=tOf(pl),ex=$('#exag').checked?400:1;
+  let pi=B.cur;if(blinkOn&&showAlt&&$('#cmp').value!=='')pi=+$('#cmp').value;const pl=B.plates[pi],t=tOf(pl),ex=400;
   for(const s of F){const[x,y]=scr(pos(s,t,ex)),r=1.2+Math.max(0,11.5-s.mag)*.85,g=c.createRadialGradient(x,y,0,x,y,r*1.8);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.45,'rgba(235,240,255,.8)');g.addColorStop(1,'rgba(235,240,255,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r*1.8,0,7);c.fill()}
   c.font='13px "Source Sans 3",sans-serif';for(const s of F.slice(0,4)){const[x,y]=scr(pos(s,t,ex));c.fillStyle=s.par?'#ff8f5e':'#7cc4ff';c.fillText(s.lab,x+(s.id==='B'?10:12),y+(s.id==='A'?16:-8))}
   for(const id of picked){const s=F.find(q=>q.id===id),[x,y]=scr(pos(s,t,ex));c.strokeStyle='#ff8f5e';c.lineWidth=1.5;c.beginPath();c.arc(x,y,12,0,7);c.stroke()}
@@ -1591,7 +1604,7 @@ bes(){const B=S.bes;
  function measure(a,b){const pl=B.plates[B.cur],t=tOf(pl),pa=pos(F.find(s=>s.id===a),t,1),pb=pos(F.find(s=>s.id===b),t,1),v=Math.hypot(pa[0]-pb[0],pa[1]-pb[1])+gauss()*sig;
   B.meas.push({pl:B.cur,a,b,v:Math.round(v*1000)/1000});save();$('#minfo').textContent='Gemeten: '+labOf(a)+' – '+labOf(b)+' = '+(Math.round(v*1000)/1000).toFixed(3).replace('.',',')+'″. Klik opnieuw twee sterren aan, of meet hetzelfde paar nog eens.';$('#again').disabled=false;$('#pair').dataset.want=key(a,b);tables();drawPlate()}
  const key=(a,b)=>[a,b].sort().join('|'),labOf=id=>{const s=F.find(q=>q.id===id);return s.lab};
- pcv.addEventListener('click',e=>{if(B.cur<0||blinkOn)return;const p=ptr(pcv,e),t=tOf(B.plates[B.cur]),ex=$('#exag').checked?400:1;let best=null,bd=16;
+ pcv.addEventListener('click',e=>{if(B.cur<0||blinkOn)return;const p=ptr(pcv,e),t=tOf(B.plates[B.cur]),ex=400;let best=null,bd=16;
   for(const s of F){const[x,y]=scr(pos(s,t,ex)),d=Math.hypot(x-p.x,y-p.y);if(d<bd){bd=d;best=s}}if(!best)return;
   if(picked[0]===best.id){picked=[];drawPlate();return}picked.push(best.id);
   if(picked.length===2){const[a,b]=picked;picked=[];measure(a,b)}else{$('#minfo').textContent='Eerste ster: '+best.lab+'. Klik nu de tweede ster aan.';drawPlate()}});
@@ -1603,7 +1616,7 @@ bes(){const B=S.bes;
  $('#shot').onclick=()=>{const m=+$('#pm').value,d=+$('#pd').value;let i=B.plates.findIndex(p=>p.m===m&&p.d===d);if(i<0){B.plates.push({m,d});i=B.plates.length-1}
   B.cur=i;picked=[];save();plates();drawPlate()};
  $('#blink').onchange=e=>{blinkOn=e.target.checked;clearInterval(iv);if(blinkOn)iv=setInterval(()=>{showAlt=!showAlt;drawPlate()},600);else{showAlt=false;drawPlate()}};
- $('#exag').onchange=drawPlate;$('#cmp').onchange=drawPlate;
+ $('#cmp').onchange=drawPlate;
  function tables(){const rows=B.meas.map((m,i)=>`<tr><td>${B.plates[m.pl]?plName(B.plates[m.pl]):'?'}</td><td>${labOf(m.a)} – ${labOf(m.b)}</td><td>${m.v.toFixed(3).replace('.',',')}″</td><td><button class="chip" data-dm="${i}" aria-label="Verwijder meting">×</button></td></tr>`).reverse().join('');
   $('#mt').innerHTML=rows||'<tr><td colspan="4" class="info">Nog geen metingen.</td></tr>';
   const grp={};B.meas.forEach(m=>{const g=m.pl+'#'+key(m.a,m.b);(grp[g]=grp[g]||{pl:m.pl,a:m.a,b:m.b,v:[]}).v.push(m.v)});
@@ -1635,6 +1648,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.mapz){mapGo((S.mapZ||0)+(+t.dataset.mapz)*57);return}
  if(t.dataset.buy){const it=ITEMS.find(i=>i.id===t.dataset.buy);if(it&&S.credits>=it.cost&&!S.owned[it.id]){S.credits-=it.cost;S.owned[it.id]=true;save();toast(it.name+' gekocht');rerender()}return}
  if(t.dataset.travel){const n=+t.dataset.travel;if(eraDone(n-1)&&S.credits>=COST[n]){S.credits-=COST[n];S.eras[n]=true;save();toast('Welkom in '+ERAS[n-1].years.split('–')[0]+'!');go('lv:'+LV.find(l=>l.era===n).id)}return}
+ if(t.hasAttribute('data-over')){startStep=1;render();const o=$('#over');if(o){o.open=true;setTimeout(()=>o.scrollIntoView({block:'start'}),30)}return}
  if(t.hasAttribute('data-startgo')){startStep=+t.dataset.startgo||0;render();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-nameinfo')){const m=document.createElement('div');m.className='modal-bg';m.innerHTML=`<div class="modal" role="dialog" aria-modal="true">${nameInfoHTML()}<div class="ctrl" style="justify-content:flex-end"><button class="btn pri" data-mcancel>Sluiten</button></div></div>`;document.body.appendChild(m);m.querySelector('[data-mcancel]').focus();m.addEventListener('click',e=>{if(e.target===m)m.remove()});m.addEventListener('keydown',e=>{if(e.key==='Escape')m.remove()});return}
  if(t.hasAttribute('data-rename')){if(!S.final&&S.credits>=50){S.credits-=50;S.nameN=(S.nameN||0)+1;save();toast('Je heet nu '+astroName());rerender()}return}
